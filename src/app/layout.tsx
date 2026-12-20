@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { Noto_Sans_Bengali, Hind_Siliguri } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { getLang, t } from "@/lib/i18n";
+import { getSettings } from "@/lib/db";
+
+const bengali = Noto_Sans_Bengali({
+  variable: "--font-bengali",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "600", "700", "800"],
+});
+const hind = Hind_Siliguri({
+  variable: "--font-hind",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "600", "700"],
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "তেলিচাড়া মানব কল্যাণ ফাউন্ডেশন | Telichara Manab Kalyan Foundation",
+    template: "%s | তেলিচাড়া মানব কল্যাণ ফাউন্ডেশন",
+  },
+  description:
+    "মানুষের কল্যাণে, মানবতার পাশে — খাদ্য সহায়তা, শীতবস্ত্র, শিক্ষা, চিকিৎসা ও বৃক্ষরোপণে তেলিচাড়া মানব কল্যাণ ফাউন্ডেশন।",
+  openGraph: {
+    title: "তেলিচাড়া মানব কল্যাণ ফাউন্ডেশন",
+    description: "মানুষের কল্যাণে, মানবতার পাশে",
+    images: ["/photos/blanket_gather.jpg"],
+    type: "website",
+  },
+};
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
+  const d = t(lang);
+  const settings = await getSettings();
+  return (
+    <html lang={lang} className={`${bengali.variable} ${hind.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <Header lang={lang} d={d} />
+        <main className="flex-1">{children}</main>
+        <Footer d={d} settings={settings} />
+      </body>
+    </html>
+  );
+}
