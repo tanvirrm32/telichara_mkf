@@ -12,7 +12,7 @@ async function main() {
   // ---- Admin user ----
   const existing = await prisma.user.findUnique({ where: { email: "admin@telichara.org" } });
   if (!existing) {
-    const password = randomBytes(12).toString("base64url") + "!9";
+    const password = process.env.ADMIN_PASSWORD ?? randomBytes(12).toString("base64url") + "!9";
     await prisma.user.create({
       data: {
         name: "Admin",
