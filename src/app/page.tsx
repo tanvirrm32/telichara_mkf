@@ -4,6 +4,7 @@ import { prisma, getSettings } from "@/lib/db";
 import { getLang, t, fmtNum, fmtDate, pick } from "@/lib/i18n";
 import CountUp from "@/components/CountUp";
 import ProjectShowcase, { type ProjectItem } from "@/components/ProjectShowcase";
+import HeroCarousel from "@/components/HeroCarousel";
 import ShareButton from "@/components/ShareButton";
 
 export default async function HomePage() {
@@ -67,8 +68,19 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-paper">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:py-20">
+      <section className="relative overflow-hidden bg-paper">
+        {/* Faint background photo */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <Image
+            src="/photos/team.jpg"
+            alt=""
+            fill
+            className="object-cover opacity-[0.12]"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-paper/50 via-transparent to-paper" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:py-20">
           <div>
             <h1 className="hero-title fade-up text-4xl leading-[1.25] text-deep sm:text-5xl lg:text-[3.4rem]">
               {heroTitle}
@@ -93,35 +105,20 @@ export default async function HomePage() {
             <p className="fade-up fade-up-3 mt-4 text-sm font-semibold text-deep/55">{d.heroNote}</p>
           </div>
 
-          <div className="fade-up fade-up-1 relative min-h-[380px] overflow-hidden rounded-[1.75rem] shadow-xl shadow-deep/15 sm:min-h-[500px]">
-            <Image
-              src={heroImage}
-              alt={d.orgName}
-              fill
-              priority
-              className="object-cover grayscale"
-              sizes="(max-width:1024px) 100vw, 50vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/25" />
-            <div className="absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-4 sm:p-5">
-              <span className="rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-bold text-white backdrop-blur">
-                {heroBadge1}
-              </span>
-              <span className="rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-bold text-white backdrop-blur">
-                {heroBadge2}
-              </span>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
-              <p className="text-sm font-extrabold text-gold-2">{heroCaption}</p>
-              <p className="mt-2 text-lg font-bold leading-snug sm:text-xl">“{heroQuote}”</p>
-              <div className="mt-4 flex gap-1.5" aria-hidden="true">
-                <span className="h-1.5 w-8 rounded-full bg-gold" />
-                <span className="h-1.5 w-4 rounded-full bg-white/50" />
-                <span className="h-1.5 w-4 rounded-full bg-white/50" />
-                <span className="h-1.5 w-4 rounded-full bg-white/50" />
-              </div>
-            </div>
-          </div>
+          <HeroCarousel
+            images={[
+              heroImage,
+              "/photos/blanket_elder.jpg",
+              "/photos/food.jpg",
+              "/photos/tree_group.jpg",
+              "/photos/group.jpg",
+            ]}
+            alt={d.orgName}
+            badge1={heroBadge1}
+            badge2={heroBadge2}
+            caption={heroCaption}
+            quote={heroQuote}
+          />
         </div>
       </section>
 
