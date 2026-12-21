@@ -38,6 +38,11 @@ export async function saveActivity(_prev: AdminFormState, form: FormData): Promi
     bodyBn: req(form, "bodyBn"), bodyEn: req(form, "bodyEn"),
     image: req(form, "image") || "/photos/blanket_gather.jpg",
     locationBn: req(form, "locationBn"), locationEn: req(form, "locationEn"),
+    subtitleBn: req(form, "subtitleBn"), subtitleEn: req(form, "subtitleEn"),
+    budget: Math.max(0, Math.round(Number(req(form, "budget")) || 0)),
+    progress: Math.min(100, Math.max(0, Math.round(Number(req(form, "progress")) || 0))),
+    beneficiariesBn: req(form, "beneficiariesBn"), beneficiariesEn: req(form, "beneficiariesEn"),
+    sortOrder: Math.round(Number(req(form, "sortOrder")) || 0),
     date: req(form, "date") ? new Date(req(form, "date")) : new Date(),
     published: form.get("published") === "on",
   };
@@ -67,6 +72,7 @@ export async function savePost(_prev: AdminFormState, form: FormData): Promise<A
     excerptBn: req(form, "excerptBn"), excerptEn: req(form, "excerptEn"),
     bodyBn: req(form, "bodyBn"), bodyEn: req(form, "bodyEn"),
     image: req(form, "image"),
+    authorBn: req(form, "authorBn"), authorEn: req(form, "authorEn"),
     published: form.get("published") === "on",
   };
   if (!data.titleBn) return { ok: false, error: "বাংলা শিরোনাম আবশ্যক" };
@@ -141,7 +147,17 @@ export async function confirmDonation(form: FormData) {
 // ---- Settings / stats (Admin only) ----
 export async function saveSettings(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireAdmin();
-  const keys = ["stat_families", "stat_blankets", "stat_trees", "stat_volunteers", "bkash", "whatsapp", "email", "address_bn", "address_en"];
+  const keys = [
+    "stat_families", "stat_blankets", "stat_trees", "stat_volunteers",
+    "bkash", "whatsapp", "email", "address_bn", "address_en",
+    "ticker_bn", "ticker_en",
+    "hero_title_bn", "hero_title_en", "hero_sub_bn", "hero_sub_en", "hero_image",
+    "hero_badge1_bn", "hero_badge1_en", "hero_badge2_bn", "hero_badge2_en",
+    "hero_caption_bn", "hero_caption_en", "hero_quote_bn", "hero_quote_en",
+    ...[1, 2, 3, 4].flatMap((i) => [
+      `stat${i}_value`, `stat${i}_label_bn`, `stat${i}_label_en`, `stat${i}_sub_bn`, `stat${i}_sub_en`,
+    ]),
+  ];
   for (const key of keys) {
     const value = req(form, key);
     await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
@@ -261,4 +277,10 @@ export async function deleteFundProject(form: FormData) {
   await requireAdmin();
   await prisma.fundProject.delete({ where: { id: Number(req(form, "id")) } });
   revalidatePath("/", "layout");
+}
+
+export async function deleteSubscriber(form: FormData) {
+  await requireUser();
+  await prisma.subscriber.delete({ where: { id: Number(req(form, "id")) } });
+  revalidatePath("/admin/subscribers");
 }

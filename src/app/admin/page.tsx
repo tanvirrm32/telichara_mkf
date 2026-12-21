@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/auth";
 export default async function AdminDashboard() {
   await requireUser();
   const now = new Date();
-  const [posts, activities, photos, messages, unread, volunteers, donations, donationSum] =
+  const [posts, activities, photos, messages, unread, volunteers, donations, donationSum, subscribers] =
     await Promise.all([
       prisma.post.count(),
       prisma.activity.count(),
@@ -16,6 +16,7 @@ export default async function AdminDashboard() {
       prisma.volunteer.count(),
       prisma.donation.count(),
       prisma.donation.aggregate({ _sum: { amount: true }, where: { status: "confirmed" } }),
+      prisma.subscriber.count(),
     ]);
 
   // Last 6 months activity + donation counts for chart
@@ -35,13 +36,14 @@ export default async function AdminDashboard() {
   const maxVal = Math.max(1, ...months.map((m) => Math.max(m.activities, m.donations)));
 
   const cards = [
-    { label: "মোট কার্যক্রম", value: activities, href: "/admin/activities" },
+    { label: "মোট প্রকল্প", value: activities, href: "/admin/activities" },
     { label: "ব্লগ পোস্ট", value: posts, href: "/admin/blog" },
     { label: "গ্যালারি ছবি", value: photos, href: "/admin/gallery" },
     { label: "অনুদান (নিশ্চিত মোট ৳)", value: donationSum._sum.amount ?? 0, href: "/admin/donations" },
     { label: "অনুদান রেকর্ড", value: donations, href: "/admin/donations" },
     { label: "স্বেচ্ছাসেবক আবেদন", value: volunteers, href: "/admin/volunteers" },
     { label: "বার্তা (অপঠিত)", value: `${messages} (${unread})`, href: "/admin/messages" },
+    { label: "নিউজলেটার সদস্য", value: subscribers, href: "/admin/subscribers" },
   ];
 
   return (
@@ -77,7 +79,7 @@ export default async function AdminDashboard() {
       </div>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/admin/activities/new" className="rounded-full bg-deep px-6 py-3 font-bold text-cream hover:bg-leaf transition">+ নতুন কার্যক্রম</Link>
+        <Link href="/admin/activities/new" className="rounded-full bg-deep px-6 py-3 font-bold text-cream hover:bg-leaf transition">+ নতুন প্রকল্প</Link>
         <Link href="/admin/blog/new" className="rounded-full bg-deep px-6 py-3 font-bold text-cream hover:bg-leaf transition">+ নতুন ব্লগ পোস্ট</Link>
         <Link href="/admin/report" className="rounded-full border-2 border-deep px-6 py-3 font-bold text-deep hover:bg-deep hover:text-cream transition">মাসিক রিপোর্ট</Link>
       </div>

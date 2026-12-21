@@ -55,6 +55,7 @@ export const ModelName = {
   Session: 'Session',
   Activity: 'Activity',
   Post: 'Post',
+  Subscriber: 'Subscriber',
   Photo: 'Photo',
   Donation: 'Donation',
   Volunteer: 'Volunteer',
@@ -112,6 +113,13 @@ export const ActivityScalarFieldEnum = {
   image: 'image',
   locationBn: 'locationBn',
   locationEn: 'locationEn',
+  subtitleBn: 'subtitleBn',
+  subtitleEn: 'subtitleEn',
+  budget: 'budget',
+  progress: 'progress',
+  beneficiariesBn: 'beneficiariesBn',
+  beneficiariesEn: 'beneficiariesEn',
+  sortOrder: 'sortOrder',
   date: 'date',
   published: 'published',
   createdAt: 'createdAt',
@@ -132,12 +140,23 @@ export const PostScalarFieldEnum = {
   bodyBn: 'bodyBn',
   bodyEn: 'bodyEn',
   image: 'image',
+  authorBn: 'authorBn',
+  authorEn: 'authorEn',
   published: 'published',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof PostScalarFieldEnum]
+
+
+export const SubscriberScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  createdAt: 'createdAt'
+} as const
+
+export type SubscriberScalarFieldEnum = (typeof SubscriberScalarFieldEnum)[keyof typeof SubscriberScalarFieldEnum]
 
 
 export const PhotoScalarFieldEnum = {

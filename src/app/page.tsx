@@ -3,30 +3,26 @@ import Image from "next/image";
 import { prisma, getSettings } from "@/lib/db";
 import { getLang, t, fmtNum, fmtDate, pick } from "@/lib/i18n";
 import CountUp from "@/components/CountUp";
-import { ActivityCard, PostCard } from "@/components/Cards";
-
-
-const categoryIcons: Record<string, string> = {
-  food: "M4 11h16M5 11a7 7 0 0 1 14 0M3 19h18M12 4v2",
-  winter: "M12 3v18M5 7l14 10M19 7L5 17M12 3l-2 3M12 3l2 3M12 21l-2-3M12 21l2-3",
-  education: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13",
-  health: "M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21zM8 12h2l1.5-3 2 5L15 12h2",
-  tree: "M12 22v-7M12 15c-4 0-7-3-7-7 4 0 7 3 7 7zM12 11c0-4 3-7 7-7 0 4-3 7-7 7z",
-  volunteer: "M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4a4 4 0 0 1 0 8M18 15c2.4.7 4 3 4 6",
-};
+import ProjectShowcase, { type ProjectItem } from "@/components/ProjectShowcase";
+import ShareButton from "@/components/ShareButton";
 
 export default async function HomePage() {
   const lang = await getLang();
   const d = t(lang);
   const settings = await getSettings();
-  const [activities, posts, photos, notices, noticeCount, fundProjects] = await Promise.all([
-    prisma.activity.findMany({ where: { published: true }, orderBy: { date: "desc" }, take: 3 }),
+  const [projects, posts, postCount, notices, noticeCount, fundProjects] = await Promise.all([
+    prisma.activity.findMany({
+      where: { published: true },
+      orderBy: [{ sortOrder: "asc" }, { date: "desc" }],
+      take: 30,
+    }),
     prisma.post.findMany({ where: { published: true }, orderBy: { createdAt: "desc" }, take: 3 }),
-    prisma.photo.findMany({ orderBy: { id: "desc" }, take: 8 }),
+    prisma.post.count({ where: { published: true } }),
     prisma.notice.findMany({ where: { published: true }, orderBy: [{ pinned: "desc" }, { date: "asc" }], take: 10 }),
     prisma.notice.count({ where: { published: true } }),
     prisma.fundProject.findMany({ orderBy: { sortOrder: "asc" } }),
   ]);
+
   const totalIncome = Number(settings.fund_total_income ?? settings.total_fund ?? 1950000);
   const totalExpense = Number(settings.fund_total_expense ?? 1852500);
   const ongoingCollected = Number(settings.fund_ongoing_collected ?? 2620000);
@@ -34,65 +30,144 @@ export default async function HomePage() {
   const ongoingProjects = Number(settings.fund_ongoing_projects ?? 10);
   const expensePct = totalIncome > 0 ? Math.round((totalExpense / totalIncome) * 100) : 0;
   const money = (n: number) => `৳ ${fmtNum(lang, n)}`;
+  const bkash = settings.bkash || "01734-950655";
+  const whatsapp = settings.whatsapp || "01734-302351";
 
-  const stats = [
-    { value: settings.stat_families ?? "0", label: d.statFamilies },
-    { value: settings.stat_blankets ?? "0", label: d.statBlankets },
-    { value: settings.stat_trees ?? "0", label: d.statTrees },
-    { value: settings.stat_volunteers ?? "0", label: d.statVolunteers },
-  ];
+  const heroTitle = pick(lang, settings.hero_title_bn ?? "", settings.hero_title_en ?? "") ||
+    (lang === "en"
+      ? "For Human Welfare, We Stand Beside You at Every Step in Telichara."
+      : "মানবতার কল্যাণে, তেলিচাড়ার প্রতিটি পদক্ষেপে আমরা আপনার পাশে।");
+  const heroSub = pick(lang, settings.hero_sub_bn ?? "", settings.hero_sub_en ?? "") || d.heroSub;
+  const heroImage = settings.hero_image || "/photos/blanket_gather.jpg";
+  const heroBadge1 = pick(lang, settings.hero_badge1_bn ?? "বিনামূল্যে চিকিৎসা ও রক্তদান সেবা", settings.hero_badge1_en ?? "Free Medical & Blood Donation Service");
+  const heroBadge2 = pick(lang, settings.hero_badge2_bn ?? "জরুরি ত্রাণ কার্যক্রম", settings.hero_badge2_en ?? "Emergency Relief Work");
+  const heroCaption = pick(lang, settings.hero_caption_bn ?? "মাঠপর্যায়ের চিত্র ০৩/০৫ · তেলিচাড়া ইউনিয়ন স্বাস্থ্য ক্যাম্প - ২০২৬", settings.hero_caption_en ?? "Field Photo 03/05 · Telichara Union Health Camp - 2026");
+  const heroQuote = pick(lang, settings.hero_quote_bn ?? "গ্রামীণ প্রবীণ ও অসহায় মানুষের দোরগোড়ায় বিনামূল্যে বিশেষজ্ঞ চিকিৎসকের পরামর্শ, স্বাস্থ্য পরীক্ষা ও জীবনরক্ষাকারী ওষুধ পৌঁছে দেওয়া হচ্ছে", settings.hero_quote_en ?? "Free specialist doctor consultation, health check-ups and life-saving medicine are being delivered to the doorsteps of rural elderly and helpless people");
+
+  const stats = [1, 2, 3, 4].map((i) => ({
+    value: Number(settings[`stat${i}_value`] ?? 0),
+    label: pick(lang, settings[`stat${i}_label_bn`] ?? "", settings[`stat${i}_label_en`] ?? ""),
+    sub: pick(lang, settings[`stat${i}_sub_bn`] ?? "", settings[`stat${i}_sub_en`] ?? ""),
+  }));
+
+  const projectItems: ProjectItem[] = projects.map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    category: p.category,
+    title: pick(lang, p.titleBn, p.titleEn),
+    subtitle: pick(lang, p.subtitleBn, p.subtitleEn),
+    excerpt: pick(lang, p.excerptBn, p.excerptEn),
+    image: p.image,
+    location: pick(lang, p.locationBn, p.locationEn),
+    beneficiaries: pick(lang, p.beneficiariesBn, p.beneficiariesEn),
+    budget: p.budget,
+    progress: p.progress,
+  }));
 
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-deep-2">
-        <Image src="/photos/blanket_gather.jpg" alt={d.orgName} fill priority className="object-cover opacity-40" sizes="100vw" />
-        <div className="absolute inset-0 bg-gradient-to-b from-deep-2/70 via-deep-2/40 to-deep-2" />
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 text-center">
-          <Image src="/logo.png" alt={d.orgName} width={130} height={130} className="fade-up mx-auto rounded-full bg-white/95 p-1 shadow-2xl" />
-          <h1 className="hero-title fade-up fade-up-1 mt-8 text-4xl sm:text-6xl lg:text-7xl leading-tight text-cream">
-            {d.heroTitle} <span className="text-lime">{d.heroTitleAccent}</span>
-          </h1>
-          <p className="fade-up fade-up-2 mx-auto mt-6 max-w-3xl text-lg sm:text-xl text-cream/85 leading-relaxed">{d.heroSub}</p>
-          <div className="fade-up fade-up-3 mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/donate" className="rounded-full bg-gold px-9 py-4 text-lg font-extrabold text-deep-2 shadow-xl hover:brightness-110 hover:-translate-y-0.5 transition">
-              {d.donateNow}
-            </Link>
-            <Link href="/activities" className="rounded-full border-2 border-lime/80 px-9 py-4 text-lg font-bold text-lime hover:bg-lime hover:text-deep-2 transition">
-              {d.seeActivities}
-            </Link>
+      <section className="bg-paper">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:py-20">
+          <div>
+            <h1 className="hero-title fade-up text-4xl leading-[1.25] text-deep sm:text-5xl lg:text-[3.4rem]">
+              {heroTitle}
+            </h1>
+            <p className="fade-up fade-up-1 mt-6 max-w-xl text-lg leading-relaxed text-deep/75">
+              {heroSub}
+            </p>
+            <div className="fade-up fade-up-2 mt-9 flex flex-wrap items-center gap-4">
+              <Link
+                href="/donate"
+                className="rounded-full bg-gold px-8 py-4 text-lg font-extrabold text-deep-2 shadow-lg shadow-gold/30 transition hover:bg-gold-2"
+              >
+                {d.heroCtaDonate} →
+              </Link>
+              <Link
+                href="/activities"
+                className="rounded-full bg-deep/5 px-8 py-4 text-lg font-bold text-deep ring-1 ring-deep/15 transition hover:bg-deep hover:text-white"
+              >
+                {d.seeActivities}
+              </Link>
+            </div>
+            <p className="fade-up fade-up-3 mt-4 text-sm font-semibold text-deep/55">{d.heroNote}</p>
+          </div>
+
+          <div className="fade-up fade-up-1 relative min-h-[380px] overflow-hidden rounded-[1.75rem] shadow-xl shadow-deep/15 sm:min-h-[500px]">
+            <Image
+              src={heroImage}
+              alt={d.orgName}
+              fill
+              priority
+              className="object-cover grayscale"
+              sizes="(max-width:1024px) 100vw, 50vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/25" />
+            <div className="absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-4 sm:p-5">
+              <span className="rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-bold text-white backdrop-blur">
+                {heroBadge1}
+              </span>
+              <span className="rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-bold text-white backdrop-blur">
+                {heroBadge2}
+              </span>
+            </div>
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
+              <p className="text-sm font-extrabold text-gold-2">{heroCaption}</p>
+              <p className="mt-2 text-lg font-bold leading-snug sm:text-xl">“{heroQuote}”</p>
+              <div className="mt-4 flex gap-1.5" aria-hidden="true">
+                <span className="h-1.5 w-8 rounded-full bg-gold" />
+                <span className="h-1.5 w-4 rounded-full bg-white/50" />
+                <span className="h-1.5 w-4 rounded-full bg-white/50" />
+                <span className="h-1.5 w-4 rounded-full bg-white/50" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Stats */}
-      <section className="bg-deep">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-12 sm:px-6 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="text-center">
-              <p className="text-4xl sm:text-5xl font-extrabold text-lime"><CountUp value={Number(s.value)} lang={lang} /></p>
-              <p className="mt-2 font-semibold text-cream/85">{s.label}</p>
-            </div>
-          ))}
+      <section className="bg-paper">
+        <div className="mx-auto max-w-7xl border-t border-deep/10 px-4 py-12 sm:px-6 sm:py-16">
+          <h2 className="serif-bn text-3xl text-deep sm:text-4xl">{d.statsHeading}</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {stats.map((s, i) =>
+              i === 0 ? (
+                <div key={i} className="rounded-[1.5rem] bg-deep p-6 shadow-lg shadow-deep/20 sm:p-7">
+                  <p className="text-4xl font-extrabold text-gold-2 sm:text-5xl">
+                    <CountUp value={s.value} lang={lang} />
+                  </p>
+                  <p className="mt-2 text-lg font-bold text-white">{s.label}</p>
+                  {s.sub && <p className="mt-1 text-sm font-semibold text-white/65">{s.sub}</p>}
+                </div>
+              ) : (
+                <div key={i} className="rounded-[1.5rem] border border-deep/10 bg-white p-6 shadow-md shadow-deep/5 sm:p-7">
+                  <p className="text-4xl font-extrabold text-deep sm:text-5xl">
+                    <CountUp value={s.value} lang={lang} />
+                  </p>
+                  <p className="mt-2 text-lg font-bold text-deep">{s.label}</p>
+                  {s.sub && <p className="mt-1 text-sm font-semibold text-deep/55">{s.sub}</p>}
+                </div>
+              )
+            )}
+          </div>
         </div>
       </section>
 
-
-      {/* Fund transparency + Notice board (reference design: two cards side by side) */}
-      <section className="bg-[#faf6ec]">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-8">
+      {/* Fund transparency + Notice board */}
+      <section className="bg-[#f3efe4]">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-8">
           {/* LEFT: Income & Expenditure */}
           <div className="flex flex-col rounded-[1.75rem] border border-deep/10 bg-white p-6 shadow-md shadow-deep/5 sm:p-9">
             <p className="text-sm font-bold text-leaf">{d.fundKicker} · {pick(lang, settings.fund_fiscal_bn ?? "অর্থবছর ২০২৫-২০২৬", settings.fund_fiscal_en ?? "FY 2025-2026")}</p>
-            <h2 className="mt-2 text-2xl font-extrabold leading-snug text-deep sm:text-[1.9rem]">{d.fundHeading}</h2>
+            <h2 className="serif-bn mt-2 text-2xl leading-snug text-deep sm:text-[1.9rem]">{d.fundHeading}</h2>
             <a href="/api/fund-csv" className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border-2 border-deep/25 px-5 py-2 font-bold text-deep transition hover:border-leaf hover:text-leaf">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" /></svg>
               {d.downloadCsv}
             </a>
             <div className="mt-7 grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl bg-deep p-5">
                 <p className="text-sm font-bold leading-snug text-cream/85">{d.totalIncome}</p>
-                <p className="mt-2 text-[1.65rem] font-extrabold leading-tight text-gold">{money(totalIncome)}</p>
+                <p className="mt-2 text-[1.65rem] font-extrabold leading-tight text-gold-2">{money(totalIncome)}</p>
                 <p className="mt-1.5 text-sm font-semibold leading-snug text-cream/70">{d.incomeNote}</p>
               </div>
               <div className="rounded-2xl border border-deep/10 bg-[#fdfaf2] p-5">
@@ -141,7 +216,7 @@ export default async function HomePage() {
           <div className="flex flex-col rounded-[1.75rem] border border-deep/10 bg-white p-6 shadow-md shadow-deep/5 sm:p-9">
             <p className="text-sm font-bold text-leaf">{d.noticeKicker}</p>
             <div className="mt-2 flex items-start justify-between gap-3">
-              <h2 className="text-2xl font-extrabold leading-snug text-deep sm:text-[1.9rem]">📋 {d.noticeHeading}</h2>
+              <h2 className="serif-bn text-2xl leading-snug text-deep sm:text-[1.9rem]">📋 {d.noticeHeading}</h2>
               <p className="shrink-0 pt-1.5 font-bold text-deep/60">{d.totalNotices.replace("{n}", fmtNum(lang, noticeCount))}</p>
             </div>
             <div className="mb-6 mt-5 divide-y divide-deep/10">
@@ -150,7 +225,7 @@ export default async function HomePage() {
                   <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                     <span className="flex items-baseline justify-between gap-3">
                       <span className="text-sm font-bold text-[#c77f1a]">
-                        <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#e08a1e] align-middle" />
+                        <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-gold align-middle" />
                         {pick(lang, n.categoryBn, n.categoryEn)}{n.categoryBn || n.categoryEn ? " · " : ""}{fmtDate(lang, n.date)}
                       </span>
                       <span className="shrink-0 text-sm font-bold text-deep/60">
@@ -174,85 +249,121 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Activity categories */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
-        <h2 className="text-center text-3xl sm:text-4xl font-extrabold text-deep">{d.ourActivities}</h2>
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
-          {Object.entries(d.categories).filter(([k]) => k !== "other").map(([key, label]) => (
-            <Link
-              key={key}
-              href={`/activities?category=${key}`}
-              className="card-hover group rounded-3xl bg-white p-6 sm:p-8 text-center shadow-md shadow-deep/5"
-            >
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-deep text-lime transition group-hover:bg-leaf group-hover:text-white">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d={categoryIcons[key]} />
-                </svg>
-              </span>
-              <span className="mt-4 block text-lg sm:text-xl font-bold text-deep">{label}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Latest activities */}
-      <section className="bg-white/60 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-deep">{d.latestActivities}</h2>
-            <Link href="/activities" className="shrink-0 font-bold text-leaf hover:underline">{d.viewAll} →</Link>
+      {/* Projects */}
+      <section className="bg-paper">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="text-sm font-extrabold text-leaf">{d.projectsKicker}</p>
+              <h2 className="serif-bn mt-2 text-4xl text-deep sm:text-5xl">{d.projectsHeading}</h2>
+              <p className="mt-3 text-lg leading-relaxed text-deep/70">{d.projectsSub}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="rounded-full bg-white px-5 py-2.5 font-bold text-deep ring-1 ring-deep/15">
+                {d.activeProjects}: {fmtNum(lang, projectItems.length)}{lang === "bn" ? "টি" : ""} · {d.totalCollected}: {money(totalIncome)}
+              </p>
+              <Link
+                href="/activities"
+                className="rounded-full bg-deep px-6 py-3 font-extrabold text-white shadow-md shadow-deep/20 transition hover:bg-leaf"
+              >
+                {d.allProjectsLedger} →
+              </Link>
+            </div>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {activities.map((a) => <ActivityCard key={a.id} a={a} lang={lang} d={d} />)}
+          <div className="mt-9">
+            <ProjectShowcase projects={projectItems} lang={lang} d={d} />
           </div>
-        </div>
-      </section>
-
-      {/* Gallery preview */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-deep">{d.galleryPreview}</h2>
-          <Link href="/gallery" className="shrink-0 font-bold text-leaf hover:underline">{d.viewAll} →</Link>
-        </div>
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {photos.map((p) => (
-            <Link key={p.id} href="/gallery" className="group relative h-44 sm:h-56 overflow-hidden rounded-2xl">
-              <Image src={p.src} alt={lang === "en" ? p.captionEn : p.captionBn} fill className="object-cover transition duration-500 group-hover:scale-110" sizes="(max-width:1024px) 50vw, 25vw" />
-            </Link>
-          ))}
         </div>
       </section>
 
       {/* Blog */}
-      <section className="bg-white/60 py-16 sm:py-20">
+      <section className="bg-paper pb-14 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-deep">{d.latestBlog}</h2>
-            <Link href="/blog" className="shrink-0 font-bold text-leaf hover:underline">{d.viewAll} →</Link>
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {posts.map((p) => <PostCard key={p.id} p={p} lang={lang} d={d} />)}
+          <div className="rounded-[1.75rem] border border-deep/10 bg-white p-6 shadow-md shadow-deep/5 sm:p-10">
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <div className="max-w-2xl">
+                <p className="text-sm font-extrabold text-leaf">{d.blogKicker}</p>
+                <h2 className="serif-bn mt-2 text-3xl text-deep sm:text-4xl">{d.blogHeading}</h2>
+                <p className="mt-2 text-[17px] leading-relaxed text-deep/70">{d.blogSub}</p>
+              </div>
+              <Link
+                href="/blog"
+                className="rounded-full bg-gold px-6 py-3 font-extrabold text-deep-2 shadow-md shadow-gold/30 transition hover:bg-gold-2"
+              >
+                {d.allBlogPosts} ({fmtNum(lang, postCount)}) →
+              </Link>
+            </div>
+
+            <div className="mt-9 grid gap-6 md:grid-cols-3">
+              {posts.map((p, i) => {
+                const title = pick(lang, p.titleBn, p.titleEn);
+                const author = pick(lang, p.authorBn, p.authorEn);
+                return (
+                  <article key={p.id} className="card-hover flex flex-col overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white">
+                    <Link href={`/blog/${p.slug}`} className="relative block h-52 overflow-hidden">
+                      {p.image && (
+                        <Image
+                          src={p.image}
+                          alt={title}
+                          fill
+                          className={`object-cover transition duration-500 hover:scale-105 ${i === 0 ? "grayscale" : ""}`}
+                          sizes="(max-width:768px) 100vw, 33vw"
+                        />
+                      )}
+                      <span className="absolute bottom-3 left-3 rounded-md bg-deep px-2.5 py-1 text-sm font-bold text-white">
+                        {d.blogCategories[p.category] ?? p.category}
+                      </span>
+                    </Link>
+                    <div className="flex flex-1 flex-col p-5">
+                      <p className="text-sm font-semibold text-deep/55">
+                        {fmtDate(lang, p.createdAt)}{author ? ` · ${author}` : ""}
+                      </p>
+                      <h3 className="mt-2 text-xl font-extrabold leading-snug text-deep">
+                        <Link href={`/blog/${p.slug}`} className="hover:text-leaf">{title}</Link>
+                      </h3>
+                      <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-deep/70">
+                        {pick(lang, p.excerptBn, p.excerptEn)}
+                      </p>
+                      <div className="mt-auto flex items-center justify-between border-t border-deep/10 pt-4 [margin-top:auto]">
+                        <Link href={`/blog/${p.slug}`} className="pt-1 font-extrabold text-leaf hover:underline">
+                          {d.readFull} →
+                        </Link>
+                        <span className="pt-1">
+                          <ShareButton title={title} label={d.shareBlog} />
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-
-      {/* Donation banner */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="relative overflow-hidden rounded-[2rem] bg-deep px-6 py-14 text-center sm:px-12">
-          <div className="absolute inset-0 opacity-25 bg-[radial-gradient(ellipse_at_center,rgba(242,193,78,0.5),transparent_65%)]" />
-          <div className="relative">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-cream">{d.donateBannerTitle}</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-cream/85 text-lg">{d.donateBannerSub}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <span className="rounded-2xl bg-white/10 border border-white/20 px-6 py-4 text-cream">
-                {d.bkash}: <strong className="text-gold text-xl">{settings.bkash}</strong>
+      {/* Donation CTA */}
+      <section className="bg-paper pb-16 sm:pb-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="rounded-[2rem] bg-deep px-6 py-14 text-center shadow-xl shadow-deep/25 sm:px-12 sm:py-16">
+            <h2 className="serif-bn text-3xl text-white sm:text-[2.6rem] sm:leading-snug">{d.donateBannerTitle}</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">{d.donateBannerSub}</p>
+            <div className="mt-9 flex flex-wrap justify-center gap-4">
+              <span className="rounded-2xl border border-white/25 bg-white/10 px-6 py-4 font-semibold text-white">
+                {d.bkash}: <strong className="text-xl font-extrabold text-gold-2">{bkash}</strong>
               </span>
-              <span className="rounded-2xl bg-white/10 border border-white/20 px-6 py-4 text-cream">
-                {d.whatsapp}: <strong className="text-lime text-xl">{settings.whatsapp}</strong>
-              </span>
+              <a
+                href={`https://wa.me/88${whatsapp.replace(/[^0-9]/g, "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-2xl border border-white/25 bg-white/10 px-6 py-4 font-semibold text-white transition hover:bg-white/15"
+              >
+                {d.whatsapp}: <strong className="text-xl font-extrabold text-lime">{whatsapp}</strong>
+              </a>
             </div>
-            <Link href="/donate" className="mt-8 inline-block rounded-full bg-gold px-10 py-4 text-lg font-extrabold text-deep-2 shadow-xl hover:brightness-110 transition">
+            <Link
+              href="/donate"
+              className="mt-9 inline-block rounded-full bg-gold px-12 py-4 text-lg font-extrabold text-deep-2 shadow-lg shadow-gold/30 transition hover:bg-gold-2"
+            >
               {d.donateNow}
             </Link>
           </div>

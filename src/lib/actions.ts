@@ -59,3 +59,10 @@ export async function submitMessage(_prev: FormState, form: FormData): Promise<F
   });
   return { ok: true };
 }
+
+export async function subscribeNewsletter(_prev: FormState, form: FormData): Promise<FormState> {
+  const email = req(form, "email").toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "invalid" };
+  await prisma.subscriber.upsert({ where: { email }, update: {}, create: { email } });
+  return { ok: true };
+}

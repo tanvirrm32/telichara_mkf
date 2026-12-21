@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   const links = [
     { href: "/admin", label: "ড্যাশবোর্ড" },
-    { href: "/admin/activities", label: "কার্যক্রম" },
+    { href: "/admin/activities", label: "প্রকল্পসমূহ" },
     { href: "/admin/blog", label: "ব্লগ" },
     { href: "/admin/gallery", label: "গ্যালারি" },
     { href: "/admin/notices", label: "নোটিশ বোর্ড" },
@@ -22,6 +22,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin/donations", label: "অনুদান" },
     { href: "/admin/volunteers", label: "স্বেচ্ছাসেবক" },
     { href: "/admin/messages", label: "বার্তা" },
+    { href: "/admin/subscribers", label: "নিউজলেটার সদস্য" },
     { href: "/admin/report", label: "রিপোর্ট" },
     ...(user.role === "ADMIN"
       ? [

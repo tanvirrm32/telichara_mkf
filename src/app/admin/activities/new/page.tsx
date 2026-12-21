@@ -4,5 +4,5 @@ import { AdminHeader } from "@/components/AdminTables";
 
 export default async function NewActivity() {
   await requireUser();
-  return (<div><AdminHeader title="নতুন কার্যক্রম" /><div className="mt-6"><ActivityForm a={null} /></div></div>);
+  return (<div><AdminHeader title="নতুন প্রকল্প" /><div className="mt-6"><ActivityForm a={null} /></div></div>);
 }

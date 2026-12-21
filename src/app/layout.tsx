@@ -46,9 +46,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={lang} className={`${hind.variable} ${notoSerifBengali.variable} ${plusJakarta.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <Header lang={lang} d={d} />
+        <Header lang={lang} d={d} settings={settings} />
         <main className="flex-1">{children}</main>
-        <Footer d={d} settings={settings} />
+        <Footer d={d} settings={settings} lang={lang} />
       </body>
     </html>
   );

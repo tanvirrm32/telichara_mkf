@@ -5,7 +5,7 @@ import { dict } from "@/lib/i18n";
 type P = {
   id: number; category: string; titleBn: string; titleEn: string;
   excerptBn: string; excerptEn: string; bodyBn: string; bodyEn: string;
-  image: string; published: boolean;
+  image: string; authorBn: string; authorEn: string; published: boolean;
 } | null;
 
 export default function PostForm({ p }: { p: P }) {
@@ -14,6 +14,8 @@ export default function PostForm({ p }: { p: P }) {
     { name: "titleEn", label: "Title (English)", defaultValue: p?.titleEn },
     { name: "category", label: "ক্যাটাগরি / Category", options: Object.entries(dict.bn.blogCategories), defaultValue: p?.category ?? "general" },
     { name: "image", label: "ছবির পথ / Image path (যেমন /photos/food.jpg)", defaultValue: p?.image },
+    { name: "authorBn", label: "লেখক (বাংলা)", defaultValue: p?.authorBn },
+    { name: "authorEn", label: "Author (English)", defaultValue: p?.authorEn },
     { name: "excerptBn", label: "সংক্ষেপ (বাংলা)", textarea: true, rows: 2, defaultValue: p?.excerptBn },
     { name: "excerptEn", label: "Excerpt (English)", textarea: true, rows: 2, defaultValue: p?.excerptEn },
     { name: "bodyBn", label: "বিস্তারিত (বাংলা)", textarea: true, rows: 8, defaultValue: p?.bodyBn },

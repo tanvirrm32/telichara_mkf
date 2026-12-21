@@ -38,6 +38,13 @@ model Activity {
   image       String
   locationBn  String   @default("")
   locationEn  String   @default("")
+  subtitleBn  String   @default("")
+  subtitleEn  String   @default("")
+  budget      Int      @default(0)
+  progress    Int      @default(0)
+  beneficiariesBn String @default("")
+  beneficiariesEn String @default("")
+  sortOrder   Int      @default(0)
   date        DateTime @default(now())
   published   Boolean  @default(true)
   createdAt   DateTime @default(now())
@@ -55,9 +62,17 @@ model Post {
   bodyBn    String
   bodyEn    String
   image     String   @default("")
+  authorBn  String   @default("")
+  authorEn  String   @default("")
   published Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
 }
 
 model Photo {

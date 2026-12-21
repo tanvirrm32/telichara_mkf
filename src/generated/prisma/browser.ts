@@ -38,6 +38,11 @@ export type Activity = Prisma.ActivityModel
  */
 export type Post = Prisma.PostModel
 /**
+ * Model Subscriber
+ * 
+ */
+export type Subscriber = Prisma.SubscriberModel
+/**
  * Model Photo
  * 
  */

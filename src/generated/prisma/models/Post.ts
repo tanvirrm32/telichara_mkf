@@ -45,6 +45,8 @@ export type PostMinAggregateOutputType = {
   bodyBn: string | null
   bodyEn: string | null
   image: string | null
+  authorBn: string | null
+  authorEn: string | null
   published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,6 +63,8 @@ export type PostMaxAggregateOutputType = {
   bodyBn: string | null
   bodyEn: string | null
   image: string | null
+  authorBn: string | null
+  authorEn: string | null
   published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -77,6 +81,8 @@ export type PostCountAggregateOutputType = {
   bodyBn: number
   bodyEn: number
   image: number
+  authorBn: number
+  authorEn: number
   published: number
   createdAt: number
   updatedAt: number
@@ -103,6 +109,8 @@ export type PostMinAggregateInputType = {
   bodyBn?: true
   bodyEn?: true
   image?: true
+  authorBn?: true
+  authorEn?: true
   published?: true
   createdAt?: true
   updatedAt?: true
@@ -119,6 +127,8 @@ export type PostMaxAggregateInputType = {
   bodyBn?: true
   bodyEn?: true
   image?: true
+  authorBn?: true
+  authorEn?: true
   published?: true
   createdAt?: true
   updatedAt?: true
@@ -135,6 +145,8 @@ export type PostCountAggregateInputType = {
   bodyBn?: true
   bodyEn?: true
   image?: true
+  authorBn?: true
+  authorEn?: true
   published?: true
   createdAt?: true
   updatedAt?: true
@@ -238,6 +250,8 @@ export type PostGroupByOutputType = {
   bodyBn: string
   bodyEn: string
   image: string
+  authorBn: string
+  authorEn: string
   published: boolean
   createdAt: Date
   updatedAt: Date
@@ -277,6 +291,8 @@ export type PostWhereInput = {
   bodyBn?: Prisma.StringFilter<"Post"> | string
   bodyEn?: Prisma.StringFilter<"Post"> | string
   image?: Prisma.StringFilter<"Post"> | string
+  authorBn?: Prisma.StringFilter<"Post"> | string
+  authorEn?: Prisma.StringFilter<"Post"> | string
   published?: Prisma.BoolFilter<"Post"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Post"> | Date | string
@@ -293,6 +309,8 @@ export type PostOrderByWithRelationInput = {
   bodyBn?: Prisma.SortOrder
   bodyEn?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  authorBn?: Prisma.SortOrder
+  authorEn?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -312,6 +330,8 @@ export type PostWhereUniqueInput = Prisma.AtLeast<{
   bodyBn?: Prisma.StringFilter<"Post"> | string
   bodyEn?: Prisma.StringFilter<"Post"> | string
   image?: Prisma.StringFilter<"Post"> | string
+  authorBn?: Prisma.StringFilter<"Post"> | string
+  authorEn?: Prisma.StringFilter<"Post"> | string
   published?: Prisma.BoolFilter<"Post"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Post"> | Date | string
@@ -328,6 +348,8 @@ export type PostOrderByWithAggregationInput = {
   bodyBn?: Prisma.SortOrder
   bodyEn?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  authorBn?: Prisma.SortOrder
+  authorEn?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -352,6 +374,8 @@ export type PostScalarWhereWithAggregatesInput = {
   bodyBn?: Prisma.StringWithAggregatesFilter<"Post"> | string
   bodyEn?: Prisma.StringWithAggregatesFilter<"Post"> | string
   image?: Prisma.StringWithAggregatesFilter<"Post"> | string
+  authorBn?: Prisma.StringWithAggregatesFilter<"Post"> | string
+  authorEn?: Prisma.StringWithAggregatesFilter<"Post"> | string
   published?: Prisma.BoolWithAggregatesFilter<"Post"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Post"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Post"> | Date | string
@@ -367,6 +391,8 @@ export type PostCreateInput = {
   bodyBn: string
   bodyEn: string
   image?: string
+  authorBn?: string
+  authorEn?: string
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -383,6 +409,8 @@ export type PostUncheckedCreateInput = {
   bodyBn: string
   bodyEn: string
   image?: string
+  authorBn?: string
+  authorEn?: string
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -398,6 +426,8 @@ export type PostUpdateInput = {
   bodyBn?: Prisma.StringFieldUpdateOperationsInput | string
   bodyEn?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  authorBn?: Prisma.StringFieldUpdateOperationsInput | string
+  authorEn?: Prisma.StringFieldUpdateOperationsInput | string
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -414,6 +444,8 @@ export type PostUncheckedUpdateInput = {
   bodyBn?: Prisma.StringFieldUpdateOperationsInput | string
   bodyEn?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  authorBn?: Prisma.StringFieldUpdateOperationsInput | string
+  authorEn?: Prisma.StringFieldUpdateOperationsInput | string
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -430,6 +462,8 @@ export type PostCreateManyInput = {
   bodyBn: string
   bodyEn: string
   image?: string
+  authorBn?: string
+  authorEn?: string
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -445,6 +479,8 @@ export type PostUpdateManyMutationInput = {
   bodyBn?: Prisma.StringFieldUpdateOperationsInput | string
   bodyEn?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  authorBn?: Prisma.StringFieldUpdateOperationsInput | string
+  authorEn?: Prisma.StringFieldUpdateOperationsInput | string
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -461,6 +497,8 @@ export type PostUncheckedUpdateManyInput = {
   bodyBn?: Prisma.StringFieldUpdateOperationsInput | string
   bodyEn?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  authorBn?: Prisma.StringFieldUpdateOperationsInput | string
+  authorEn?: Prisma.StringFieldUpdateOperationsInput | string
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -477,6 +515,8 @@ export type PostCountOrderByAggregateInput = {
   bodyBn?: Prisma.SortOrder
   bodyEn?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  authorBn?: Prisma.SortOrder
+  authorEn?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -497,6 +537,8 @@ export type PostMaxOrderByAggregateInput = {
   bodyBn?: Prisma.SortOrder
   bodyEn?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  authorBn?: Prisma.SortOrder
+  authorEn?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -513,6 +555,8 @@ export type PostMinOrderByAggregateInput = {
   bodyBn?: Prisma.SortOrder
   bodyEn?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  authorBn?: Prisma.SortOrder
+  authorEn?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -535,6 +579,8 @@ export type PostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   bodyBn?: boolean
   bodyEn?: boolean
   image?: boolean
+  authorBn?: boolean
+  authorEn?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -551,6 +597,8 @@ export type PostSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   bodyBn?: boolean
   bodyEn?: boolean
   image?: boolean
+  authorBn?: boolean
+  authorEn?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -567,6 +615,8 @@ export type PostSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   bodyBn?: boolean
   bodyEn?: boolean
   image?: boolean
+  authorBn?: boolean
+  authorEn?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -583,12 +633,14 @@ export type PostSelectScalar = {
   bodyBn?: boolean
   bodyEn?: boolean
   image?: boolean
+  authorBn?: boolean
+  authorEn?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "category" | "titleBn" | "titleEn" | "excerptBn" | "excerptEn" | "bodyBn" | "bodyEn" | "image" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["post"]>
+export type PostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "category" | "titleBn" | "titleEn" | "excerptBn" | "excerptEn" | "bodyBn" | "bodyEn" | "image" | "authorBn" | "authorEn" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["post"]>
 
 export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Post"
@@ -604,6 +656,8 @@ export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     bodyBn: string
     bodyEn: string
     image: string
+    authorBn: string
+    authorEn: string
     published: boolean
     createdAt: Date
     updatedAt: Date
@@ -1040,6 +1094,8 @@ export interface PostFieldRefs {
   readonly bodyBn: Prisma.FieldRef<"Post", 'String'>
   readonly bodyEn: Prisma.FieldRef<"Post", 'String'>
   readonly image: Prisma.FieldRef<"Post", 'String'>
+  readonly authorBn: Prisma.FieldRef<"Post", 'String'>
+  readonly authorEn: Prisma.FieldRef<"Post", 'String'>
   readonly published: Prisma.FieldRef<"Post", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Post", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Post", 'DateTime'>

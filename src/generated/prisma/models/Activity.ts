@@ -28,10 +28,16 @@ export type AggregateActivity = {
 
 export type ActivityAvgAggregateOutputType = {
   id: number | null
+  budget: number | null
+  progress: number | null
+  sortOrder: number | null
 }
 
 export type ActivitySumAggregateOutputType = {
   id: number | null
+  budget: number | null
+  progress: number | null
+  sortOrder: number | null
 }
 
 export type ActivityMinAggregateOutputType = {
@@ -47,6 +53,13 @@ export type ActivityMinAggregateOutputType = {
   image: string | null
   locationBn: string | null
   locationEn: string | null
+  subtitleBn: string | null
+  subtitleEn: string | null
+  budget: number | null
+  progress: number | null
+  beneficiariesBn: string | null
+  beneficiariesEn: string | null
+  sortOrder: number | null
   date: Date | null
   published: boolean | null
   createdAt: Date | null
@@ -66,6 +79,13 @@ export type ActivityMaxAggregateOutputType = {
   image: string | null
   locationBn: string | null
   locationEn: string | null
+  subtitleBn: string | null
+  subtitleEn: string | null
+  budget: number | null
+  progress: number | null
+  beneficiariesBn: string | null
+  beneficiariesEn: string | null
+  sortOrder: number | null
   date: Date | null
   published: boolean | null
   createdAt: Date | null
@@ -85,6 +105,13 @@ export type ActivityCountAggregateOutputType = {
   image: number
   locationBn: number
   locationEn: number
+  subtitleBn: number
+  subtitleEn: number
+  budget: number
+  progress: number
+  beneficiariesBn: number
+  beneficiariesEn: number
+  sortOrder: number
   date: number
   published: number
   createdAt: number
@@ -95,10 +122,16 @@ export type ActivityCountAggregateOutputType = {
 
 export type ActivityAvgAggregateInputType = {
   id?: true
+  budget?: true
+  progress?: true
+  sortOrder?: true
 }
 
 export type ActivitySumAggregateInputType = {
   id?: true
+  budget?: true
+  progress?: true
+  sortOrder?: true
 }
 
 export type ActivityMinAggregateInputType = {
@@ -114,6 +147,13 @@ export type ActivityMinAggregateInputType = {
   image?: true
   locationBn?: true
   locationEn?: true
+  subtitleBn?: true
+  subtitleEn?: true
+  budget?: true
+  progress?: true
+  beneficiariesBn?: true
+  beneficiariesEn?: true
+  sortOrder?: true
   date?: true
   published?: true
   createdAt?: true
@@ -133,6 +173,13 @@ export type ActivityMaxAggregateInputType = {
   image?: true
   locationBn?: true
   locationEn?: true
+  subtitleBn?: true
+  subtitleEn?: true
+  budget?: true
+  progress?: true
+  beneficiariesBn?: true
+  beneficiariesEn?: true
+  sortOrder?: true
   date?: true
   published?: true
   createdAt?: true
@@ -152,6 +199,13 @@ export type ActivityCountAggregateInputType = {
   image?: true
   locationBn?: true
   locationEn?: true
+  subtitleBn?: true
+  subtitleEn?: true
+  budget?: true
+  progress?: true
+  beneficiariesBn?: true
+  beneficiariesEn?: true
+  sortOrder?: true
   date?: true
   published?: true
   createdAt?: true
@@ -258,6 +312,13 @@ export type ActivityGroupByOutputType = {
   image: string
   locationBn: string
   locationEn: string
+  subtitleBn: string
+  subtitleEn: string
+  budget: number
+  progress: number
+  beneficiariesBn: string
+  beneficiariesEn: string
+  sortOrder: number
   date: Date
   published: boolean
   createdAt: Date
@@ -300,6 +361,13 @@ export type ActivityWhereInput = {
   image?: Prisma.StringFilter<"Activity"> | string
   locationBn?: Prisma.StringFilter<"Activity"> | string
   locationEn?: Prisma.StringFilter<"Activity"> | string
+  subtitleBn?: Prisma.StringFilter<"Activity"> | string
+  subtitleEn?: Prisma.StringFilter<"Activity"> | string
+  budget?: Prisma.IntFilter<"Activity"> | number
+  progress?: Prisma.IntFilter<"Activity"> | number
+  beneficiariesBn?: Prisma.StringFilter<"Activity"> | string
+  beneficiariesEn?: Prisma.StringFilter<"Activity"> | string
+  sortOrder?: Prisma.IntFilter<"Activity"> | number
   date?: Prisma.DateTimeFilter<"Activity"> | Date | string
   published?: Prisma.BoolFilter<"Activity"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
@@ -319,6 +387,13 @@ export type ActivityOrderByWithRelationInput = {
   image?: Prisma.SortOrder
   locationBn?: Prisma.SortOrder
   locationEn?: Prisma.SortOrder
+  subtitleBn?: Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrder
+  budget?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
+  beneficiariesBn?: Prisma.SortOrder
+  beneficiariesEn?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   date?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -341,6 +416,13 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   image?: Prisma.StringFilter<"Activity"> | string
   locationBn?: Prisma.StringFilter<"Activity"> | string
   locationEn?: Prisma.StringFilter<"Activity"> | string
+  subtitleBn?: Prisma.StringFilter<"Activity"> | string
+  subtitleEn?: Prisma.StringFilter<"Activity"> | string
+  budget?: Prisma.IntFilter<"Activity"> | number
+  progress?: Prisma.IntFilter<"Activity"> | number
+  beneficiariesBn?: Prisma.StringFilter<"Activity"> | string
+  beneficiariesEn?: Prisma.StringFilter<"Activity"> | string
+  sortOrder?: Prisma.IntFilter<"Activity"> | number
   date?: Prisma.DateTimeFilter<"Activity"> | Date | string
   published?: Prisma.BoolFilter<"Activity"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
@@ -360,6 +442,13 @@ export type ActivityOrderByWithAggregationInput = {
   image?: Prisma.SortOrder
   locationBn?: Prisma.SortOrder
   locationEn?: Prisma.SortOrder
+  subtitleBn?: Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrder
+  budget?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
+  beneficiariesBn?: Prisma.SortOrder
+  beneficiariesEn?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   date?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -387,6 +476,13 @@ export type ActivityScalarWhereWithAggregatesInput = {
   image?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   locationBn?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   locationEn?: Prisma.StringWithAggregatesFilter<"Activity"> | string
+  subtitleBn?: Prisma.StringWithAggregatesFilter<"Activity"> | string
+  subtitleEn?: Prisma.StringWithAggregatesFilter<"Activity"> | string
+  budget?: Prisma.IntWithAggregatesFilter<"Activity"> | number
+  progress?: Prisma.IntWithAggregatesFilter<"Activity"> | number
+  beneficiariesBn?: Prisma.StringWithAggregatesFilter<"Activity"> | string
+  beneficiariesEn?: Prisma.StringWithAggregatesFilter<"Activity"> | string
+  sortOrder?: Prisma.IntWithAggregatesFilter<"Activity"> | number
   date?: Prisma.DateTimeWithAggregatesFilter<"Activity"> | Date | string
   published?: Prisma.BoolWithAggregatesFilter<"Activity"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Activity"> | Date | string
@@ -405,6 +501,13 @@ export type ActivityCreateInput = {
   image: string
   locationBn?: string
   locationEn?: string
+  subtitleBn?: string
+  subtitleEn?: string
+  budget?: number
+  progress?: number
+  beneficiariesBn?: string
+  beneficiariesEn?: string
+  sortOrder?: number
   date?: Date | string
   published?: boolean
   createdAt?: Date | string
@@ -424,6 +527,13 @@ export type ActivityUncheckedCreateInput = {
   image: string
   locationBn?: string
   locationEn?: string
+  subtitleBn?: string
+  subtitleEn?: string
+  budget?: number
+  progress?: number
+  beneficiariesBn?: string
+  beneficiariesEn?: string
+  sortOrder?: number
   date?: Date | string
   published?: boolean
   createdAt?: Date | string
@@ -442,6 +552,13 @@ export type ActivityUpdateInput = {
   image?: Prisma.StringFieldUpdateOperationsInput | string
   locationBn?: Prisma.StringFieldUpdateOperationsInput | string
   locationEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleBn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  budget?: Prisma.IntFieldUpdateOperationsInput | number
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  beneficiariesBn?: Prisma.StringFieldUpdateOperationsInput | string
+  beneficiariesEn?: Prisma.StringFieldUpdateOperationsInput | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -461,6 +578,13 @@ export type ActivityUncheckedUpdateInput = {
   image?: Prisma.StringFieldUpdateOperationsInput | string
   locationBn?: Prisma.StringFieldUpdateOperationsInput | string
   locationEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleBn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  budget?: Prisma.IntFieldUpdateOperationsInput | number
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  beneficiariesBn?: Prisma.StringFieldUpdateOperationsInput | string
+  beneficiariesEn?: Prisma.StringFieldUpdateOperationsInput | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -480,6 +604,13 @@ export type ActivityCreateManyInput = {
   image: string
   locationBn?: string
   locationEn?: string
+  subtitleBn?: string
+  subtitleEn?: string
+  budget?: number
+  progress?: number
+  beneficiariesBn?: string
+  beneficiariesEn?: string
+  sortOrder?: number
   date?: Date | string
   published?: boolean
   createdAt?: Date | string
@@ -498,6 +629,13 @@ export type ActivityUpdateManyMutationInput = {
   image?: Prisma.StringFieldUpdateOperationsInput | string
   locationBn?: Prisma.StringFieldUpdateOperationsInput | string
   locationEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleBn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  budget?: Prisma.IntFieldUpdateOperationsInput | number
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  beneficiariesBn?: Prisma.StringFieldUpdateOperationsInput | string
+  beneficiariesEn?: Prisma.StringFieldUpdateOperationsInput | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -517,6 +655,13 @@ export type ActivityUncheckedUpdateManyInput = {
   image?: Prisma.StringFieldUpdateOperationsInput | string
   locationBn?: Prisma.StringFieldUpdateOperationsInput | string
   locationEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleBn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  budget?: Prisma.IntFieldUpdateOperationsInput | number
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  beneficiariesBn?: Prisma.StringFieldUpdateOperationsInput | string
+  beneficiariesEn?: Prisma.StringFieldUpdateOperationsInput | string
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -536,6 +681,13 @@ export type ActivityCountOrderByAggregateInput = {
   image?: Prisma.SortOrder
   locationBn?: Prisma.SortOrder
   locationEn?: Prisma.SortOrder
+  subtitleBn?: Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrder
+  budget?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
+  beneficiariesBn?: Prisma.SortOrder
+  beneficiariesEn?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   date?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -544,6 +696,9 @@ export type ActivityCountOrderByAggregateInput = {
 
 export type ActivityAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  budget?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
 }
 
 export type ActivityMaxOrderByAggregateInput = {
@@ -559,6 +714,13 @@ export type ActivityMaxOrderByAggregateInput = {
   image?: Prisma.SortOrder
   locationBn?: Prisma.SortOrder
   locationEn?: Prisma.SortOrder
+  subtitleBn?: Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrder
+  budget?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
+  beneficiariesBn?: Prisma.SortOrder
+  beneficiariesEn?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   date?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -578,6 +740,13 @@ export type ActivityMinOrderByAggregateInput = {
   image?: Prisma.SortOrder
   locationBn?: Prisma.SortOrder
   locationEn?: Prisma.SortOrder
+  subtitleBn?: Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrder
+  budget?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
+  beneficiariesBn?: Prisma.SortOrder
+  beneficiariesEn?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
   date?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -586,6 +755,9 @@ export type ActivityMinOrderByAggregateInput = {
 
 export type ActivitySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  budget?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
+  sortOrder?: Prisma.SortOrder
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -607,6 +779,13 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   image?: boolean
   locationBn?: boolean
   locationEn?: boolean
+  subtitleBn?: boolean
+  subtitleEn?: boolean
+  budget?: boolean
+  progress?: boolean
+  beneficiariesBn?: boolean
+  beneficiariesEn?: boolean
+  sortOrder?: boolean
   date?: boolean
   published?: boolean
   createdAt?: boolean
@@ -626,6 +805,13 @@ export type ActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   image?: boolean
   locationBn?: boolean
   locationEn?: boolean
+  subtitleBn?: boolean
+  subtitleEn?: boolean
+  budget?: boolean
+  progress?: boolean
+  beneficiariesBn?: boolean
+  beneficiariesEn?: boolean
+  sortOrder?: boolean
   date?: boolean
   published?: boolean
   createdAt?: boolean
@@ -645,6 +831,13 @@ export type ActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   image?: boolean
   locationBn?: boolean
   locationEn?: boolean
+  subtitleBn?: boolean
+  subtitleEn?: boolean
+  budget?: boolean
+  progress?: boolean
+  beneficiariesBn?: boolean
+  beneficiariesEn?: boolean
+  sortOrder?: boolean
   date?: boolean
   published?: boolean
   createdAt?: boolean
@@ -664,13 +857,20 @@ export type ActivitySelectScalar = {
   image?: boolean
   locationBn?: boolean
   locationEn?: boolean
+  subtitleBn?: boolean
+  subtitleEn?: boolean
+  budget?: boolean
+  progress?: boolean
+  beneficiariesBn?: boolean
+  beneficiariesEn?: boolean
+  sortOrder?: boolean
   date?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "category" | "titleBn" | "titleEn" | "excerptBn" | "excerptEn" | "bodyBn" | "bodyEn" | "image" | "locationBn" | "locationEn" | "date" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["activity"]>
+export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "category" | "titleBn" | "titleEn" | "excerptBn" | "excerptEn" | "bodyBn" | "bodyEn" | "image" | "locationBn" | "locationEn" | "subtitleBn" | "subtitleEn" | "budget" | "progress" | "beneficiariesBn" | "beneficiariesEn" | "sortOrder" | "date" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["activity"]>
 
 export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Activity"
@@ -688,6 +888,13 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     image: string
     locationBn: string
     locationEn: string
+    subtitleBn: string
+    subtitleEn: string
+    budget: number
+    progress: number
+    beneficiariesBn: string
+    beneficiariesEn: string
+    sortOrder: number
     date: Date
     published: boolean
     createdAt: Date
@@ -1127,6 +1334,13 @@ export interface ActivityFieldRefs {
   readonly image: Prisma.FieldRef<"Activity", 'String'>
   readonly locationBn: Prisma.FieldRef<"Activity", 'String'>
   readonly locationEn: Prisma.FieldRef<"Activity", 'String'>
+  readonly subtitleBn: Prisma.FieldRef<"Activity", 'String'>
+  readonly subtitleEn: Prisma.FieldRef<"Activity", 'String'>
+  readonly budget: Prisma.FieldRef<"Activity", 'Int'>
+  readonly progress: Prisma.FieldRef<"Activity", 'Int'>
+  readonly beneficiariesBn: Prisma.FieldRef<"Activity", 'String'>
+  readonly beneficiariesEn: Prisma.FieldRef<"Activity", 'String'>
+  readonly sortOrder: Prisma.FieldRef<"Activity", 'Int'>
   readonly date: Prisma.FieldRef<"Activity", 'DateTime'>
   readonly published: Prisma.FieldRef<"Activity", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Activity", 'DateTime'>

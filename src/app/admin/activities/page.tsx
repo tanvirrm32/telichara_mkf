@@ -8,10 +8,10 @@ import { dict } from "@/lib/i18n";
 
 export default async function AdminActivities() {
   await requireUser();
-  const items = await prisma.activity.findMany({ orderBy: { date: "desc" } });
+  const items = await prisma.activity.findMany({ orderBy: [{ sortOrder: "asc" }, { date: "desc" }] });
   return (
     <div>
-      <AdminHeader title="কার্যক্রম" newHref="/admin/activities/new" newLabel="+ নতুন কার্যক্রম" />
+      <AdminHeader title="প্রকল্পসমূহ" newHref="/admin/activities/new" newLabel="+ নতুন প্রকল্প" />
       <div className="mt-6 overflow-x-auto rounded-3xl bg-white shadow-md shadow-deep/5">
         <table className={tableCls}>
           <thead><tr className="border-b">

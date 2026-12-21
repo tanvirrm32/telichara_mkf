@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-deep: #0b3d2a;
-  --color-deep-2: #072a1d;
-  --color-leaf: #00a86b;
-  --color-lime: #c8f31d;
-  --color-gold: #f2c14e;
+  --color-deep: #06351f;
+  --color-deep-2: #042416;
+  --color-leaf: #0a7a4a;
+  --color-lime: #9be15d;
+  --color-gold: #f5a800;
+  --color-gold-2: #ffc21a;
   --color-cream: #fdf6e3;
-  --color-paper: #f7f5ee;
+  --color-paper: #faf7f0;
   --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", var(--font-hind), "Hind Siliguri", system-ui, sans-serif;
 }
 
@@ -16,8 +17,13 @@
   font-weight: 700;
 }
 
+.serif-bn {
+  font-family: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
+  font-weight: 700;
+}
+
 html { scroll-behavior: smooth; }
-body { background: var(--color-paper); color: #1c2b22; font-family: var(--font-sans); }
+body { background: var(--color-paper); color: #1c2b22; font-family: var(--font-sans); overflow-x: hidden; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(26px); }
@@ -29,10 +35,26 @@ body { background: var(--color-paper); color: #1c2b22; font-family: var(--font-s
 .fade-up-3 { animation-delay: 0.36s; }
 
 .card-hover { transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s; }
-.card-hover:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(7,42,29,0.18); }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(4,36,22,0.18); }
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: tickerScroll 36s linear infinite;
+  will-change: transform;
+}
+.ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .fade-up { animation: none; }
+}
 
 input, textarea, select { outline: none; }
 input:focus, textarea:focus, select:focus {
   border-color: var(--color-leaf) !important;
-  box-shadow: 0 0 0 3px rgba(0,168,107,0.18);
+  box-shadow: 0 0 0 3px rgba(10,122,74,0.18);
 }
