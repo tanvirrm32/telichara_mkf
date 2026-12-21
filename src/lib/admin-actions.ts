@@ -195,6 +195,7 @@ export async function saveNotice(_prev: AdminFormState, form: FormData): Promise
   await requireUser();
   const id = req(form, "id");
   const data = {
+    categoryBn: req(form, "categoryBn"), categoryEn: req(form, "categoryEn"),
     titleBn: req(form, "titleBn"), titleEn: req(form, "titleEn"),
     bodyBn: req(form, "bodyBn"), bodyEn: req(form, "bodyEn"),
     date: req(form, "date") ? new Date(req(form, "date")) : new Date(),
@@ -218,12 +219,21 @@ export async function deleteNotice(form: FormData) {
 }
 
 // ---- Fund transparency (Admin only) ----
-export async function saveTotalFund(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
+export async function saveFundSummary(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireAdmin();
-  const value = String(Math.max(0, Math.round(Number(req(form, "total_fund")) || 0)));
-  await prisma.setting.upsert({
-    where: { key: "total_fund" }, update: { value }, create: { key: "total_fund", value },
-  });
+  const numKeys = ["fund_total_income", "fund_total_expense", "fund_ongoing_collected", "fund_target", "fund_ongoing_projects"];
+  const textKeys = ["fund_fiscal_bn", "fund_fiscal_en", "fund_auditor_bn", "fund_auditor_en", "fund_reg_bn", "fund_reg_en"];
+  for (const key of numKeys) {
+    const value = String(Math.max(0, Math.round(Number(req(form, key)) || 0)));
+    await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
+  }
+  for (const key of textKeys) {
+    const value = req(form, key);
+    await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
+  }
+  // keep legacy total_fund in sync with total income
+  const income = String(Math.max(0, Math.round(Number(req(form, "fund_total_income")) || 0)));
+  await prisma.setting.upsert({ where: { key: "total_fund" }, update: { value: income }, create: { key: "total_fund", value: income } });
   revalidatePath("/", "layout");
   return { ok: true };
 }

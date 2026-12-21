@@ -111,6 +111,8 @@ model Setting {
 model Notice {
   id        Int      @id @default(autoincrement())
   slug      String   @unique
+  categoryBn String  @default("")
+  categoryEn String  @default("")
   titleBn   String
   titleEn   String   @default("")
   bodyBn    String   @default("")

@@ -37,6 +37,8 @@ export type NoticeSumAggregateOutputType = {
 export type NoticeMinAggregateOutputType = {
   id: number | null
   slug: string | null
+  categoryBn: string | null
+  categoryEn: string | null
   titleBn: string | null
   titleEn: string | null
   bodyBn: string | null
@@ -51,6 +53,8 @@ export type NoticeMinAggregateOutputType = {
 export type NoticeMaxAggregateOutputType = {
   id: number | null
   slug: string | null
+  categoryBn: string | null
+  categoryEn: string | null
   titleBn: string | null
   titleEn: string | null
   bodyBn: string | null
@@ -65,6 +69,8 @@ export type NoticeMaxAggregateOutputType = {
 export type NoticeCountAggregateOutputType = {
   id: number
   slug: number
+  categoryBn: number
+  categoryEn: number
   titleBn: number
   titleEn: number
   bodyBn: number
@@ -89,6 +95,8 @@ export type NoticeSumAggregateInputType = {
 export type NoticeMinAggregateInputType = {
   id?: true
   slug?: true
+  categoryBn?: true
+  categoryEn?: true
   titleBn?: true
   titleEn?: true
   bodyBn?: true
@@ -103,6 +111,8 @@ export type NoticeMinAggregateInputType = {
 export type NoticeMaxAggregateInputType = {
   id?: true
   slug?: true
+  categoryBn?: true
+  categoryEn?: true
   titleBn?: true
   titleEn?: true
   bodyBn?: true
@@ -117,6 +127,8 @@ export type NoticeMaxAggregateInputType = {
 export type NoticeCountAggregateInputType = {
   id?: true
   slug?: true
+  categoryBn?: true
+  categoryEn?: true
   titleBn?: true
   titleEn?: true
   bodyBn?: true
@@ -218,6 +230,8 @@ export type NoticeGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type NoticeGroupByOutputType = {
   id: number
   slug: string
+  categoryBn: string
+  categoryEn: string
   titleBn: string
   titleEn: string
   bodyBn: string
@@ -255,6 +269,8 @@ export type NoticeWhereInput = {
   NOT?: Prisma.NoticeWhereInput | Prisma.NoticeWhereInput[]
   id?: Prisma.IntFilter<"Notice"> | number
   slug?: Prisma.StringFilter<"Notice"> | string
+  categoryBn?: Prisma.StringFilter<"Notice"> | string
+  categoryEn?: Prisma.StringFilter<"Notice"> | string
   titleBn?: Prisma.StringFilter<"Notice"> | string
   titleEn?: Prisma.StringFilter<"Notice"> | string
   bodyBn?: Prisma.StringFilter<"Notice"> | string
@@ -269,6 +285,8 @@ export type NoticeWhereInput = {
 export type NoticeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  categoryBn?: Prisma.SortOrder
+  categoryEn?: Prisma.SortOrder
   titleBn?: Prisma.SortOrder
   titleEn?: Prisma.SortOrder
   bodyBn?: Prisma.SortOrder
@@ -286,6 +304,8 @@ export type NoticeWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.NoticeWhereInput | Prisma.NoticeWhereInput[]
   OR?: Prisma.NoticeWhereInput[]
   NOT?: Prisma.NoticeWhereInput | Prisma.NoticeWhereInput[]
+  categoryBn?: Prisma.StringFilter<"Notice"> | string
+  categoryEn?: Prisma.StringFilter<"Notice"> | string
   titleBn?: Prisma.StringFilter<"Notice"> | string
   titleEn?: Prisma.StringFilter<"Notice"> | string
   bodyBn?: Prisma.StringFilter<"Notice"> | string
@@ -300,6 +320,8 @@ export type NoticeWhereUniqueInput = Prisma.AtLeast<{
 export type NoticeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  categoryBn?: Prisma.SortOrder
+  categoryEn?: Prisma.SortOrder
   titleBn?: Prisma.SortOrder
   titleEn?: Prisma.SortOrder
   bodyBn?: Prisma.SortOrder
@@ -322,6 +344,8 @@ export type NoticeScalarWhereWithAggregatesInput = {
   NOT?: Prisma.NoticeScalarWhereWithAggregatesInput | Prisma.NoticeScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Notice"> | number
   slug?: Prisma.StringWithAggregatesFilter<"Notice"> | string
+  categoryBn?: Prisma.StringWithAggregatesFilter<"Notice"> | string
+  categoryEn?: Prisma.StringWithAggregatesFilter<"Notice"> | string
   titleBn?: Prisma.StringWithAggregatesFilter<"Notice"> | string
   titleEn?: Prisma.StringWithAggregatesFilter<"Notice"> | string
   bodyBn?: Prisma.StringWithAggregatesFilter<"Notice"> | string
@@ -335,6 +359,8 @@ export type NoticeScalarWhereWithAggregatesInput = {
 
 export type NoticeCreateInput = {
   slug: string
+  categoryBn?: string
+  categoryEn?: string
   titleBn: string
   titleEn?: string
   bodyBn?: string
@@ -349,6 +375,8 @@ export type NoticeCreateInput = {
 export type NoticeUncheckedCreateInput = {
   id?: number
   slug: string
+  categoryBn?: string
+  categoryEn?: string
   titleBn: string
   titleEn?: string
   bodyBn?: string
@@ -362,6 +390,8 @@ export type NoticeUncheckedCreateInput = {
 
 export type NoticeUpdateInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryBn?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryEn?: Prisma.StringFieldUpdateOperationsInput | string
   titleBn?: Prisma.StringFieldUpdateOperationsInput | string
   titleEn?: Prisma.StringFieldUpdateOperationsInput | string
   bodyBn?: Prisma.StringFieldUpdateOperationsInput | string
@@ -376,6 +406,8 @@ export type NoticeUpdateInput = {
 export type NoticeUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryBn?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryEn?: Prisma.StringFieldUpdateOperationsInput | string
   titleBn?: Prisma.StringFieldUpdateOperationsInput | string
   titleEn?: Prisma.StringFieldUpdateOperationsInput | string
   bodyBn?: Prisma.StringFieldUpdateOperationsInput | string
@@ -390,6 +422,8 @@ export type NoticeUncheckedUpdateInput = {
 export type NoticeCreateManyInput = {
   id?: number
   slug: string
+  categoryBn?: string
+  categoryEn?: string
   titleBn: string
   titleEn?: string
   bodyBn?: string
@@ -403,6 +437,8 @@ export type NoticeCreateManyInput = {
 
 export type NoticeUpdateManyMutationInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryBn?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryEn?: Prisma.StringFieldUpdateOperationsInput | string
   titleBn?: Prisma.StringFieldUpdateOperationsInput | string
   titleEn?: Prisma.StringFieldUpdateOperationsInput | string
   bodyBn?: Prisma.StringFieldUpdateOperationsInput | string
@@ -417,6 +453,8 @@ export type NoticeUpdateManyMutationInput = {
 export type NoticeUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryBn?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryEn?: Prisma.StringFieldUpdateOperationsInput | string
   titleBn?: Prisma.StringFieldUpdateOperationsInput | string
   titleEn?: Prisma.StringFieldUpdateOperationsInput | string
   bodyBn?: Prisma.StringFieldUpdateOperationsInput | string
@@ -431,6 +469,8 @@ export type NoticeUncheckedUpdateManyInput = {
 export type NoticeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  categoryBn?: Prisma.SortOrder
+  categoryEn?: Prisma.SortOrder
   titleBn?: Prisma.SortOrder
   titleEn?: Prisma.SortOrder
   bodyBn?: Prisma.SortOrder
@@ -449,6 +489,8 @@ export type NoticeAvgOrderByAggregateInput = {
 export type NoticeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  categoryBn?: Prisma.SortOrder
+  categoryEn?: Prisma.SortOrder
   titleBn?: Prisma.SortOrder
   titleEn?: Prisma.SortOrder
   bodyBn?: Prisma.SortOrder
@@ -463,6 +505,8 @@ export type NoticeMaxOrderByAggregateInput = {
 export type NoticeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  categoryBn?: Prisma.SortOrder
+  categoryEn?: Prisma.SortOrder
   titleBn?: Prisma.SortOrder
   titleEn?: Prisma.SortOrder
   bodyBn?: Prisma.SortOrder
@@ -483,6 +527,8 @@ export type NoticeSumOrderByAggregateInput = {
 export type NoticeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   slug?: boolean
+  categoryBn?: boolean
+  categoryEn?: boolean
   titleBn?: boolean
   titleEn?: boolean
   bodyBn?: boolean
@@ -497,6 +543,8 @@ export type NoticeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type NoticeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   slug?: boolean
+  categoryBn?: boolean
+  categoryEn?: boolean
   titleBn?: boolean
   titleEn?: boolean
   bodyBn?: boolean
@@ -511,6 +559,8 @@ export type NoticeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type NoticeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   slug?: boolean
+  categoryBn?: boolean
+  categoryEn?: boolean
   titleBn?: boolean
   titleEn?: boolean
   bodyBn?: boolean
@@ -525,6 +575,8 @@ export type NoticeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type NoticeSelectScalar = {
   id?: boolean
   slug?: boolean
+  categoryBn?: boolean
+  categoryEn?: boolean
   titleBn?: boolean
   titleEn?: boolean
   bodyBn?: boolean
@@ -536,7 +588,7 @@ export type NoticeSelectScalar = {
   updatedAt?: boolean
 }
 
-export type NoticeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "titleBn" | "titleEn" | "bodyBn" | "bodyEn" | "date" | "pinned" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["notice"]>
+export type NoticeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "categoryBn" | "categoryEn" | "titleBn" | "titleEn" | "bodyBn" | "bodyEn" | "date" | "pinned" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["notice"]>
 
 export type $NoticePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Notice"
@@ -544,6 +596,8 @@ export type $NoticePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     slug: string
+    categoryBn: string
+    categoryEn: string
     titleBn: string
     titleEn: string
     bodyBn: string
@@ -978,6 +1032,8 @@ export interface Prisma__NoticeClient<T, Null = never, ExtArgs extends runtime.T
 export interface NoticeFieldRefs {
   readonly id: Prisma.FieldRef<"Notice", 'Int'>
   readonly slug: Prisma.FieldRef<"Notice", 'String'>
+  readonly categoryBn: Prisma.FieldRef<"Notice", 'String'>
+  readonly categoryEn: Prisma.FieldRef<"Notice", 'String'>
   readonly titleBn: Prisma.FieldRef<"Notice", 'String'>
   readonly titleEn: Prisma.FieldRef<"Notice", 'String'>
   readonly bodyBn: Prisma.FieldRef<"Notice", 'String'>

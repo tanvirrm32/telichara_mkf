@@ -10,6 +10,8 @@ export default function NoticeForm({ n }: { n: Notice | null }) {
         submitLabel="নোটিশ সংরক্ষণ করুন / Save Notice"
         hidden={n ? { id: String(n.id) } : undefined}
         fields={[
+          { name: "categoryBn", label: "ক্যাটাগরি (বাংলা) — যেমন: জরুরি ঘোষণা", defaultValue: n?.categoryBn },
+          { name: "categoryEn", label: "Category (English) — e.g. Urgent Announcement", defaultValue: n?.categoryEn },
           { name: "titleBn", label: "শিরোনাম (বাংলা)", required: true, defaultValue: n?.titleBn },
           { name: "titleEn", label: "Title (English)", defaultValue: n?.titleEn },
           { name: "bodyBn", label: "বিবরণ (বাংলা)", textarea: true, rows: 3, defaultValue: n?.bodyBn },

@@ -206,6 +206,8 @@ export type SettingScalarFieldEnum = (typeof SettingScalarFieldEnum)[keyof typeo
 export const NoticeScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
+  categoryBn: 'categoryBn',
+  categoryEn: 'categoryEn',
   titleBn: 'titleBn',
   titleEn: 'titleEn',
   bodyBn: 'bodyBn',

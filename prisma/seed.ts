@@ -45,7 +45,18 @@ async function main() {
     email: "info@telichara.org",
     address_bn: "তেলিচাড়া, বাংলাদেশ",
     address_en: "Telichara, Bangladesh",
-    total_fund: "500000",
+    total_fund: "1950000",
+    fund_total_income: "1950000",
+    fund_total_expense: "1852500",
+    fund_ongoing_collected: "2620000",
+    fund_target: "3570000",
+    fund_ongoing_projects: "10",
+    fund_fiscal_bn: "অর্থবছর ২০২৫-২০২৬",
+    fund_fiscal_en: "FY 2025-2026",
+    fund_auditor_bn: "রহমান অ্যান্ড কোং (CA)",
+    fund_auditor_en: "Rahman & Co. (CA)",
+    fund_reg_bn: "ঢ-০৯৪৮২",
+    fund_reg_en: "Dha-09482",
   };
   for (const [key, value] of Object.entries(settings)) {
     await prisma.setting.upsert({ where: { key }, update: {}, create: { key, value } });
@@ -202,47 +213,65 @@ async function main() {
     await prisma.photo.createMany({ data: photos });
   }
 
-  // ---- Notices (sample — replace from Admin > নোটিশ) ----
+  // ---- Notices (from user's reference design — editable from Admin > নোটিশ) ----
+  // Remove the old placeholder sample notices from earlier seeds.
+  await prisma.notice.deleteMany({
+    where: { slug: { in: ["winter-clothing-2026", "volunteer-call", "website-launch"] } },
+  });
   const notices = [
     {
-      slug: "winter-clothing-2026",
-      titleBn: "শীতবস্ত্র বিতরণ কর্মসূচি চলমান",
-      titleEn: "Winter Clothing Distribution Ongoing",
-      bodyBn: "এই শীতে অসহায় ও বয়স্ক মানুষের মাঝে কম্বল ও শীতবস্ত্র বিতরণ চলছে। সহযোগিতা করতে বিকাশে অনুদান পাঠান অথবা WhatsApp-এ যোগাযোগ করুন।",
-      bodyEn: "Blanket and winter clothing distribution for helpless and elderly people is ongoing this winter. To support, donate via bKash or contact us on WhatsApp.",
-      date: new Date("2026-12-18"), pinned: true,
+      slug: "winter-blanket-registration-2026",
+      categoryBn: "জরুরি ঘোষণা", categoryEn: "Urgent Announcement",
+      titleBn: "শীতবস্ত্র ও কম্বল বিতরণ কর্মসূচি ২০২৬-এর নিবন্ধন ও তহবিল সংগ্রহ শুরু",
+      titleEn: "Registration & Fund Collection Started for Winter Clothing and Blanket Distribution Programme 2026",
+      bodyBn: "তেলিচাড়া ইউনিয়নের ৯টি ওয়ার্ডের অসহায় ও প্রবীণ শীতার্ত মানুষের জন্য ১,০০০টি উন্নতমানের কম্বল ও শীতবস্ত্র বিতরণের তালিকা প্রস্তুতির কাজ চলছে। ওয়ার্ড প্রতিনিধিদের আগামী ২০ নভেম্বরের মধ্যে যাচাইকৃত তালিকা জমা দেওয়ার অনুরোধ করা হলো।",
+      bodyEn: "Preparation of the beneficiary list is under way to distribute 1,000 quality blankets and winter clothing to helpless and elderly people suffering in the cold across the 9 wards of Telichara Union. Ward representatives are requested to submit the verified list by 20 November.",
+      date: new Date("2026-11-15"), pinned: true,
     },
     {
-      slug: "volunteer-call",
-      titleBn: "স্বেচ্ছাসেবক আহ্বান",
-      titleEn: "Call for Volunteers",
-      bodyBn: "ফাউন্ডেশনের কার্যক্রমে স্বেচ্ছাসেবক হিসেবে যুক্ত হতে চাইলে ওয়েবসাইটের স্বেচ্ছাসেবক ফর্মটি পূরণ করুন।",
-      bodyEn: "If you want to join the foundation's work as a volunteer, please fill in the volunteer form on this website.",
-      date: new Date("2026-12-15"), pinned: false,
+      slug: "eye-diabetes-camp-2026",
+      categoryBn: "মেডিকেল ক্যাম্প", categoryEn: "Medical Camp",
+      titleBn: "তেলিচাড়া ইউনিয়ন পরিষদ প্রাঙ্গণে দিনব্যাপী বিনামূল্যে চক্ষু ও ডায়াবেটিস ক্যাম্প",
+      titleEn: "Day-long Free Eye and Diabetes Camp at Telichara Union Parishad Premises",
+      bodyBn: "আগামী শনিবার সকাল ৯টা থেকে বিকেল ৪টা পর্যন্ত অভিজ্ঞ চিকিৎসকদের তত্ত্বাবধানে বিনামূল্যে চোখ পরীক্ষা ও ডায়াবেটিস স্ক্রিনিং করা হবে। সেবা নিতে জাতীয় পরিচয়পত্রের ফটোকপি সঙ্গে আনুন; প্রবীণ ও অসচ্ছল রোগীদের অগ্রাধিকার দেওয়া হবে।",
+      bodyEn: "Free eye check-ups and diabetes screening by experienced doctors will be held next Saturday from 9 AM to 4 PM. Please bring a photocopy of your National ID card; elderly and underprivileged patients will get priority.",
+      date: new Date("2026-11-22"), pinned: false,
     },
     {
-      slug: "website-launch",
-      titleBn: "ফাউন্ডেশনের ওয়েবসাইট চালু হয়েছে",
-      titleEn: "Foundation Website Launched",
-      bodyBn: "তেলিচাড়া মানব কল্যাণ ফাউন্ডেশনের অফিসিয়াল ওয়েবসাইট চালু হয়েছে। কার্যক্রম, ব্লগ ও তহবিলের হিসাব এখন এখানেই দেখা যাবে।",
-      bodyEn: "The official website of Telichara Manab Kalyan Foundation is now live. Activities, blog and fund accounts can now be seen here.",
-      date: new Date("2026-12-20"), pinned: false,
+      slug: "scholarship-2026",
+      categoryBn: "শিক্ষাবৃত্তি বিজ্ঞপ্তি", categoryEn: "Scholarship Notice",
+      titleBn: "মেধাবী ও অসচ্ছল শিক্ষার্থীদের বার্ষিক শিক্ষাবৃত্তি ২০২৬-এর আবেদন গ্রহণ",
+      titleEn: "Applications Open for Annual Scholarship 2026 for Meritorious and Underprivileged Students",
+      bodyBn: "এসএসসি ও এইচএসসি পর্যায়ের মেধাবী ও অসচ্ছল শিক্ষার্থীদের কাছ থেকে বার্ষিক শিক্ষাবৃত্তির আবেদন গ্রহণ করা হচ্ছে। সর্বশেষ পরীক্ষার ফলাফল ও অভিভাবকের আয়ের সনদসহ আবেদনপত্র ফাউন্ডেশন কার্যালয়ে অথবা WhatsApp-এ জমা দিন।",
+      bodyEn: "Applications are being accepted for the annual scholarship from meritorious and underprivileged SSC and HSC students. Submit your application with the latest exam result and guardian's income certificate at the foundation office or via WhatsApp.",
+      date: new Date("2026-11-28"), pinned: false,
+    },
+    {
+      slug: "quarterly-meeting-audit-2026",
+      categoryBn: "সাধারণ সভা ও অডিট", categoryEn: "General Meeting & Audit",
+      titleBn: "কার্যনির্বাহী কমিটি ও প্রবাসী উপদেষ্টা পরিষদের ত্রৈমাসিক সাধারণ সভা",
+      titleEn: "Quarterly General Meeting of the Executive Committee and Expatriate Advisory Council",
+      bodyBn: "কার্যনির্বাহী কমিটি ও প্রবাসী উপদেষ্টা পরিষদের ত্রৈমাসিক সাধারণ সভায় আয়-ব্যয়ের হিসাব, অডিট প্রতিবেদন ও আগামী প্রকল্পের পরিকল্পনা উপস্থাপন করা হবে। প্রবাসী উপদেষ্টারা অনলাইনে যুক্ত হতে পারবেন; সভার লিংক আগেই জানিয়ে দেওয়া হবে।",
+      bodyEn: "The income and expenditure accounts, audit report and upcoming project plans will be presented at the quarterly general meeting of the Executive Committee and Expatriate Advisory Council. Expatriate advisors may join online; the meeting link will be shared in advance.",
+      date: new Date("2026-12-05"), pinned: false,
     },
   ];
   for (const n of notices) {
-    await prisma.notice.upsert({ where: { slug: n.slug }, update: {}, create: n });
+    await prisma.notice.upsert({ where: { slug: n.slug }, update: n, create: n });
   }
 
-  // ---- Fund projects (PLACEHOLDER amounts — replace with real figures from Admin > তহবিল) ----
+  // ---- Expense categories (figures from user's reference design — editable from Admin > তহবিল) ----
+  // Remove the old placeholder fund projects from earlier seeds.
+  await prisma.fundProject.deleteMany({
+    where: { slug: { in: ["winter", "food", "education", "health", "tree"] } },
+  });
   const fundProjects = [
-    { slug: "winter", nameBn: "শীতবস্ত্র বিতরণ", nameEn: "Winter Clothing", allocated: 150000, spent: 120000, sortOrder: 1 },
-    { slug: "food", nameBn: "খাদ্য সহায়তা", nameEn: "Food Assistance", allocated: 120000, spent: 95000, sortOrder: 2 },
-    { slug: "education", nameBn: "শিক্ষা সহায়তা", nameEn: "Education Support", allocated: 100000, spent: 60000, sortOrder: 3 },
-    { slug: "health", nameBn: "চিকিৎসা সহায়তা", nameEn: "Medical Support", allocated: 70000, spent: 40000, sortOrder: 4 },
-    { slug: "tree", nameBn: "বৃক্ষরোপণ", nameEn: "Tree Plantation", allocated: 60000, spent: 45000, sortOrder: 5 },
+    { slug: "direct-humanitarian", nameBn: "প্রত্যক্ষ মানবিক প্রকল্প বাস্তবায়ন (শিক্ষা, ত্রাণ ও স্বাবলম্বীকরণ)", nameEn: "Direct Humanitarian Project Implementation (Education, Relief & Self-Reliance)", allocated: 0, spent: 1638000, sortOrder: 1 },
+    { slug: "emergency-medical-reserve", nameBn: "জরুরি চিকিৎসা ও ব্লাড ব্যাংক রিজার্ভ ফান্ড", nameEn: "Emergency Medical & Blood Bank Reserve Fund", allocated: 0, spent: 214500, sortOrder: 2 },
+    { slug: "logistics-audit", nameBn: "মাঠপর্যায়ের লজিস্টিকস ও নিরীক্ষা ব্যবস্থাপনা", nameEn: "Field Logistics & Audit Management", allocated: 0, spent: 97500, sortOrder: 3 },
   ];
-  for (const f of fundProjects) {
-    await prisma.fundProject.upsert({ where: { slug: f.slug }, update: {}, create: f });
+  for (const fp of fundProjects) {
+    await prisma.fundProject.upsert({ where: { slug: fp.slug }, update: fp, create: fp });
   }
 
   console.log("Seed complete:", {
