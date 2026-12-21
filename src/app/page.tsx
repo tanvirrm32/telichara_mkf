@@ -50,7 +50,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-b from-deep-2/70 via-deep-2/40 to-deep-2" />
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 text-center">
           <Image src="/logo.png" alt={d.orgName} width={130} height={130} className="fade-up mx-auto rounded-full bg-white/95 p-1 shadow-2xl" />
-          <h1 className="fade-up fade-up-1 mt-8 text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-tight text-cream">
+          <h1 className="hero-title fade-up fade-up-1 mt-8 text-4xl sm:text-6xl lg:text-7xl leading-tight text-cream">
             {d.heroTitle} <span className="text-lime">{d.heroTitleAccent}</span>
           </h1>
           <p className="fade-up fade-up-2 mx-auto mt-6 max-w-3xl text-lg sm:text-xl text-cream/85 leading-relaxed">{d.heroSub}</p>

@@ -8,7 +8,12 @@
   --color-gold: #f2c14e;
   --color-cream: #fdf6e3;
   --color-paper: #f7f5ee;
-  --font-sans: var(--font-hind), "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", var(--font-hind), "Hind Siliguri", system-ui, sans-serif;
+}
+
+.hero-title {
+  font-family: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
+  font-weight: 700;
 }
 
 html { scroll-behavior: smooth; }
