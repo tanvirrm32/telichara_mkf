@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { prisma, getSettings } from "@/lib/db";
-import { getLang, t, fmtNum } from "@/lib/i18n";
+import { getLang, t, fmtNum, fmtDate, pick } from "@/lib/i18n";
+import CountUp from "@/components/CountUp";
 import { ActivityCard, PostCard } from "@/components/Cards";
 
 
@@ -18,11 +19,17 @@ export default async function HomePage() {
   const lang = await getLang();
   const d = t(lang);
   const settings = await getSettings();
-  const [activities, posts, photos] = await Promise.all([
+  const [activities, posts, photos, notices, fundProjects] = await Promise.all([
     prisma.activity.findMany({ where: { published: true }, orderBy: { date: "desc" }, take: 3 }),
     prisma.post.findMany({ where: { published: true }, orderBy: { createdAt: "desc" }, take: 3 }),
     prisma.photo.findMany({ orderBy: { id: "desc" }, take: 8 }),
+    prisma.notice.findMany({ where: { published: true }, orderBy: [{ pinned: "desc" }, { date: "desc" }], take: 5 }),
+    prisma.fundProject.findMany({ orderBy: { sortOrder: "asc" } }),
   ]);
+  const totalFund = Number(settings.total_fund ?? 0);
+  const totalSpent = fundProjects.reduce((sum, f) => sum + f.spent, 0);
+  const remainingFund = totalFund - totalSpent;
+  const money = (n: number) => `৳${fmtNum(lang, n)}`;
 
   const stats = [
     { value: settings.stat_families ?? "0", label: d.statFamilies },
@@ -59,10 +66,38 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-12 sm:px-6 lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="text-center">
-              <p className="text-4xl sm:text-5xl font-extrabold text-lime">{fmtNum(lang, s.value)}+</p>
+              <p className="text-4xl sm:text-5xl font-extrabold text-lime"><CountUp value={Number(s.value)} lang={lang} /></p>
               <p className="mt-2 font-semibold text-cream/85">{s.label}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+
+      {/* Notice board */}
+      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20">
+        <div className="rounded-[2rem] border-2 border-gold/60 bg-cream p-6 shadow-md shadow-deep/5 sm:p-10">
+          <h2 className="flex items-center gap-3 text-3xl sm:text-4xl font-extrabold text-deep">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-deep-2">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11l14-6v14L3 13v-2zM7 13v6a2 2 0 0 0 4 0v-5"/></svg>
+            </span>
+            {d.noticeBoard}
+          </h2>
+          <p className="mt-2 font-semibold text-deep/70">{d.noticeBoardSub}</p>
+          <ul className="mt-8 divide-y divide-deep/10">
+            {notices.map((n) => (
+              <li key={n.id} className="py-5 first:pt-0 last:pb-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  {n.pinned && (
+                    <span className="rounded-full bg-gold px-3 py-0.5 text-xs font-extrabold text-deep-2">📌 {d.pinned}</span>
+                  )}
+                  <h3 className="text-lg sm:text-xl font-bold text-deep">{pick(lang, n.titleBn, n.titleEn)}</h3>
+                  <span className="text-sm font-semibold text-deep/50">{fmtDate(lang, n.date)}</span>
+                </div>
+                <p className="mt-1.5 leading-relaxed text-deep/80">{pick(lang, n.bodyBn, n.bodyEn)}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -124,6 +159,56 @@ export default async function HomePage() {
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {posts.map((p) => <PostCard key={p.id} p={p} lang={lang} d={d} />)}
+          </div>
+        </div>
+      </section>
+
+
+      {/* Fund transparency */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
+        <h2 className="text-center text-3xl sm:text-4xl font-extrabold text-deep">{d.fundTitle}</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center font-semibold text-deep/70">{d.fundSub}</p>
+        <div className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-6">
+          <div className="rounded-3xl bg-deep p-7 text-center shadow-md shadow-deep/10">
+            <p className="font-bold text-cream/80">{d.totalFund}</p>
+            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-lime">{money(totalFund)}</p>
+          </div>
+          <div className="rounded-3xl bg-white p-7 text-center shadow-md shadow-deep/5">
+            <p className="font-bold text-deep/60">{d.totalSpent}</p>
+            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-deep">{money(totalSpent)}</p>
+          </div>
+          <div className="rounded-3xl bg-gold p-7 text-center shadow-md shadow-deep/10">
+            <p className="font-bold text-deep-2/70">{d.remainingFund}</p>
+            <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-deep-2">{money(remainingFund)}</p>
+          </div>
+        </div>
+        <div className="mt-6 overflow-hidden rounded-3xl bg-white shadow-md shadow-deep/5">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left">
+              <thead>
+                <tr className="border-b bg-paper/70">
+                  <th className="px-5 py-3.5 font-extrabold text-deep">{d.project}</th>
+                  <th className="px-5 py-3.5 font-extrabold text-deep">{d.allocated}</th>
+                  <th className="px-5 py-3.5 font-extrabold text-deep">{d.spent}</th>
+                  <th className="px-5 py-3.5 font-extrabold text-deep">{d.remainingFund}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {fundProjects.map((f) => (
+                  <tr key={f.id} className="border-b last:border-0 hover:bg-paper/60">
+                    <td className="px-5 py-4">
+                      <p className="font-bold text-deep">{pick(lang, f.nameBn, f.nameEn)}</p>
+                      <div className="mt-2 h-2 w-44 max-w-full overflow-hidden rounded-full bg-deep/10">
+                        <div className="h-full rounded-full bg-leaf" style={{ width: `${f.allocated > 0 ? Math.min(100, Math.round((f.spent / f.allocated) * 100)) : 0}%` }} />
+                      </div>
+                    </td>
+                    <td className="px-5 py-4 font-semibold text-deep/80">{money(f.allocated)}</td>
+                    <td className="px-5 py-4 font-semibold text-deep/80">{money(f.spent)}</td>
+                    <td className="px-5 py-4 font-bold text-leaf">{money(f.allocated - f.spent)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

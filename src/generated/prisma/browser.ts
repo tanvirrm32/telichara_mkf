@@ -62,3 +62,13 @@ export type Message = Prisma.MessageModel
  * 
  */
 export type Setting = Prisma.SettingModel
+/**
+ * Model Notice
+ * 
+ */
+export type Notice = Prisma.NoticeModel
+/**
+ * Model FundProject
+ * 
+ */
+export type FundProject = Prisma.FundProjectModel

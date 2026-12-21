@@ -107,3 +107,27 @@ model Setting {
   key   String @id
   value String
 }
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  titleBn   String
+  titleEn   String   @default("")
+  bodyBn    String   @default("")
+  bodyEn    String   @default("")
+  date      DateTime @default(now())
+  pinned    Boolean  @default(false)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FundProject {
+  id        Int    @id @default(autoincrement())
+  slug      String @unique
+  nameBn    String
+  nameEn    String @default("")
+  allocated Int    @default(0)
+  spent     Int    @default(0)
+  sortOrder Int    @default(0)
+}

@@ -189,3 +189,66 @@ export async function changeMyPassword(_prev: AdminFormState, form: FormData): P
   });
   return { ok: true };
 }
+
+// ---- Notices ----
+export async function saveNotice(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
+  await requireUser();
+  const id = req(form, "id");
+  const data = {
+    titleBn: req(form, "titleBn"), titleEn: req(form, "titleEn"),
+    bodyBn: req(form, "bodyBn"), bodyEn: req(form, "bodyEn"),
+    date: req(form, "date") ? new Date(req(form, "date")) : new Date(),
+    pinned: form.get("pinned") === "on",
+    published: form.get("published") === "on",
+  };
+  if (!data.titleBn) return { ok: false, error: "বাংলা শিরোনাম আবশ্যক" };
+  if (id) {
+    await prisma.notice.update({ where: { id: Number(id) }, data });
+  } else {
+    await prisma.notice.create({ data: { ...data, slug: slugify(data.titleEn || data.titleBn) } });
+  }
+  revalidatePath("/", "layout");
+  redirect("/admin/notices");
+}
+
+export async function deleteNotice(form: FormData) {
+  await requireUser();
+  await prisma.notice.delete({ where: { id: Number(req(form, "id")) } });
+  revalidatePath("/", "layout");
+}
+
+// ---- Fund transparency (Admin only) ----
+export async function saveTotalFund(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
+  await requireAdmin();
+  const value = String(Math.max(0, Math.round(Number(req(form, "total_fund")) || 0)));
+  await prisma.setting.upsert({
+    where: { key: "total_fund" }, update: { value }, create: { key: "total_fund", value },
+  });
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function saveFundProject(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
+  await requireAdmin();
+  const id = req(form, "id");
+  const data = {
+    nameBn: req(form, "nameBn"), nameEn: req(form, "nameEn"),
+    allocated: Math.max(0, Math.round(Number(req(form, "allocated")) || 0)),
+    spent: Math.max(0, Math.round(Number(req(form, "spent")) || 0)),
+    sortOrder: Math.round(Number(req(form, "sortOrder")) || 0),
+  };
+  if (!data.nameBn) return { ok: false, error: "প্রকল্পের বাংলা নাম আবশ্যক" };
+  if (id) {
+    await prisma.fundProject.update({ where: { id: Number(id) }, data });
+  } else {
+    await prisma.fundProject.create({ data: { ...data, slug: slugify(data.nameEn || data.nameBn) } });
+  }
+  revalidatePath("/", "layout");
+  redirect("/admin/fund");
+}
+
+export async function deleteFundProject(form: FormData) {
+  await requireAdmin();
+  await prisma.fundProject.delete({ where: { id: Number(req(form, "id")) } });
+  revalidatePath("/", "layout");
+}

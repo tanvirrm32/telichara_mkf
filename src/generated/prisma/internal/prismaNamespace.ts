@@ -405,7 +405,9 @@ export const ModelName = {
   Donation: 'Donation',
   Volunteer: 'Volunteer',
   Message: 'Message',
-  Setting: 'Setting'
+  Setting: 'Setting',
+  Notice: 'Notice',
+  FundProject: 'FundProject'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "activity" | "post" | "photo" | "donation" | "volunteer" | "message" | "setting"
+    modelProps: "user" | "session" | "activity" | "post" | "photo" | "donation" | "volunteer" | "message" | "setting" | "notice" | "fundProject"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1091,6 +1093,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Notice: {
+      payload: Prisma.$NoticePayload<ExtArgs>
+      fields: Prisma.NoticeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NoticeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NoticeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        findFirst: {
+          args: Prisma.NoticeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NoticeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        findMany: {
+          args: Prisma.NoticeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>[]
+        }
+        create: {
+          args: Prisma.NoticeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        createMany: {
+          args: Prisma.NoticeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NoticeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>[]
+        }
+        delete: {
+          args: Prisma.NoticeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        update: {
+          args: Prisma.NoticeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        deleteMany: {
+          args: Prisma.NoticeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NoticeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NoticeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>[]
+        }
+        upsert: {
+          args: Prisma.NoticeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoticePayload>
+        }
+        aggregate: {
+          args: Prisma.NoticeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotice>
+        }
+        groupBy: {
+          args: Prisma.NoticeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NoticeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NoticeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NoticeCountAggregateOutputType> | number
+        }
+      }
+    }
+    FundProject: {
+      payload: Prisma.$FundProjectPayload<ExtArgs>
+      fields: Prisma.FundProjectFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FundProjectFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FundProjectFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload>
+        }
+        findFirst: {
+          args: Prisma.FundProjectFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FundProjectFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload>
+        }
+        findMany: {
+          args: Prisma.FundProjectFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload>[]
+        }
+        create: {
+          args: Prisma.FundProjectCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload>
+        }
+        createMany: {
+          args: Prisma.FundProjectCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FundProjectCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload>[]
+        }
+        delete: {
+          args: Prisma.FundProjectDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload>
+        }
+        update: {
+          args: Prisma.FundProjectUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload>
+        }
+        deleteMany: {
+          args: Prisma.FundProjectDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FundProjectUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FundProjectUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload>[]
+        }
+        upsert: {
+          args: Prisma.FundProjectUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FundProjectPayload>
+        }
+        aggregate: {
+          args: Prisma.FundProjectAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFundProject>
+        }
+        groupBy: {
+          args: Prisma.FundProjectGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FundProjectGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FundProjectCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FundProjectCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1251,6 +1401,36 @@ export const SettingScalarFieldEnum = {
 } as const
 
 export type SettingScalarFieldEnum = (typeof SettingScalarFieldEnum)[keyof typeof SettingScalarFieldEnum]
+
+
+export const NoticeScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  titleBn: 'titleBn',
+  titleEn: 'titleEn',
+  bodyBn: 'bodyBn',
+  bodyEn: 'bodyEn',
+  date: 'date',
+  pinned: 'pinned',
+  published: 'published',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NoticeScalarFieldEnum = (typeof NoticeScalarFieldEnum)[keyof typeof NoticeScalarFieldEnum]
+
+
+export const FundProjectScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  nameBn: 'nameBn',
+  nameEn: 'nameEn',
+  allocated: 'allocated',
+  spent: 'spent',
+  sortOrder: 'sortOrder'
+} as const
+
+export type FundProjectScalarFieldEnum = (typeof FundProjectScalarFieldEnum)[keyof typeof FundProjectScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1461,6 +1641,8 @@ export type GlobalOmitConfig = {
   volunteer?: Prisma.VolunteerOmit
   message?: Prisma.MessageOmit
   setting?: Prisma.SettingOmit
+  notice?: Prisma.NoticeOmit
+  fundProject?: Prisma.FundProjectOmit
 }
 
 /* Types for Logging */

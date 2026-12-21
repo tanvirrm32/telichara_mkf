@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Bengali, Hind_Siliguri } from "next/font/google";
+import { Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getLang, t } from "@/lib/i18n";
 import { getSettings } from "@/lib/db";
 
-const bengali = Noto_Sans_Bengali({
-  variable: "--font-bengali",
-  subsets: ["bengali", "latin"],
-  weight: ["400", "600", "700", "800"],
-});
 const hind = Hind_Siliguri({
   variable: "--font-hind",
   subsets: ["bengali", "latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -37,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const d = t(lang);
   const settings = await getSettings();
   return (
-    <html lang={lang} className={`${bengali.variable} ${hind.variable} h-full antialiased`}>
+    <html lang={lang} className={`${hind.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <Header lang={lang} d={d} />
         <main className="flex-1">{children}</main>

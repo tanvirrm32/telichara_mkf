@@ -45,6 +45,7 @@ async function main() {
     email: "info@telichara.org",
     address_bn: "তেলিচাড়া, বাংলাদেশ",
     address_en: "Telichara, Bangladesh",
+    total_fund: "500000",
   };
   for (const [key, value] of Object.entries(settings)) {
     await prisma.setting.upsert({ where: { key }, update: {}, create: { key, value } });
@@ -199,6 +200,49 @@ async function main() {
   ];
   if ((await prisma.photo.count()) === 0) {
     await prisma.photo.createMany({ data: photos });
+  }
+
+  // ---- Notices (sample — replace from Admin > নোটিশ) ----
+  const notices = [
+    {
+      slug: "winter-clothing-2026",
+      titleBn: "শীতবস্ত্র বিতরণ কর্মসূচি চলমান",
+      titleEn: "Winter Clothing Distribution Ongoing",
+      bodyBn: "এই শীতে অসহায় ও বয়স্ক মানুষের মাঝে কম্বল ও শীতবস্ত্র বিতরণ চলছে। সহযোগিতা করতে বিকাশে অনুদান পাঠান অথবা WhatsApp-এ যোগাযোগ করুন।",
+      bodyEn: "Blanket and winter clothing distribution for helpless and elderly people is ongoing this winter. To support, donate via bKash or contact us on WhatsApp.",
+      date: new Date("2026-12-18"), pinned: true,
+    },
+    {
+      slug: "volunteer-call",
+      titleBn: "স্বেচ্ছাসেবক আহ্বান",
+      titleEn: "Call for Volunteers",
+      bodyBn: "ফাউন্ডেশনের কার্যক্রমে স্বেচ্ছাসেবক হিসেবে যুক্ত হতে চাইলে ওয়েবসাইটের স্বেচ্ছাসেবক ফর্মটি পূরণ করুন।",
+      bodyEn: "If you want to join the foundation's work as a volunteer, please fill in the volunteer form on this website.",
+      date: new Date("2026-12-15"), pinned: false,
+    },
+    {
+      slug: "website-launch",
+      titleBn: "ফাউন্ডেশনের ওয়েবসাইট চালু হয়েছে",
+      titleEn: "Foundation Website Launched",
+      bodyBn: "তেলিচাড়া মানব কল্যাণ ফাউন্ডেশনের অফিসিয়াল ওয়েবসাইট চালু হয়েছে। কার্যক্রম, ব্লগ ও তহবিলের হিসাব এখন এখানেই দেখা যাবে।",
+      bodyEn: "The official website of Telichara Manab Kalyan Foundation is now live. Activities, blog and fund accounts can now be seen here.",
+      date: new Date("2026-12-20"), pinned: false,
+    },
+  ];
+  for (const n of notices) {
+    await prisma.notice.upsert({ where: { slug: n.slug }, update: {}, create: n });
+  }
+
+  // ---- Fund projects (PLACEHOLDER amounts — replace with real figures from Admin > তহবিল) ----
+  const fundProjects = [
+    { slug: "winter", nameBn: "শীতবস্ত্র বিতরণ", nameEn: "Winter Clothing", allocated: 150000, spent: 120000, sortOrder: 1 },
+    { slug: "food", nameBn: "খাদ্য সহায়তা", nameEn: "Food Assistance", allocated: 120000, spent: 95000, sortOrder: 2 },
+    { slug: "education", nameBn: "শিক্ষা সহায়তা", nameEn: "Education Support", allocated: 100000, spent: 60000, sortOrder: 3 },
+    { slug: "health", nameBn: "চিকিৎসা সহায়তা", nameEn: "Medical Support", allocated: 70000, spent: 40000, sortOrder: 4 },
+    { slug: "tree", nameBn: "বৃক্ষরোপণ", nameEn: "Tree Plantation", allocated: 60000, spent: 45000, sortOrder: 5 },
+  ];
+  for (const f of fundProjects) {
+    await prisma.fundProject.upsert({ where: { slug: f.slug }, update: {}, create: f });
   }
 
   console.log("Seed complete:", {

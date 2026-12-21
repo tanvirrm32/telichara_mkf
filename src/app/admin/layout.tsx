@@ -17,6 +17,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin/activities", label: "কার্যক্রম" },
     { href: "/admin/blog", label: "ব্লগ" },
     { href: "/admin/gallery", label: "গ্যালারি" },
+    { href: "/admin/notices", label: "নোটিশ বোর্ড" },
+    { href: "/admin/fund", label: "তহবিলের হিসাব" },
     { href: "/admin/donations", label: "অনুদান" },
     { href: "/admin/volunteers", label: "স্বেচ্ছাসেবক" },
     { href: "/admin/messages", label: "বার্তা" },
