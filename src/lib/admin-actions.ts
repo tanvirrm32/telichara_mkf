@@ -152,8 +152,6 @@ export async function saveSettings(_prev: AdminFormState, form: FormData): Promi
     "bkash", "whatsapp", "email", "address_bn", "address_en",
     "ticker_bn", "ticker_en",
     "hero_title_bn", "hero_title_en", "hero_sub_bn", "hero_sub_en", "hero_image",
-    "hero_badge1_bn", "hero_badge1_en", "hero_badge2_bn", "hero_badge2_en",
-    "hero_caption_bn", "hero_caption_en", "hero_quote_bn", "hero_quote_en",
     ...[1, 2, 3, 4].flatMap((i) => [
       `stat${i}_value`, `stat${i}_label_bn`, `stat${i}_label_en`, `stat${i}_sub_bn`, `stat${i}_sub_en`,
     ]),

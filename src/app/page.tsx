@@ -40,10 +40,54 @@ export default async function HomePage() {
       : "মানবতার কল্যাণে, তেলিচাড়ার প্রতিটি পদক্ষেপে আমরা আপনার পাশে।");
   const heroSub = pick(lang, settings.hero_sub_bn ?? "", settings.hero_sub_en ?? "") || d.heroSub;
   const heroImage = settings.hero_image || "/photos/blanket_gather.jpg";
-  const heroBadge1 = pick(lang, settings.hero_badge1_bn ?? "বিনামূল্যে চিকিৎসা ও রক্তদান সেবা", settings.hero_badge1_en ?? "Free Medical & Blood Donation Service");
-  const heroBadge2 = pick(lang, settings.hero_badge2_bn ?? "জরুরি ত্রাণ কার্যক্রম", settings.hero_badge2_en ?? "Emergency Relief Work");
-  const heroCaption = pick(lang, settings.hero_caption_bn ?? "মাঠপর্যায়ের চিত্র ০৩/০৫ · তেলিচাড়া ইউনিয়ন স্বাস্থ্য ক্যাম্প - ২০২৬", settings.hero_caption_en ?? "Field Photo 03/05 · Telichara Union Health Camp - 2026");
-  const heroQuote = pick(lang, settings.hero_quote_bn ?? "গ্রামীণ প্রবীণ ও অসহায় মানুষের দোরগোড়ায় বিনামূল্যে বিশেষজ্ঞ চিকিৎসকের পরামর্শ, স্বাস্থ্য পরীক্ষা ও জীবনরক্ষাকারী ওষুধ পৌঁছে দেওয়া হচ্ছে", settings.hero_quote_en ?? "Free specialist doctor consultation, health check-ups and life-saving medicine are being delivered to the doorsteps of rural elderly and helpless people");
+  const heroSlideTexts = [
+    {
+      captionBn: "শীতবস্ত্র বিতরণ কর্মসূচি - ২০২৬",
+      captionEn: "Winter Clothing Distribution - 2026",
+      quoteBn: "শীতার্ত অসহায় মানুষের হাতে উষ্ণ কম্বল ও শীতবস্ত্র পৌঁছে দিয়ে আমরা তাদের পাশে দাঁড়াচ্ছি",
+      quoteEn: "We stand beside people suffering in the cold by delivering warm blankets and winter clothing into their hands",
+    },
+    {
+      captionBn: "প্রবীণদের পাশে আমরা",
+      captionEn: "Beside Our Elderly",
+      quoteBn: "বয়স্ক ও অসহায় প্রবীণদের মুখে হাসি ফোটানোই আমাদের সবচেয়ে বড় প্রাপ্তি",
+      quoteEn: "Bringing a smile to the faces of elderly and helpless seniors is our greatest reward",
+    },
+    {
+      captionBn: "খাদ্য সহায়তা কার্যক্রম",
+      captionEn: "Food Aid Programme",
+      quoteBn: "দুর্গত ও অসহায় পরিবারের দোরগোড়ায় খাদ্যসামগ্রী পৌঁছে দেওয়া হচ্ছে",
+      quoteEn: "Food supplies are being delivered to the doorsteps of distressed and helpless families",
+    },
+    {
+      captionBn: "বৃক্ষরোপণ কর্মসূচি",
+      captionEn: "Tree Planting Programme",
+      quoteBn: "সবুজ তেলিচাড়া গড়তে আমরা রোপণ করছি হাজারো গাছ, আগামী প্রজন্মের জন্য",
+      quoteEn: "To build a green Telichara, we are planting thousands of trees for the next generation",
+    },
+    {
+      captionBn: "আমাদের স্বেচ্ছাসেবী দল",
+      captionEn: "Our Volunteer Team",
+      quoteBn: "তরুণ স্বেচ্ছাসেবীদের অক্লান্ত পরিশ্রমেই এগিয়ে চলেছে মানবতার এই যাত্রা",
+      quoteEn: "This journey of humanity moves forward through the tireless work of our young volunteers",
+    },
+  ];
+  const heroSlideImages = [
+    heroImage,
+    "/photos/blanket_elder.jpg",
+    "/photos/food.jpg",
+    "/photos/tree_group.jpg",
+    "/photos/group.jpg",
+  ];
+  const padNum = (n: number) =>
+    lang === "bn"
+      ? String(n).padStart(2, "0").replace(/\d/g, (c) => "০১২৩৪৫৬৭৮৯"[Number(c)])
+      : String(n).padStart(2, "0");
+  const heroSlides = heroSlideImages.map((src, i) => ({
+    src,
+    caption: `${lang === "bn" ? "মাঠপর্যায়ের চিত্র" : "Field Photo"} ${padNum(i + 1)}/${padNum(heroSlideImages.length)} · ${pick(lang, heroSlideTexts[i].captionBn, heroSlideTexts[i].captionEn)}`,
+    quote: pick(lang, heroSlideTexts[i].quoteBn, heroSlideTexts[i].quoteEn),
+  }));
 
   const stats = [1, 2, 3, 4].map((i) => ({
     value: Number(settings[`stat${i}_value`] ?? 0),
@@ -105,20 +149,7 @@ export default async function HomePage() {
             <p className="fade-up fade-up-3 mt-4 text-sm font-semibold text-deep/55">{d.heroNote}</p>
           </div>
 
-          <HeroCarousel
-            images={[
-              heroImage,
-              "/photos/blanket_elder.jpg",
-              "/photos/food.jpg",
-              "/photos/tree_group.jpg",
-              "/photos/group.jpg",
-            ]}
-            alt={d.orgName}
-            badge1={heroBadge1}
-            badge2={heroBadge2}
-            caption={heroCaption}
-            quote={heroQuote}
-          />
+          <HeroCarousel slides={heroSlides} alt={d.orgName} />
         </div>
       </section>
 

@@ -1,40 +1,74 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-export default function HeroCarousel({
-  images,
-  alt,
-  badge1,
-  badge2,
-  caption,
-  quote,
-}: {
-  images: string[];
-  alt: string;
-  badge1: string;
-  badge2: string;
+export type HeroSlide = {
+  src: string;
   caption: string;
   quote: string;
+};
+
+export default function HeroCarousel({
+  slides: inputSlides,
+  alt,
+}: {
+  slides: HeroSlide[];
+  alt: string;
 }) {
-  const slides = images.filter((src, i) => src && images.indexOf(src) === i);
+  const slides = inputSlides.filter(
+    (s, i) => s.src && inputSlides.findIndex((x) => x.src === s.src) === i
+  );
   const [index, setIndex] = useState(0);
+  // `shown` lags `index` while the old caption/quote animates out.
+  const [shown, setShown] = useState(0);
+  const [leaving, setLeaving] = useState(false);
   const [paused, setPaused] = useState(false);
   const reducedMotion = useRef(false);
+  const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const indexRef = useRef(0);
 
   useEffect(() => {
     reducedMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return () => {
+      if (swapTimer.current) clearTimeout(swapTimer.current);
+    };
   }, []);
+
+  const goTo = useCallback(
+    (next: number) => {
+      if (next === indexRef.current || slides.length < 2) return;
+      indexRef.current = next;
+      setIndex(next);
+      if (swapTimer.current) clearTimeout(swapTimer.current);
+      if (reducedMotion.current) {
+        setShown(next);
+        setLeaving(false);
+        return;
+      }
+      // Fade/slide the old text down and out, then swap in the new text.
+      setLeaving(true);
+      swapTimer.current = setTimeout(() => {
+        setShown(next);
+        setLeaving(false);
+      }, 380);
+    },
+    [slides.length]
+  );
 
   useEffect(() => {
     if (paused || slides.length < 2) return;
     const id = setInterval(() => {
       if (reducedMotion.current || document.hidden) return;
-      setIndex((i) => (i + 1) % slides.length);
+      goTo((indexRef.current + 1) % slides.length);
     }, 4000);
     return () => clearInterval(id);
-  }, [paused, slides.length]);
+  }, [paused, slides.length, goTo]);
+
+  const text = slides[shown] ?? slides[0];
+  const textState = leaving
+    ? "translate-y-3 opacity-0"
+    : "translate-y-0 opacity-100";
 
   return (
     <div
@@ -47,10 +81,10 @@ export default function HeroCarousel({
       aria-roledescription="carousel"
       aria-label={alt}
     >
-      {slides.map((src, i) => (
+      {slides.map((slide, i) => (
         <Image
-          key={src}
-          src={src}
+          key={slide.src}
+          src={slide.src}
           alt={i === index ? alt : ""}
           aria-hidden={i !== index}
           fill
@@ -61,24 +95,30 @@ export default function HeroCarousel({
           sizes="(max-width:1024px) 100vw, 50vw"
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/25" />
-      <div className="absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-4 sm:p-5">
-        <span className="rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-bold text-white backdrop-blur">
-          {badge1}
-        </span>
-        <span className="rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-bold text-white backdrop-blur">
-          {badge2}
-        </span>
-      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
-        <p className="text-sm font-extrabold text-gold-2">{caption}</p>
-        <p className="mt-2 text-lg font-bold leading-snug sm:text-xl">“{quote}”</p>
+        <div className="flex min-h-[7.25rem] flex-col justify-end sm:min-h-[8rem]" aria-live="polite">
+          <p
+            className={`text-sm font-extrabold text-gold-2 transition-all duration-500 ease-out ${textState} ${
+              leaving ? "delay-0" : "delay-75"
+            }`}
+          >
+            {text?.caption}
+          </p>
+          <p
+            className={`mt-2 text-lg font-bold leading-snug transition-all duration-500 ease-out sm:text-xl ${textState} ${
+              leaving ? "delay-0" : "delay-200"
+            }`}
+          >
+            “{text?.quote}”
+          </p>
+        </div>
         <div className="mt-4 flex gap-1.5">
-          {slides.map((src, i) => (
+          {slides.map((slide, i) => (
             <button
-              key={src}
+              key={slide.src}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => goTo(i)}
               aria-label={`${i + 1} / ${slides.length}`}
               aria-current={i === index}
               className={`h-1.5 rounded-full transition-all duration-500 ${
