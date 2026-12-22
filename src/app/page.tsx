@@ -182,7 +182,7 @@ export default async function HomePage() {
               <h3 className="font-extrabold text-deep">{d.expenseBreakdown}</h3>
               <p className="text-sm font-semibold text-deep/50">{d.percentAmount}</p>
             </div>
-            <div className="mb-8 mt-4 space-y-5">
+            <div className="mt-4 space-y-5">
               {fundProjects.map((fp) => {
                 const pct = totalIncome > 0 ? Math.round((fp.spent / totalIncome) * 100) : 0;
                 return (
@@ -198,15 +198,6 @@ export default async function HomePage() {
                 );
               })}
             </div>
-            <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-deep/10 pt-5">
-              <p className="pt-1 text-sm font-semibold text-deep/60">
-                {d.auditorLabel}: {pick(lang, settings.fund_auditor_bn ?? "রহমান অ্যান্ড কোং (CA)", settings.fund_auditor_en ?? "Rahman & Co. (CA)")} · {d.regLabel}: {pick(lang, settings.fund_reg_bn ?? "ঢ-০৯৪৮২", settings.fund_reg_en ?? "Dha-09482")}
-              </p>
-              <p className="flex gap-4 pt-1 text-sm font-bold">
-                <Link href="/contact" className="text-deep/70 hover:text-leaf hover:underline">{d.auditCert}</Link>
-                <Link href="/donate" className="text-deep hover:text-leaf hover:underline">{d.detailedLedger} →</Link>
-              </p>
-            </div>
           </div>
 
           {/* RIGHT: Notice Board */}
@@ -216,7 +207,7 @@ export default async function HomePage() {
               <h2 className="serif-bn text-2xl leading-snug text-deep sm:text-[1.9rem]">📋 {d.noticeHeading}</h2>
               <p className="shrink-0 pt-1.5 font-bold text-deep/60">{d.totalNotices.replace("{n}", fmtNum(lang, noticeCount))}</p>
             </div>
-            <div className="mb-6 mt-5 divide-y divide-deep/10">
+            <div className="mt-5 divide-y divide-deep/10">
               {notices.map((n, i) => (
                 <details key={n.id} open={i === 0} className="group py-4 first:pt-1">
                   <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
@@ -237,10 +228,6 @@ export default async function HomePage() {
                   </div>
                 </details>
               ))}
-            </div>
-            <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-deep/10 pt-5">
-              <Link href="/admin/notices" className="pt-1 text-sm font-bold text-deep/70 hover:text-leaf hover:underline">{d.addNoticeLink}</Link>
-              <Link href="/volunteer" className="pt-1 text-sm font-bold text-deep hover:text-leaf hover:underline">{d.volunteerContactLink} →</Link>
             </div>
           </div>
         </div>
