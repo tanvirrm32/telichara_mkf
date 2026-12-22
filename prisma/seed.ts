@@ -292,7 +292,7 @@ async function main() {
     stat1_sub_bn: "২০২৬ থেকে শুরু", stat1_sub_en: "Since 2026",
     stat2_value: "24",
     stat2_label_bn: "সফল মানবিক প্রকল্প", stat2_label_en: "Successful Humanitarian Projects",
-    stat2_sub_bn: "১০০% প্রকল্পব্যয় স্বচ্ছতাভিত্তিক · সমাজসেবা নিবন্ধিত", stat2_sub_en: "100% transparent project spending · Social Welfare registered",
+    stat2_sub_bn: "", stat2_sub_en: "",
     stat3_value: "145",
     stat3_label_bn: "সক্রিয় স্বেচ্ছাসেবী ও প্রবাসী সদস্য", stat3_label_en: "Active Volunteers & Expatriate Members",
     stat3_sub_bn: "স্থানীয় তরুণ ও প্রবাসী উপদেষ্টা পরিষদ", stat3_sub_en: "Local youth & expatriate advisory council",

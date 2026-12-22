@@ -15,8 +15,6 @@ export type ProjectItem = {
   image: string;
   location: string;
   beneficiaries: string;
-  budget: number;
-  progress: number;
 };
 
 const CATEGORY_KEYS = ["education_relief", "health_care", "food_housing", "self_reliance"] as const;
@@ -123,30 +121,6 @@ export default function ProjectShowcase({
               <p className="mt-2 text-lg font-bold text-leaf">{current.subtitle}</p>
             )}
             <p className="mt-4 leading-relaxed text-deep/80">{current.excerpt}</p>
-
-            {(current.budget > 0 || current.progress > 0) && (
-              <div className="mt-6 space-y-3">
-                {current.budget > 0 && (
-                  <p className="font-bold text-deep">
-                    {d.budgetLabel}: <span className="text-leaf">৳ {fmt(lang, current.budget)}</span>
-                  </p>
-                )}
-                {current.progress > 0 && (
-                  <div>
-                    <div className="flex items-center justify-between text-sm font-bold text-deep/70">
-                      <span>{d.progressLabel}</span>
-                      <span>{fmt(lang, Math.min(100, current.progress))}%</span>
-                    </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-deep/10">
-                      <div
-                        className="h-full rounded-full bg-gold transition-all duration-500"
-                        style={{ width: `${Math.min(100, current.progress)}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
 
             <div className="mt-auto flex items-center justify-between gap-3 pt-8">
               <Link

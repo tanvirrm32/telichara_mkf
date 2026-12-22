@@ -105,8 +105,6 @@ export default async function HomePage() {
     image: p.image,
     location: pick(lang, p.locationBn, p.locationEn),
     beneficiaries: pick(lang, p.beneficiariesBn, p.beneficiariesEn),
-    budget: p.budget,
-    progress: p.progress,
   }));
 
   return (
@@ -267,23 +265,9 @@ export default async function HomePage() {
       {/* Projects */}
       <section className="bg-paper">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-sm font-extrabold text-leaf">{d.projectsKicker}</p>
-              <h2 className="serif-bn mt-2 text-4xl text-deep sm:text-5xl">{d.projectsHeading}</h2>
-              <p className="mt-3 text-lg leading-relaxed text-deep/70">{d.projectsSub}</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="rounded-full bg-white px-5 py-2.5 font-bold text-deep ring-1 ring-deep/15">
-                {d.activeProjects}: {fmtNum(lang, projectItems.length)}{lang === "bn" ? "টি" : ""} · {d.totalCollected}: {money(totalIncome)}
-              </p>
-              <Link
-                href="/activities"
-                className="rounded-full bg-deep px-6 py-3 font-extrabold text-white shadow-md shadow-deep/20 transition hover:bg-leaf"
-              >
-                {d.allProjectsLedger} →
-              </Link>
-            </div>
+          <div className="max-w-2xl">
+            <h2 className="serif-bn text-4xl text-deep sm:text-5xl">{d.projectsHeading}</h2>
+            <p className="mt-3 text-lg leading-relaxed text-deep/70">{d.projectsSub}</p>
           </div>
           <div className="mt-9">
             <ProjectShowcase projects={projectItems} lang={lang} d={d} />
