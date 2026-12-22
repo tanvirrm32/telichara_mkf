@@ -12,14 +12,25 @@
   --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", var(--font-hind), "Hind Siliguri", system-ui, sans-serif;
 }
 
-.hero-title {
-  font-family: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
+/* Font combination B: Anek Bangla headings + Hind Siliguri body */
+h1, h2 {
+  font-family: var(--font-anek), "Anek Bangla", var(--font-hind), "Hind Siliguri", sans-serif;
+  font-weight: 800;
+}
+
+h3 {
+  font-family: var(--font-anek), "Anek Bangla", var(--font-hind), "Hind Siliguri", sans-serif;
   font-weight: 700;
 }
 
+.hero-title {
+  font-family: var(--font-anek), "Anek Bangla", var(--font-hind), "Hind Siliguri", sans-serif;
+  font-weight: 800;
+}
+
 .serif-bn {
-  font-family: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
-  font-weight: 700;
+  font-family: var(--font-anek), "Anek Bangla", var(--font-hind), "Hind Siliguri", sans-serif;
+  font-weight: 800;
 }
 
 html { scroll-behavior: smooth; }

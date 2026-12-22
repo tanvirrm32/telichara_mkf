@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hind_Siliguri, Noto_Serif_Bengali, Plus_Jakarta_Sans } from "next/font/google";
+import { Anek_Bangla, Hind_Siliguri, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,10 +12,10 @@ const hind = Hind_Siliguri({
   weight: ["400", "500", "600", "700"],
 });
 
-const notoSerifBengali = Noto_Serif_Bengali({
-  variable: "--font-noto-serif-bengali",
+const anekBangla = Anek_Bangla({
+  variable: "--font-anek",
   subsets: ["bengali", "latin"],
-  weight: ["700"],
+  weight: ["600", "700", "800"],
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const d = t(lang);
   const settings = await getSettings();
   return (
-    <html lang={lang} className={`${hind.variable} ${notoSerifBengali.variable} ${plusJakarta.variable} h-full antialiased`}>
+    <html lang={lang} className={`${hind.variable} ${anekBangla.variable} ${plusJakarta.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <Header lang={lang} d={d} settings={settings} />
         <main className="flex-1">{children}</main>
