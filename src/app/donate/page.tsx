@@ -14,7 +14,7 @@ export default async function DonatePage() {
   return (
     <>
       <PageHero title={d.pageDonate} sub={d.donateBannerTitle} />
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl gap-7 px-4 py-9 sm:px-6 lg:grid-cols-2">
         <div>
           <h2 className="text-3xl font-extrabold text-deep">{d.donateHowHeading}</h2>
           <div className="mt-6 space-y-4">

@@ -31,7 +31,7 @@ export default async function ActivityDetail({ params }: { params: Promise<{ slu
     orderBy: { date: "desc" }, take: 3,
   });
   return (
-    <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <Link href="/activities" className="font-bold text-leaf hover:underline">← {d.pageActivities}</Link>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="rounded-full bg-lime px-4 py-1.5 font-bold text-deep-2">{d.categories[a.category] ?? a.category}</span>
@@ -42,7 +42,7 @@ export default async function ActivityDetail({ params }: { params: Promise<{ slu
       <div className="relative mt-8 h-72 sm:h-[28rem] overflow-hidden rounded-[2rem] shadow-xl">
         <Image src={a.image} alt={a.titleBn} fill priority className="object-cover" sizes="(max-width:896px) 100vw, 896px" />
       </div>
-      <div className="mt-10 space-y-5 text-lg leading-relaxed text-slate-700">
+      <div className="mt-7 space-y-5 text-lg leading-relaxed text-slate-700">
         {a.bodyBn.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
       </div>
       <div className="mt-12 rounded-[2rem] bg-deep px-6 py-10 text-center">
@@ -51,7 +51,7 @@ export default async function ActivityDetail({ params }: { params: Promise<{ slu
       </div>
       {related.length > 0 && (
         <>
-          <h2 className="mt-16 text-3xl font-extrabold text-deep">{d.latestActivities}</h2>
+          <h2 className="mt-10 text-3xl font-extrabold text-deep">{d.latestActivities}</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {related.map((r) => <ActivityCard key={r.id} a={r} lang={lang} d={d} />)}
           </div>

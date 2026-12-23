@@ -14,7 +14,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHero title={d.pageContact} sub={d.slogan} />
-      <section className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl items-start gap-7 px-4 py-9 sm:px-6 lg:grid-cols-2">
         <div className="space-y-4">
           <div className="rounded-3xl bg-deep p-7 text-cream">
             <p className="font-semibold text-lime">{d.whatsappLabel}</p>

@@ -31,7 +31,7 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
     orderBy: { createdAt: "desc" }, take: 3,
   });
   return (
-    <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <Link href="/blog" className="font-bold text-leaf hover:underline">← {d.pageBlog}</Link>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="rounded-full bg-gold px-4 py-1.5 font-bold text-deep-2">{d.blogCategories[p.category] ?? p.category}</span>
@@ -43,12 +43,12 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
           <Image src={p.image} alt={p.titleBn} fill priority className="object-cover" sizes="(max-width:896px) 100vw, 896px" />
         </div>
       )}
-      <div className="mt-10 space-y-5 text-lg leading-relaxed text-slate-700">
+      <div className="mt-7 space-y-5 text-lg leading-relaxed text-slate-700">
         {p.bodyBn.split("\n\n").map((para, i) => <p key={i}>{para}</p>)}
       </div>
       {related.length > 0 && (
         <>
-          <h2 className="mt-16 text-3xl font-extrabold text-deep">{d.latestBlog}</h2>
+          <h2 className="mt-10 text-3xl font-extrabold text-deep">{d.latestBlog}</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {related.map((r) => <PostCard key={r.id} p={r} lang={lang} d={d} />)}
           </div>

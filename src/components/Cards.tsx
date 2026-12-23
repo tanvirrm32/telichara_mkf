@@ -55,7 +55,7 @@ export function PostCard({ p, d }: { p: PostItem; lang?: string; d: Dict }) {
 
 export function PageHero({ title, sub }: { title: string; sub?: string }) {
   return (
-    <section className="bg-deep text-center px-4 py-16 sm:py-20 relative overflow-hidden">
+    <section className="bg-deep text-center px-4 py-10 sm:py-12 relative overflow-hidden">
       <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,rgba(200,243,29,0.35),transparent_65%)]" />
       <div className="relative fade-up">
         <h1 className="text-4xl sm:text-5xl font-extrabold text-cream">{title}</h1>

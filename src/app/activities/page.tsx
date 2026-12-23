@@ -28,12 +28,12 @@ export default async function ActivitiesPage({
   return (
     <>
       <PageHero title={d.pageActivities} sub={d.slogan} />
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <SearchFilter action="/activities" q={q} category={category} categories={d.categories} d={d} />
         {items.length === 0 ? (
-          <p className="py-20 text-center text-lg text-slate-500">{d.noResults}</p>
+          <p className="py-12 text-center text-lg text-slate-500">{d.noResults}</p>
         ) : (
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {items.map((a) => <ActivityCard key={a.id} a={a} lang={lang} d={d} />)}
           </div>
         )}

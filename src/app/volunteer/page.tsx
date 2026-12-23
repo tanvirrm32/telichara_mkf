@@ -15,7 +15,7 @@ export default async function VolunteerPage() {
   return (
     <>
       <PageHero title={d.pageVolunteer} sub={d.volunteerSub} />
-      <section className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl items-start gap-7 px-4 py-9 sm:px-6 lg:grid-cols-2">
         <div>
           <div className="relative h-80 overflow-hidden rounded-[2rem] shadow-xl">
             <Image src="/photos/team.jpg" alt={d.pageVolunteer} fill className="object-cover" sizes="(max-width:1024px) 100vw, 50vw" />

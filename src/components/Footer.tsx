@@ -24,7 +24,7 @@ export default function Footer({
 
   return (
     <footer className="bg-[#0a0a0a] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1.1fr_1.1fr]">
+      <div className="mx-auto grid max-w-7xl gap-7 px-4 py-9 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1.1fr_1.1fr]">
         {/* Foundation */}
         <div>
           <h3 className="serif-bn text-xl leading-snug">{d.orgName}</h3>

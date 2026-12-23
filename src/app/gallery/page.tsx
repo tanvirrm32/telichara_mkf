@@ -24,7 +24,7 @@ export default async function GalleryPage({
   return (
     <>
       <PageHero title={d.pageGallery} sub={d.slogan} />
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="flex flex-wrap justify-center gap-2.5">
           <Link href="/gallery" className={`rounded-full px-5 py-2.5 font-bold transition ${!category ? "bg-deep text-cream" : "bg-white text-deep hover:bg-lime/40"}`}>{d.allLabel}</Link>
           {cats.map(([key, label]) => (
@@ -32,9 +32,9 @@ export default async function GalleryPage({
           ))}
         </div>
         {photos.length === 0 ? (
-          <p className="py-20 text-center text-lg text-slate-500">{d.noResults}</p>
+          <p className="py-12 text-center text-lg text-slate-500">{d.noResults}</p>
         ) : (
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {photos.map((p) => (
               <figure key={p.id} className="group relative h-52 sm:h-72 overflow-hidden rounded-3xl shadow-md">
                 <Image src={p.src} alt={p.captionBn} fill className="object-cover transition duration-500 group-hover:scale-110" sizes="(max-width:1024px) 50vw, 33vw" />

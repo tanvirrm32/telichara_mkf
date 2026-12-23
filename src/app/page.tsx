@@ -127,7 +127,7 @@ export default async function HomePage() {
           {/* fade into page background */}
           <div className="absolute inset-0 bg-gradient-to-b from-paper/40 via-transparent to-paper" />
         </div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:py-20">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-2 lg:gap-10 lg:py-12">
           <div>
             <h1 className="hero-title fade-up text-[2.1rem] leading-[1.35] text-deep sm:text-[3rem] lg:text-[3.4rem]">
               {heroTitle}
@@ -158,7 +158,7 @@ export default async function HomePage() {
 
       {/* Stats */}
       <section className="bg-paper">
-        <div className="mx-auto max-w-7xl border-t border-deep/10 px-4 py-12 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-7xl border-t border-deep/10 px-4 py-8 sm:px-6 sm:py-10">
           <h2 className="serif-bn text-3xl text-deep sm:text-4xl">{d.statsHeading}</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((s, i) =>
@@ -186,7 +186,7 @@ export default async function HomePage() {
 
       {/* Fund transparency + Notice board */}
       <section className="bg-[#f3efe4]">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-8">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-9 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-8">
           {/* LEFT: Income & Expenditure */}
           <div className="flex flex-col rounded-[1.75rem] border border-deep/10 bg-white p-6 shadow-md shadow-deep/5 sm:p-9">
             <p className="text-sm font-bold text-leaf">{d.fundKicker} · {d.fundFiscal}</p>
@@ -269,7 +269,7 @@ export default async function HomePage() {
 
       {/* Projects */}
       <section className="bg-paper">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12">
           <div className="max-w-2xl">
             <h2 className="serif-bn text-4xl text-deep sm:text-5xl">{d.projectsHeading}</h2>
             <p className="mt-3 text-lg leading-relaxed text-deep/70">{d.projectsSub}</p>
@@ -348,7 +348,7 @@ export default async function HomePage() {
       {/* Donation CTA */}
       <section className="bg-paper pb-16 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="rounded-[2rem] bg-deep px-6 py-14 text-center shadow-xl shadow-deep/25 sm:px-12 sm:py-16">
+          <div className="rounded-[2rem] bg-deep px-6 py-9 text-center shadow-xl shadow-deep/25 sm:px-12 sm:py-10">
             <h2 className="serif-bn text-3xl text-white sm:text-[2.6rem] sm:leading-snug">{d.donateBannerTitle}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">{d.donateBannerSub}</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">

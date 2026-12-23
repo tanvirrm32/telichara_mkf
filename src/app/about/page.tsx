@@ -15,8 +15,8 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero title={d.pageAbout} sub={d.slogan} />
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-        <div className="grid items-center gap-10 md:grid-cols-2">
+      <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <div className="grid items-center gap-7 md:grid-cols-2">
           <div className="relative h-80 overflow-hidden rounded-3xl shadow-xl">
             <Image src="/photos/group.jpg" alt={d.orgName} fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" />
           </div>
@@ -27,7 +27,7 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        <h2 className="mt-16 text-3xl font-extrabold text-deep">{d.aboutGoalsHeading}</h2>
+        <h2 className="mt-10 text-3xl font-extrabold text-deep">{d.aboutGoalsHeading}</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {goals.map((g, i) => (
             <div key={g} className="flex items-start gap-4 rounded-3xl bg-white p-6 shadow-md shadow-deep/5">
@@ -39,7 +39,7 @@ export default async function AboutPage() {
           ))}
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           <div className="relative h-64 overflow-hidden rounded-3xl">
             <Image src="/photos/meeting.jpg" alt="" fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" />
           </div>
@@ -48,7 +48,7 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-14 rounded-[2rem] bg-deep px-6 py-12 text-center">
+        <div className="mt-9 rounded-[2rem] bg-deep px-6 py-8 text-center">
           <h3 className="text-2xl sm:text-3xl font-extrabold text-cream">{d.donateBannerTitle}</h3>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <Link href="/donate" className="rounded-full bg-gold px-8 py-3.5 font-extrabold text-deep-2 hover:brightness-110 transition">{d.donateNow}</Link>
