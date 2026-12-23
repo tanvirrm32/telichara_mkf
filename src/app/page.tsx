@@ -1,15 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import { prisma, getSettings } from "@/lib/db";
-import { getLang, t, fmtNum, fmtDate, pick } from "@/lib/i18n";
+import { fmtNum, fmtDate } from "@/lib/i18n";
+import { getTexts } from "@/lib/get-texts";
 import CountUp from "@/components/CountUp";
 import ProjectShowcase, { type ProjectItem } from "@/components/ProjectShowcase";
 import HeroCarousel from "@/components/HeroCarousel";
 import ShareButton from "@/components/ShareButton";
 
 export default async function HomePage() {
-  const lang = await getLang();
-  const d = t(lang);
+  const lang = "bn" as const;
+  const d = await getTexts();
   const settings = await getSettings();
   const [projects, posts, postCount, notices, noticeCount, fundProjects] = await Promise.all([
     prisma.activity.findMany({
@@ -31,47 +32,16 @@ export default async function HomePage() {
   const ongoingProjects = Number(settings.fund_ongoing_projects ?? 10);
   const expensePct = totalIncome > 0 ? Math.round((totalExpense / totalIncome) * 100) : 0;
   const money = (n: number) => `৳ ${fmtNum(lang, n)}`;
-  const bkash = settings.bkash || "01734-950655";
-  const whatsapp = settings.whatsapp || "01734-302351";
+  const bkash = d.bkashNumber;
+  const whatsapp = d.whatsappNumber;
 
-  const heroTitle = pick(lang, settings.hero_title_bn ?? "", settings.hero_title_en ?? "") ||
-    (lang === "en"
-      ? "For Human Welfare, We Stand Beside You at Every Step in Telichara."
-      : "মানবতার কল্যাণে, তেলিচাড়ার প্রতিটি পদক্ষেপে আমরা আপনার পাশে।");
-  const heroSub = pick(lang, settings.hero_sub_bn ?? "", settings.hero_sub_en ?? "") || d.heroSub;
+  const heroTitle = d.heroHeading;
+  const heroSub = d.heroDescription;
   const heroImage = settings.hero_image || "/photos/blanket_gather.jpg";
-  const heroSlideTexts = [
-    {
-      captionBn: "শীতবস্ত্র বিতরণ কর্মসূচি - ২০২৬",
-      captionEn: "Winter Clothing Distribution - 2026",
-      quoteBn: "শীতার্ত অসহায় মানুষের হাতে উষ্ণ কম্বল ও শীতবস্ত্র পৌঁছে দিয়ে আমরা তাদের পাশে দাঁড়াচ্ছি",
-      quoteEn: "We stand beside people suffering in the cold by delivering warm blankets and winter clothing into their hands",
-    },
-    {
-      captionBn: "প্রবীণদের পাশে আমরা",
-      captionEn: "Beside Our Elderly",
-      quoteBn: "বয়স্ক ও অসহায় প্রবীণদের মুখে হাসি ফোটানোই আমাদের সবচেয়ে বড় প্রাপ্তি",
-      quoteEn: "Bringing a smile to the faces of elderly and helpless seniors is our greatest reward",
-    },
-    {
-      captionBn: "খাদ্য সহায়তা কার্যক্রম",
-      captionEn: "Food Aid Programme",
-      quoteBn: "দুর্গত ও অসহায় পরিবারের দোরগোড়ায় খাদ্যসামগ্রী পৌঁছে দেওয়া হচ্ছে",
-      quoteEn: "Food supplies are being delivered to the doorsteps of distressed and helpless families",
-    },
-    {
-      captionBn: "বৃক্ষরোপণ কর্মসূচি",
-      captionEn: "Tree Planting Programme",
-      quoteBn: "সবুজ তেলিচাড়া গড়তে আমরা রোপণ করছি হাজারো গাছ, আগামী প্রজন্মের জন্য",
-      quoteEn: "To build a green Telichara, we are planting thousands of trees for the next generation",
-    },
-    {
-      captionBn: "আমাদের স্বেচ্ছাসেবী দল",
-      captionEn: "Our Volunteer Team",
-      quoteBn: "তরুণ স্বেচ্ছাসেবীদের অক্লান্ত পরিশ্রমেই এগিয়ে চলেছে মানবতার এই যাত্রা",
-      quoteEn: "This journey of humanity moves forward through the tireless work of our young volunteers",
-    },
-  ];
+  const heroSlideTexts = [1, 2, 3, 4, 5].map((i) => ({
+    caption: d[`slide${i}Caption`],
+    quote: d[`slide${i}Quote`],
+  }));
   const heroSlideImages = [
     heroImage,
     "/photos/blanket_elder.jpg",
@@ -80,31 +50,29 @@ export default async function HomePage() {
     "/photos/group.jpg",
   ];
   const padNum = (n: number) =>
-    lang === "bn"
-      ? String(n).padStart(2, "0").replace(/\d/g, (c) => "০১২৩৪৫৬৭৮৯"[Number(c)])
-      : String(n).padStart(2, "0");
+    String(n).padStart(2, "0").replace(/\d/g, (c) => "০১২৩৪৫৬৭৮৯"[Number(c)]);
   const heroSlides = heroSlideImages.map((src, i) => ({
     src,
-    caption: `${lang === "bn" ? "মাঠপর্যায়ের চিত্র" : "Field Photo"} ${padNum(i + 1)}/${padNum(heroSlideImages.length)} · ${pick(lang, heroSlideTexts[i].captionBn, heroSlideTexts[i].captionEn)}`,
-    quote: pick(lang, heroSlideTexts[i].quoteBn, heroSlideTexts[i].quoteEn),
+    caption: `${d.slidePrefix} ${padNum(i + 1)}/${padNum(heroSlideImages.length)} · ${heroSlideTexts[i].caption}`,
+    quote: heroSlideTexts[i].quote,
   }));
 
   const stats = [1, 2, 3, 4].map((i) => ({
-    value: Number(settings[`stat${i}_value`] ?? 0),
-    label: pick(lang, settings[`stat${i}_label_bn`] ?? "", settings[`stat${i}_label_en`] ?? ""),
-    sub: pick(lang, settings[`stat${i}_sub_bn`] ?? "", settings[`stat${i}_sub_en`] ?? ""),
+    value: Number(d[`stat${i}Value`] ?? 0),
+    label: d[`stat${i}Label`],
+    sub: d[`stat${i}Sub`],
   }));
 
   const projectItems: ProjectItem[] = projects.map((p) => ({
     id: p.id,
     slug: p.slug,
     category: p.category,
-    title: pick(lang, p.titleBn, p.titleEn),
-    subtitle: pick(lang, p.subtitleBn, p.subtitleEn),
-    excerpt: pick(lang, p.excerptBn, p.excerptEn),
+    title: p.titleBn,
+    subtitle: p.subtitleBn,
+    excerpt: p.excerptBn,
     image: p.image,
-    location: pick(lang, p.locationBn, p.locationEn),
-    beneficiaries: pick(lang, p.beneficiariesBn, p.beneficiariesEn),
+    location: p.locationBn,
+    beneficiaries: p.beneficiariesBn,
   }));
 
   return (
@@ -184,7 +152,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-8">
           {/* LEFT: Income & Expenditure */}
           <div className="flex flex-col rounded-[1.75rem] border border-deep/10 bg-white p-6 shadow-md shadow-deep/5 sm:p-9">
-            <p className="text-sm font-bold text-leaf">{d.fundKicker} · {pick(lang, settings.fund_fiscal_bn ?? "অর্থবছর ২০২৫-২০২৬", settings.fund_fiscal_en ?? "FY 2025-2026")}</p>
+            <p className="text-sm font-bold text-leaf">{d.fundKicker} · {d.fundFiscal}</p>
             <h2 className="serif-bn mt-2 text-2xl leading-snug text-deep sm:text-[1.9rem]">{d.fundHeading}</h2>
             <a href="/api/fund-csv" className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border-2 border-deep/25 px-5 py-2 font-bold text-deep transition hover:border-leaf hover:text-leaf">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" /></svg>
@@ -217,7 +185,7 @@ export default async function HomePage() {
                 return (
                   <div key={fp.id}>
                     <div className="flex items-baseline justify-between gap-4">
-                      <p className="font-bold leading-snug text-deep">{pick(lang, fp.nameBn, fp.nameEn)}</p>
+                      <p className="font-bold leading-snug text-deep">{fp.nameBn}</p>
                       <p className="shrink-0 font-extrabold text-deep">{money(fp.spent)} <span className="font-bold text-deep/50">({fmtNum(lang, pct)}%)</span></p>
                     </div>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-deep/10">
@@ -243,17 +211,17 @@ export default async function HomePage() {
                     <span className="flex items-baseline justify-between gap-3">
                       <span className="text-sm font-bold text-[#c77f1a]">
                         <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-gold align-middle" />
-                        {pick(lang, n.categoryBn, n.categoryEn)}{n.categoryBn || n.categoryEn ? " · " : ""}{fmtDate(lang, n.date)}
+                        {n.categoryBn}{n.categoryBn ? " · " : ""}{fmtDate(lang, n.date)}
                       </span>
                       <span className="shrink-0 text-sm font-bold text-deep/60">
                         <span className="group-open:hidden">{d.expand} +</span>
                         <span className="hidden group-open:inline">{d.collapse} −</span>
                       </span>
                     </span>
-                    <span className="mt-1.5 block text-lg font-extrabold leading-snug text-deep">{pick(lang, n.titleBn, n.titleEn)}</span>
+                    <span className="mt-1.5 block text-lg font-extrabold leading-snug text-deep">{n.titleBn}</span>
                   </summary>
                   <div className="mt-3 rounded-2xl border border-deep/10 bg-[#fdfaf2] p-4 leading-relaxed text-deep/85">
-                    {pick(lang, n.bodyBn, n.bodyEn)}
+                    {n.bodyBn}
                   </div>
                 </details>
               ))}
@@ -295,8 +263,8 @@ export default async function HomePage() {
 
             <div className="mt-9 grid gap-6 md:grid-cols-3">
               {posts.map((p, i) => {
-                const title = pick(lang, p.titleBn, p.titleEn);
-                const author = pick(lang, p.authorBn, p.authorEn);
+                const title = p.titleBn;
+                const author = p.authorBn;
                 return (
                   <article key={p.id} className="card-hover flex flex-col overflow-hidden rounded-[1.5rem] border border-deep/10 bg-white">
                     <Link href={`/blog/${p.slug}`} className="relative block h-52 overflow-hidden">
@@ -321,14 +289,14 @@ export default async function HomePage() {
                         <Link href={`/blog/${p.slug}`} className="hover:text-leaf">{title}</Link>
                       </h3>
                       <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-deep/70">
-                        {pick(lang, p.excerptBn, p.excerptEn)}
+                        {p.excerptBn}
                       </p>
                       <div className="mt-auto flex items-center justify-between border-t border-deep/10 pt-4 [margin-top:auto]">
                         <Link href={`/blog/${p.slug}`} className="pt-1 font-extrabold text-leaf hover:underline">
                           {d.readFull} →
                         </Link>
                         <span className="pt-1">
-                          <ShareButton title={title} label={d.shareBlog} />
+                          <ShareButton title={title} label={d.shareBlog} copiedLabel={d.shareCopied} />
                         </span>
                       </div>
                     </div>
@@ -348,7 +316,7 @@ export default async function HomePage() {
             <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">{d.donateBannerSub}</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <span className="rounded-2xl border border-white/25 bg-white/10 px-6 py-4 font-semibold text-white">
-                {d.bkash}: <strong className="text-xl font-extrabold text-gold-2">{bkash}</strong>
+                {d.bkashLabel}: <strong className="text-xl font-extrabold text-gold-2">{bkash}</strong>
               </span>
               <a
                 href={`https://wa.me/88${whatsapp.replace(/[^0-9]/g, "")}`}
@@ -356,7 +324,7 @@ export default async function HomePage() {
                 rel="noopener noreferrer"
                 className="rounded-2xl border border-white/25 bg-white/10 px-6 py-4 font-semibold text-white transition hover:bg-white/15"
               >
-                {d.whatsapp}: <strong className="text-xl font-extrabold text-lime">{whatsapp}</strong>
+                {d.whatsappLabel}: <strong className="text-xl font-extrabold text-lime">{whatsapp}</strong>
               </a>
             </div>
             <Link

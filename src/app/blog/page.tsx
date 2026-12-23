@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
-import { getLang, t } from "@/lib/i18n";
+import { getTexts } from "@/lib/get-texts";
 import { PostCard, PageHero, SearchFilter } from "@/components/Cards";
 
-export const metadata: Metadata = { title: "ব্লগ | Blog" };
+export async function generateMetadata(): Promise<Metadata> {
+  const d = await getTexts();
+  return { title: d.pageBlog };
+}
 
 export default async function BlogPage({
   searchParams,
 }: { searchParams: Promise<{ q?: string; category?: string }> }) {
   const { q, category } = process.env.STATIC_PREVIEW ? {} : await searchParams;
-  const lang = await getLang();
-  const d = t(lang);
+  const lang = "bn" as const;
+  const d = await getTexts();
   const items = await prisma.post.findMany({
     where: {
       published: true,
@@ -25,7 +28,7 @@ export default async function BlogPage({
   });
   return (
     <>
-      <PageHero title={d.blog} sub={d.slogan} />
+      <PageHero title={d.pageBlog} sub={d.slogan} />
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <SearchFilter action="/blog" q={q} category={category} categories={d.blogCategories} d={d} />
         {items.length === 0 ? (

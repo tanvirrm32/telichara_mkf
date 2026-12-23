@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { prisma } from "./db";
 import { login, logout, requireUser, requireAdmin } from "./auth";
+import { TEXT_FIELDS, settingKeyOf } from "./texts";
 
 export type AdminFormState = { ok: boolean; error?: string };
 
@@ -18,7 +19,7 @@ function slugify(text: string): string {
 
 export async function adminLogin(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   const user = await login(req(form, "email"), req(form, "password"));
-  if (!user) return { ok: false, error: "ইমেইল বা পাসওয়ার্ড ভুল / Wrong email or password" };
+  if (!user) return { ok: false, error: "ইমেইল বা পাসওয়ার্ড ভুল" };
   redirect("/admin");
 }
 
@@ -31,17 +32,20 @@ export async function adminLogout() {
 export async function saveActivity(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireUser();
   const id = req(form, "id");
+  const existing = id ? await prisma.activity.findUnique({ where: { id: Number(id) } }) : null;
+  const keepEn = (key: string, old: string | undefined) =>
+    form.has(key) ? req(form, key) : old ?? "";
   const data = {
     category: req(form, "category") || "other",
-    titleBn: req(form, "titleBn"), titleEn: req(form, "titleEn"),
-    excerptBn: req(form, "excerptBn"), excerptEn: req(form, "excerptEn"),
-    bodyBn: req(form, "bodyBn"), bodyEn: req(form, "bodyEn"),
+    titleBn: req(form, "titleBn"), titleEn: keepEn("titleEn", existing?.titleEn),
+    excerptBn: req(form, "excerptBn"), excerptEn: keepEn("excerptEn", existing?.excerptEn),
+    bodyBn: req(form, "bodyBn"), bodyEn: keepEn("bodyEn", existing?.bodyEn),
     image: req(form, "image") || "/photos/blanket_gather.jpg",
-    locationBn: req(form, "locationBn"), locationEn: req(form, "locationEn"),
-    subtitleBn: req(form, "subtitleBn"), subtitleEn: req(form, "subtitleEn"),
+    locationBn: req(form, "locationBn"), locationEn: keepEn("locationEn", existing?.locationEn),
+    subtitleBn: req(form, "subtitleBn"), subtitleEn: keepEn("subtitleEn", existing?.subtitleEn),
     budget: Math.max(0, Math.round(Number(req(form, "budget")) || 0)),
     progress: Math.min(100, Math.max(0, Math.round(Number(req(form, "progress")) || 0))),
-    beneficiariesBn: req(form, "beneficiariesBn"), beneficiariesEn: req(form, "beneficiariesEn"),
+    beneficiariesBn: req(form, "beneficiariesBn"), beneficiariesEn: keepEn("beneficiariesEn", existing?.beneficiariesEn),
     sortOrder: Math.round(Number(req(form, "sortOrder")) || 0),
     date: req(form, "date") ? new Date(req(form, "date")) : new Date(),
     published: form.get("published") === "on",
@@ -66,13 +70,16 @@ export async function deleteActivity(form: FormData) {
 export async function savePost(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireUser();
   const id = req(form, "id");
+  const existing = id ? await prisma.post.findUnique({ where: { id: Number(id) } }) : null;
+  const keepEn = (key: string, old: string | undefined) =>
+    form.has(key) ? req(form, key) : old ?? "";
   const data = {
     category: req(form, "category") || "general",
-    titleBn: req(form, "titleBn"), titleEn: req(form, "titleEn"),
-    excerptBn: req(form, "excerptBn"), excerptEn: req(form, "excerptEn"),
-    bodyBn: req(form, "bodyBn"), bodyEn: req(form, "bodyEn"),
+    titleBn: req(form, "titleBn"), titleEn: keepEn("titleEn", existing?.titleEn),
+    excerptBn: req(form, "excerptBn"), excerptEn: keepEn("excerptEn", existing?.excerptEn),
+    bodyBn: req(form, "bodyBn"), bodyEn: keepEn("bodyEn", existing?.bodyEn),
     image: req(form, "image"),
-    authorBn: req(form, "authorBn"), authorEn: req(form, "authorEn"),
+    authorBn: req(form, "authorBn"), authorEn: keepEn("authorEn", existing?.authorEn),
     published: form.get("published") === "on",
   };
   if (!data.titleBn) return { ok: false, error: "বাংলা শিরোনাম আবশ্যক" };
@@ -95,11 +102,11 @@ export async function deletePost(form: FormData) {
 export async function savePhoto(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireUser();
   const src = req(form, "src");
-  if (!src) return { ok: false, error: "ছবির পথ আবশ্যক / Image path required" };
+  if (!src) return { ok: false, error: "ছবির পথ আবশ্যক" };
   await prisma.photo.create({
     data: {
       src, category: req(form, "category") || "other",
-      captionBn: req(form, "captionBn"), captionEn: req(form, "captionEn"),
+      captionBn: req(form, "captionBn"), captionEn: form.has("captionEn") ? req(form, "captionEn") : "",
     },
   });
   revalidatePath("/", "layout");
@@ -148,16 +155,29 @@ export async function confirmDonation(form: FormData) {
 export async function saveSettings(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const keys = [
-    "stat_families", "stat_blankets", "stat_trees", "stat_volunteers",
-    "bkash", "whatsapp", "email", "address_bn", "address_en",
-    "ticker_bn", "ticker_en",
-    "hero_title_bn", "hero_title_en", "hero_sub_bn", "hero_sub_en", "hero_image",
+    "hero_image",
+    "bkash", "whatsapp", "email", "address_bn",
+    "ticker_bn", "hero_title_bn", "hero_sub_bn",
     ...[1, 2, 3, 4].flatMap((i) => [
-      `stat${i}_value`, `stat${i}_label_bn`, `stat${i}_label_en`, `stat${i}_sub_bn`, `stat${i}_sub_en`,
+      `stat${i}_value`, `stat${i}_label_bn`, `stat${i}_sub_bn`,
     ]),
   ];
   for (const key of keys) {
+    if (!form.has(key)) continue;
     const value = req(form, key);
+    await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+// ---- Website texts (Admin > ওয়েবসাইটের লেখা, Admin only) ----
+export async function saveTexts(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
+  await requireAdmin();
+  for (const field of TEXT_FIELDS) {
+    if (!form.has(field.key)) continue;
+    const key = settingKeyOf(field);
+    const value = String(form.get(field.key) ?? "").trim();
     await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
   }
   revalidatePath("/", "layout");
@@ -208,10 +228,13 @@ export async function changeMyPassword(_prev: AdminFormState, form: FormData): P
 export async function saveNotice(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireUser();
   const id = req(form, "id");
+  const existing = id ? await prisma.notice.findUnique({ where: { id: Number(id) } }) : null;
+  const keepEn = (key: string, old: string | undefined) =>
+    form.has(key) ? req(form, key) : old ?? "";
   const data = {
-    categoryBn: req(form, "categoryBn"), categoryEn: req(form, "categoryEn"),
-    titleBn: req(form, "titleBn"), titleEn: req(form, "titleEn"),
-    bodyBn: req(form, "bodyBn"), bodyEn: req(form, "bodyEn"),
+    categoryBn: req(form, "categoryBn"), categoryEn: keepEn("categoryEn", existing?.categoryEn),
+    titleBn: req(form, "titleBn"), titleEn: keepEn("titleEn", existing?.titleEn),
+    bodyBn: req(form, "bodyBn"), bodyEn: keepEn("bodyEn", existing?.bodyEn),
     date: req(form, "date") ? new Date(req(form, "date")) : new Date(),
     pinned: form.get("pinned") === "on",
     published: form.get("published") === "on",
@@ -236,12 +259,14 @@ export async function deleteNotice(form: FormData) {
 export async function saveFundSummary(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const numKeys = ["fund_total_income", "fund_total_expense", "fund_ongoing_collected", "fund_target", "fund_ongoing_projects"];
-  const textKeys = ["fund_fiscal_bn", "fund_fiscal_en", "fund_auditor_bn", "fund_auditor_en", "fund_reg_bn", "fund_reg_en"];
+  const textKeys = ["fund_fiscal_bn", "fund_auditor_bn", "fund_reg_bn"];
   for (const key of numKeys) {
+    if (!form.has(key)) continue;
     const value = String(Math.max(0, Math.round(Number(req(form, key)) || 0)));
     await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
   }
   for (const key of textKeys) {
+    if (!form.has(key)) continue;
     const value = req(form, key);
     await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
   }
@@ -255,8 +280,10 @@ export async function saveFundSummary(_prev: AdminFormState, form: FormData): Pr
 export async function saveFundProject(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const id = req(form, "id");
+  const existing = id ? await prisma.fundProject.findUnique({ where: { id: Number(id) } }) : null;
   const data = {
-    nameBn: req(form, "nameBn"), nameEn: req(form, "nameEn"),
+    nameBn: req(form, "nameBn"),
+    nameEn: form.has("nameEn") ? req(form, "nameEn") : existing?.nameEn ?? "",
     allocated: Math.max(0, Math.round(Number(req(form, "allocated")) || 0)),
     spent: Math.max(0, Math.round(Number(req(form, "spent")) || 0)),
     sortOrder: Math.round(Number(req(form, "sortOrder")) || 0),

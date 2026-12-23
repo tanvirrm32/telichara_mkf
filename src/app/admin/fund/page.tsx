@@ -39,19 +39,16 @@ export default async function AdminFund() {
           <h2 className="mb-5 text-xl font-extrabold text-deep">হোম পেজের আয়-ব্যয় কার্ডের তথ্য</h2>
           <AdminForm
             action={saveFundSummary}
-            submitLabel="হিসাব সংরক্ষণ করুন / Save Fund Summary"
+            submitLabel="হিসাব সংরক্ষণ করুন"
             fields={[
               { name: "fund_total_income", label: "মোট সংগৃহীত আয় (টাকা)", type: "number", defaultValue: settings.fund_total_income ?? "1950000" },
               { name: "fund_total_expense", label: "মোট প্রকল্প ব্যয় (টাকা)", type: "number", defaultValue: settings.fund_total_expense ?? "1852500" },
               { name: "fund_ongoing_projects", label: "চলমান প্রকল্পের সংখ্যা", type: "number", defaultValue: settings.fund_ongoing_projects ?? "10" },
               { name: "fund_ongoing_collected", label: "চলমান প্রকল্পে সংগৃহীত (টাকা)", type: "number", defaultValue: settings.fund_ongoing_collected ?? "2620000" },
               { name: "fund_target", label: "লক্ষ্যমাত্রা (টাকা)", type: "number", defaultValue: settings.fund_target ?? "3570000" },
-              { name: "fund_fiscal_bn", label: "অর্থবছর (বাংলা)", defaultValue: settings.fund_fiscal_bn ?? "অর্থবছর ২০২৫-২০২৬" },
-              { name: "fund_fiscal_en", label: "Fiscal Year (English)", defaultValue: settings.fund_fiscal_en ?? "FY 2025-2026" },
-              { name: "fund_auditor_bn", label: "নিরীক্ষক (বাংলা)", defaultValue: settings.fund_auditor_bn ?? "রহমান অ্যান্ড কোং (CA)" },
-              { name: "fund_auditor_en", label: "Auditor (English)", defaultValue: settings.fund_auditor_en ?? "Rahman & Co. (CA)" },
-              { name: "fund_reg_bn", label: "সমাজসেবা নিবন্ধন নম্বর (বাংলা)", defaultValue: settings.fund_reg_bn ?? "ঢ-০৯৪৮২" },
-              { name: "fund_reg_en", label: "Registration No. (English)", defaultValue: settings.fund_reg_en ?? "Dha-09482" },
+              { name: "fund_fiscal_bn", label: "অর্থবছর", defaultValue: settings.fund_fiscal_bn ?? "অর্থবছর ২০২৫-২০২৬" },
+              { name: "fund_auditor_bn", label: "নিরীক্ষক", defaultValue: settings.fund_auditor_bn ?? "রহমান অ্যান্ড কোং (CA)" },
+              { name: "fund_reg_bn", label: "সমাজসেবা নিবন্ধন নম্বর", defaultValue: settings.fund_reg_bn ?? "ঢ-০৯৪৮২" },
             ]}
           />
         </div>

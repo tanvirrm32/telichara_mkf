@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { pick, fmtDate, type Lang, type Dict } from "@/lib/i18n";
+import { fmtDate, type Dict } from "@/lib/i18n";
 
 export type ActivityItem = {
   id: number; slug: string; category: string;
@@ -13,40 +13,40 @@ export type PostItem = {
   image: string; createdAt: Date;
 };
 
-export function ActivityCard({ a, lang, d }: { a: ActivityItem; lang: Lang; d: Dict }) {
+export function ActivityCard({ a, d }: { a: ActivityItem; lang?: string; d: Dict }) {
   return (
     <Link href={`/activities/${a.slug}`} className="card-hover group block overflow-hidden rounded-3xl bg-white shadow-md shadow-deep/5">
       <div className="relative h-52 overflow-hidden">
-        <Image src={a.image} alt={pick(lang, a.titleBn, a.titleEn)} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width:768px) 100vw, 33vw" />
+        <Image src={a.image} alt={a.titleBn} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width:768px) 100vw, 33vw" />
         <span className="absolute left-4 top-4 rounded-full bg-lime px-3 py-1 text-sm font-bold text-deep-2">
           {d.categories[a.category] ?? a.category}
         </span>
       </div>
       <div className="p-5">
-        <p className="text-sm text-leaf font-semibold">{fmtDate(lang, a.date)}</p>
-        <h3 className="mt-1.5 text-xl font-bold leading-snug text-deep">{pick(lang, a.titleBn, a.titleEn)}</h3>
-        <p className="mt-2 line-clamp-2 text-[15px] text-slate-600">{pick(lang, a.excerptBn, a.excerptEn)}</p>
+        <p className="text-sm text-leaf font-semibold">{fmtDate("bn", a.date)}</p>
+        <h3 className="mt-1.5 text-xl font-bold leading-snug text-deep">{a.titleBn}</h3>
+        <p className="mt-2 line-clamp-2 text-[15px] text-slate-600">{a.excerptBn}</p>
         <span className="mt-3 inline-block font-bold text-leaf">{d.readMore} →</span>
       </div>
     </Link>
   );
 }
 
-export function PostCard({ p, lang, d }: { p: PostItem; lang: Lang; d: Dict }) {
+export function PostCard({ p, d }: { p: PostItem; lang?: string; d: Dict }) {
   return (
     <Link href={`/blog/${p.slug}`} className="card-hover group block overflow-hidden rounded-3xl bg-white shadow-md shadow-deep/5">
       {p.image && (
         <div className="relative h-52 overflow-hidden">
-          <Image src={p.image} alt={pick(lang, p.titleBn, p.titleEn)} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width:768px) 100vw, 33vw" />
+          <Image src={p.image} alt={p.titleBn} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width:768px) 100vw, 33vw" />
           <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-sm font-bold text-deep-2">
             {d.blogCategories[p.category] ?? p.category}
           </span>
         </div>
       )}
       <div className="p-5">
-        <p className="text-sm text-leaf font-semibold">{fmtDate(lang, p.createdAt)}</p>
-        <h3 className="mt-1.5 text-xl font-bold leading-snug text-deep">{pick(lang, p.titleBn, p.titleEn)}</h3>
-        <p className="mt-2 line-clamp-2 text-[15px] text-slate-600">{pick(lang, p.excerptBn, p.excerptEn)}</p>
+        <p className="text-sm text-leaf font-semibold">{fmtDate("bn", p.createdAt)}</p>
+        <h3 className="mt-1.5 text-xl font-bold leading-snug text-deep">{p.titleBn}</h3>
+        <p className="mt-2 line-clamp-2 text-[15px] text-slate-600">{p.excerptBn}</p>
         <span className="mt-3 inline-block font-bold text-leaf">{d.readMore} →</span>
       </div>
     </Link>
@@ -78,12 +78,12 @@ export function SearchFilter({
         className="w-full rounded-full border border-slate-300 bg-white px-5 py-3 text-[16px]"
       />
       <select name="category" defaultValue={category ?? ""} className="rounded-full border border-slate-300 bg-white px-4 py-3 font-semibold">
-        <option value="">{d.all}</option>
+        <option value="">{d.allLabel}</option>
         {Object.entries(categories).map(([key, label]) => (
           <option key={key} value={key}>{label}</option>
         ))}
       </select>
-      <button className="rounded-full bg-deep px-7 py-3 font-bold text-cream hover:bg-leaf transition">{d.search}</button>
+      <button className="rounded-full bg-deep px-7 py-3 font-bold text-cream hover:bg-leaf transition">{d.searchButton}</button>
     </form>
   );
 }

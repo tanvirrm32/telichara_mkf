@@ -26,6 +26,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin/report", label: "রিপোর্ট" },
     ...(user.role === "ADMIN"
       ? [
+          { href: "/admin/texts", label: "ওয়েবসাইটের লেখা" },
+          { href: "/admin/texts", label: "ওয়েবসাইটের লেখা" },
           { href: "/admin/users", label: "ব্যবহারকারী" },
           { href: "/admin/settings", label: "সেটিংস" },
         ]
@@ -50,7 +52,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </nav>
           <form action={adminLogout} className="mt-5">
             <button className="w-full rounded-xl bg-white/10 px-4 py-2.5 font-bold hover:bg-red-500/80 transition">
-              লগআউট / Logout
+              লগআউট
             </button>
           </form>
           <Link href="/" className="mt-3 block text-center text-sm text-cream/70 hover:text-lime">

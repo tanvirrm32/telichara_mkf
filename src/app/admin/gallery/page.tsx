@@ -4,12 +4,13 @@ import { requireUser } from "@/lib/auth";
 import { deletePhoto, savePhoto } from "@/lib/admin-actions";
 import { AdminHeader, DeleteButton } from "@/components/AdminTables";
 import AdminForm from "@/components/AdminForm";
-import { dict } from "@/lib/i18n";
+import { getTexts } from "@/lib/get-texts";
 
 
 export default async function AdminGallery() {
   await requireUser();
   const photos = await prisma.photo.findMany({ orderBy: { id: "desc" } });
+  const d = await getTexts();
   return (
     <div>
       <AdminHeader title="গ্যালারি" />
@@ -18,12 +19,11 @@ export default async function AdminGallery() {
         <p className="mb-4 text-slate-500">ছবি public/photos ফোল্ডারে রেখে পথ লিখুন, যেমন /photos/food.jpg</p>
         <AdminForm
           action={savePhoto}
-          submitLabel="ছবি যোগ করুন / Add Photo"
+          submitLabel="ছবি যোগ করুন"
           fields={[
-            { name: "src", label: "ছবির পথ / Image path", required: true },
-            { name: "category", label: "ক্যাটাগরি", options: Object.entries(dict.bn.categories), defaultValue: "other" },
-            { name: "captionBn", label: "ক্যাপশন (বাংলা)" },
-            { name: "captionEn", label: "Caption (English)" },
+            { name: "src", label: "ছবির পথ", required: true },
+            { name: "category", label: "ক্যাটাগরি", options: Object.entries(d.categories), defaultValue: "other" },
+            { name: "captionBn", label: "ক্যাপশন" },
           ]}
         />
       </div>
@@ -36,7 +36,7 @@ export default async function AdminGallery() {
             <div className="flex items-center justify-between gap-2 p-4">
               <div className="min-w-0">
                 <p className="truncate font-bold text-deep">{p.captionBn || p.src}</p>
-                <p className="text-sm text-slate-500">{dict.bn.categories[p.category] ?? p.category}</p>
+                <p className="text-sm text-slate-500">{d.categories[p.category] ?? p.category}</p>
               </div>
               <DeleteButton action={deletePhoto} id={p.id} />
             </div>

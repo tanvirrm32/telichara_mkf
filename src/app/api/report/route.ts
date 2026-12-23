@@ -24,22 +24,22 @@ export async function GET(request: Request) {
   ]);
 
   const lines: string[] = [];
-  lines.push(`Telichara Manab Kalyan Foundation - Monthly Report ${y}-${String(m).padStart(2, "0")}`);
+  lines.push(`তেলিচাড়া মানব কল্যাণ ফাউন্ডেশন — মাসিক রিপোর্ট ${y}-${String(m).padStart(2, "0")}`);
   lines.push("");
-  lines.push("ACTIVITIES");
-  lines.push("Date,Title (BN),Title (EN),Category,Location");
+  lines.push("কার্যক্রম");
+  lines.push("তারিখ,শিরোনাম,ক্যাটাগরি,স্থান");
   for (const a of activities) {
-    lines.push([a.date.toISOString().slice(0, 10), a.titleBn, a.titleEn, a.category, a.locationBn].map(csvCell).join(","));
+    lines.push([a.date.toISOString().slice(0, 10), a.titleBn, a.category, a.locationBn].map(csvCell).join(","));
   }
   lines.push("");
-  lines.push("DONATIONS");
-  lines.push("Date,Name,Phone,Amount (BDT),Method,TrxID,Status");
+  lines.push("অনুদান");
+  lines.push("তারিখ,নাম,মোবাইল,পরিমাণ (টাকা),মাধ্যম,ট্রানজেকশন আইডি,অবস্থা");
   for (const dn of donations) {
     lines.push([dn.createdAt.toISOString().slice(0, 10), dn.name, dn.phone, dn.amount, dn.method, dn.trxId, dn.status].map(csvCell).join(","));
   }
   lines.push("");
-  lines.push("VOLUNTEERS");
-  lines.push("Date,Name,Phone,Email,Area,Interest");
+  lines.push("স্বেচ্ছাসেবক");
+  lines.push("তারিখ,নাম,মোবাইল,ইমেইল,এলাকা,আগ্রহ");
   for (const v of volunteers) {
     lines.push([v.createdAt.toISOString().slice(0, 10), v.name, v.phone, v.email, v.area, v.interest].map(csvCell).join(","));
   }

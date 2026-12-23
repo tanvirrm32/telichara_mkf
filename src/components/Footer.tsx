@@ -1,17 +1,14 @@
 import Link from "next/link";
-import { fmtNum, pick, type Dict, type Lang } from "@/lib/i18n";
+import { fmtNum, type Dict } from "@/lib/i18n";
 import NewsletterForm from "./NewsletterForm";
 
 export default function Footer({
   d,
-  settings,
-  lang,
 }: {
   d: Dict;
-  settings: Record<string, string>;
-  lang: Lang;
+  settings?: Record<string, string>;
 }) {
-  const year = fmtNum(lang, new Date().getFullYear());
+  const year = fmtNum("bn", new Date().getFullYear());
   const links = [
     { href: "/", label: d.navHome },
     { href: "/about", label: d.navAbout },
@@ -20,14 +17,10 @@ export default function Footer({
     { href: "/blog", label: d.navBlog },
     { href: "/contact", label: d.navTransparency },
   ];
-  const bkash = settings.bkash || "01734-950655";
-  const whatsapp = settings.whatsapp || "01734-302351";
-  const email = settings.email || "info@telicharamkf.org";
-  const address = pick(
-    lang,
-    settings.address_bn || "তেলিচাড়া, বোয়ালিয়া, কটিয়াদী, কিশোরগঞ্জ",
-    settings.address_en || "Telichara, Boalia, Katiadi, Kishoreganj"
-  );
+  const bkash = d.bkashNumber;
+  const whatsapp = d.whatsappNumber;
+  const email = d.emailAddress;
+  const address = d.address;
 
   return (
     <footer className="bg-[#0a0a0a] text-white">
@@ -62,7 +55,7 @@ export default function Footer({
           <h3 className="font-extrabold text-gold-2">{d.footerBank}</h3>
           <ul className="mt-4 space-y-3 text-[15px]">
             <li className="font-bold">
-              {d.bkash}: <span className="text-gold-2">{bkash}</span>
+              {d.bkashLabel}: <span className="text-gold-2">{bkash}</span>
             </li>
             <li className="font-semibold leading-relaxed text-gold-2/90">{d.footerBankNote}</li>
             <li className="flex gap-2 text-white/80">
@@ -77,13 +70,13 @@ export default function Footer({
                 rel="noopener noreferrer"
                 className="hover:text-gold-2"
               >
-                {d.whatsapp}: {whatsapp}
+                {d.whatsappLabel}: {whatsapp}
               </a>
             </li>
             <li className="flex gap-2 text-white/80">
               <span aria-hidden="true">✉️</span>
               <a href={`mailto:${email}`} className="hover:text-gold-2">
-                Email: {email}
+                {d.emailLabel}: {email}
               </a>
             </li>
           </ul>

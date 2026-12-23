@@ -45,7 +45,7 @@ export default function AdminForm({
         )
       )}
       {state.error && <p className="font-semibold text-red-600">⚠ {state.error}</p>}
-      {state.ok && <p className="font-bold text-leaf">✓ সংরক্ষিত হয়েছে / Saved</p>}
+      {state.ok && <p className="font-bold text-leaf">✓ সংরক্ষিত হয়েছে</p>}
       <button disabled={pending} className="rounded-full bg-deep px-9 py-3.5 font-extrabold text-cream hover:bg-leaf transition disabled:opacity-60">
         {pending ? "…" : submitLabel}
       </button>

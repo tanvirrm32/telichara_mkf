@@ -1,14 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { prisma } from "./db";
-
-export async function setLang(lang: "bn" | "en") {
-  const store = await cookies();
-  store.set("lang", lang, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
-  revalidatePath("/", "layout");
-}
 
 export type FormState = { ok: boolean; error?: string };
 

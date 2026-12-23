@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from "react";
 
 export default function CountUp({
   value,
-  lang,
   suffix = "+",
   duration = 1800,
 }: {
   value: number;
-  lang: "bn" | "en";
+  lang?: string;
   suffix?: string;
   duration?: number;
 }) {
@@ -46,7 +45,7 @@ export default function CountUp({
 
   return (
     <span ref={ref}>
-      {display.toLocaleString(lang === "bn" ? "bn-BD" : "en-US")}
+      {display.toLocaleString("bn-BD")}
       {suffix}
     </span>
   );

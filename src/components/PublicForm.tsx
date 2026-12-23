@@ -9,10 +9,10 @@ type Field = {
 };
 
 export default function PublicForm({
-  action, fields, submitLabel, successText,
+  action, fields, submitLabel, successText, errorText,
 }: {
   action: (prev: FormState, form: FormData) => Promise<FormState>;
-  fields: Field[]; submitLabel: string; successText: string;
+  fields: Field[]; submitLabel: string; successText: string; errorText: string;
 }) {
   const [state, formAction, pending] = useActionState(action, { ok: false });
   if (state.ok) {
@@ -42,7 +42,7 @@ export default function PublicForm({
           )}
         </div>
       ))}
-      {state.error && <p className="font-semibold text-red-600">⚠ {state.error === "invalid" ? "Please fill required fields correctly." : state.error}</p>}
+      {state.error && <p className="font-semibold text-red-600">⚠ {state.error === "invalid" ? errorText : state.error}</p>}
       <button disabled={pending} className="w-full rounded-full bg-deep py-4 text-lg font-extrabold text-cream hover:bg-leaf transition disabled:opacity-60">
         {pending ? "…" : submitLabel}
       </button>

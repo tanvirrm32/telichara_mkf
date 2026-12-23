@@ -7,15 +7,12 @@ export default function NoticeForm({ n }: { n: Notice | null }) {
     <div className="rounded-3xl bg-white p-6 shadow-md shadow-deep/5 sm:p-8">
       <AdminForm
         action={saveNotice}
-        submitLabel="নোটিশ সংরক্ষণ করুন / Save Notice"
+        submitLabel="নোটিশ সংরক্ষণ করুন"
         hidden={n ? { id: String(n.id) } : undefined}
         fields={[
-          { name: "categoryBn", label: "ক্যাটাগরি (বাংলা) — যেমন: জরুরি ঘোষণা", defaultValue: n?.categoryBn },
-          { name: "categoryEn", label: "Category (English) — e.g. Urgent Announcement", defaultValue: n?.categoryEn },
-          { name: "titleBn", label: "শিরোনাম (বাংলা)", required: true, defaultValue: n?.titleBn },
-          { name: "titleEn", label: "Title (English)", defaultValue: n?.titleEn },
-          { name: "bodyBn", label: "বিবরণ (বাংলা)", textarea: true, rows: 3, defaultValue: n?.bodyBn },
-          { name: "bodyEn", label: "Details (English)", textarea: true, rows: 3, defaultValue: n?.bodyEn },
+          { name: "categoryBn", label: "ক্যাটাগরি — যেমন: জরুরি ঘোষণা", defaultValue: n?.categoryBn },
+          { name: "titleBn", label: "শিরোনাম", required: true, defaultValue: n?.titleBn },
+          { name: "bodyBn", label: "বিবরণ", textarea: true, rows: 3, defaultValue: n?.bodyBn },
           {
             name: "date", label: "তারিখ", type: "date",
             defaultValue: n ? n.date.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10),

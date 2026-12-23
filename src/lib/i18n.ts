@@ -1,184 +1,34 @@
-import { cookies } from "next/headers";
+import { DEFAULT_TEXTS, type Texts } from "./texts";
 
-export type Lang = "bn" | "en";
+// The site is Bengali-only (user decision, 2026-12-22). English columns
+// remain in the database but are never rendered.
+export type Lang = "bn";
+export type Dict = Texts;
 
 export async function getLang(): Promise<Lang> {
-  if (process.env.STATIC_PREVIEW) return "bn";
-  const store = await cookies();
-  return store.get("lang")?.value === "en" ? "en" : "bn";
+  return "bn";
 }
 
-export const dict = {
-  bn: {
-    orgName: "তেলিচাড়া মানব কল্যাণ ফাউন্ডেশন",
-    slogan: "মানুষের কল্যাণে, মানবতার পাশে",
-    home: "হোম", about: "আমাদের সম্পর্কে", activities: "কার্যক্রম",
-    gallery: "গ্যালারি", blog: "ব্লগ", donate: "অনুদান", contact: "যোগাযোগ",
-    donateNow: "অনুদান দিন", volunteer: "স্বেচ্ছাসেবক হোন",
-    heroTitle: "মানুষের কল্যাণে,", heroTitleAccent: "মানবতার পাশে",
-    heroSub: "তেলিচাড়ার অসহায় মানুষের পাশে দাঁড়ানোই আমাদের অঙ্গীকার। খাদ্য, শীতবস্ত্র, শিক্ষা, চিকিৎসা ও বৃক্ষরোপণে আপনার সহযোগিতাই আমাদের শক্তি।",
-    seeActivities: "আমাদের কার্যক্রম দেখুন",
-    statFamilies: "পরিবার উপকৃত", statBlankets: "শীতবস্ত্র বিতরণ",
-    statTrees: "গাছ রোপণ", statVolunteers: "স্বেচ্ছাসেবক",
-    ourActivities: "আমাদের কার্যক্রম", latestActivities: "সাম্প্রতিক কার্যক্রম",
-    latestBlog: "ব্লগ থেকে সর্বশেষ", galleryPreview: "ছবির গ্যালারি",
-    viewAll: "সব দেখুন", readMore: "বিস্তারিত পড়ুন",
-    searchPlaceholder: "খুঁজুন…", search: "খুঁজুন", all: "সব",
-    donateBannerTitle: "আপনার ছোট অনুদান, কারও বড় আশা",
-    donateBannerSub: "বিকাশে অনুদান পাঠান অথবা WhatsApp-এ যোগাযোগ করুন।",
-    bkash: "বিকাশ (অনুদান)", whatsapp: "যোগাযোগ ও WhatsApp",
-    quickMenu: "দ্রুত মেনু", contactUs: "যোগাযোগ করুন", rights: "সর্বস্বত্ব সংরক্ষিত",
-    name: "আপনার নাম", phone: "মোবাইল নম্বর", email: "ইমেইল (ঐচ্ছিক)",
-    amount: "অনুদানের পরিমাণ (টাকা)", method: "মাধ্যম", trxId: "ট্রানজেকশন আইডি (ঐচ্ছিক)",
-    note: "মন্তব্য (ঐচ্ছিক)", submit: "জমা দিন", message: "আপনার বার্তা",
-    subject: "বিষয়", area: "এলাকা", interest: "কোন কাজে আগ্রহী",
-    successDonation: "ধন্যবাদ! আপনার অনুদানের তথ্য জমা হয়েছে। আমরা যাচাই করে নিশ্চিত করব।",
-    successVolunteer: "ধন্যবাদ! আপনার স্বেচ্ছাসেবক আবেদন জমা হয়েছে। আমরা যোগাযোগ করব।",
-    successMessage: "ধন্যবাদ! আপনার বার্তা পৌঁছেছে। শীঘ্রই উত্তর দেব।",
-    noResults: "কোনো ফলাফল পাওয়া যায়নি।",
-    noticeBoard: "নোটিশ বোর্ড", noticeBoardSub: "ফাউন্ডেশনের সর্বশেষ ঘোষণা ও নোটিশ",
-    pinned: "গুরুত্বপূর্ণ",
-    fundTitle: "তহবিলের হিসাব", fundSub: "স্বচ্ছতার জন্য আমাদের তহবিল ও প্রকল্পভিত্তিক খরচের হিসাব",
-    totalFund: "মোট তহবিল", totalSpent: "মোট খরচ", remainingFund: "অবশিষ্ট তহবিল",
-    project: "প্রকল্প", allocated: "বরাদ্দ", spent: "খরচ হয়েছে",
-    fundKicker: "আর্থিক স্বচ্ছতা ও হিসাব বিবরণী",
-    fundHeading: "টোটাল আয়-ব্যয়ের হিসাব (Income & Expenditure)",
-    downloadCsv: "হিসাব ডাউনলোড (CSV)",
-    totalIncome: "মোট সংগৃহীত আয় (Total Income)",
-    incomeNote: "সাধারণ অনুদান, যাকাত ও প্রবাসী তহবিল",
-    totalExpense: "মোট প্রকল্প ব্যয় (Total Expense)",
-    expenseNote: "প্রত্যক্ষ মানবিক প্রকল্পে ব্যয়িত",
-    ongoingCollected: "চলমান {n}টি প্রকল্পে সংগৃহীত",
-    targetLabel: "লক্ষ্যমাত্রা",
-    expenseBreakdown: "খাতওয়ারী ব্যয়ের বিবরণী",
-    percentAmount: "শতাংশ ও টাকার পরিমাণ",
-    noticeKicker: "ফাউন্ডেশন ঘোষণা ও আপডেট",
-    noticeHeading: "নোটিশ বোর্ড (Notice Board)",
-    totalNotices: "মোট {n}টি নোটিশ",
-    collapse: "সংক্ষেপ করুন", expand: "বিস্তারিত দেখুন",
-    navHome: "মূলপাতা", navAbout: "আমাদের সম্পর্কে", navProjects: "প্রকল্পসমূহ",
-    navGallery: "প্রচার ও গ্যালারি", navBlog: "ব্লগ", navTransparency: "স্বচ্ছতা ও যোগাযোগ",
-    tickerLabel: "আপডেট নিউজঃ",
-    heroCtaDonate: "পাশে দাঁড়ান (দান করুন)", heroNote: "বিকাশ ও নগদে তাৎক্ষণিক অনুদান দেওয়ার ব্যবস্থা রয়েছে",
-    statsHeading: "সম্মিলিত প্রচেষ্টায় বদলে যাওয়া জীবনের হিসাব",
-    projectsHeading: "প্রকল্প ব্যবস্থাপনা",
-    projectsSub: "তেলিচাড়ায় শিক্ষা, স্বাস্থ্যসেবা, খাদ্য নিরাপত্তা ও স্বাবলম্বীকরণে আমাদের চলমান প্রকল্পসমূহের তহবিল অগ্রগতি, ইউনিট বাজেট ও প্রভাবের প্রমাণ।",
-    allProjects: "সব প্রকল্প",
-    projectCatLabel: "নির্বাচিত প্রকল্প ক্যাটাগরি",
-    beneficiariesLabel: "উপকারভোগী",
-    ongoingLabel: "চলমান", viewProject: "প্রকল্পের বিস্তারিত দেখুন",
-    blogKicker: "ফাউন্ডেশন ব্লগ ও মাঠপর্যায়ের প্রতিবেদন",
-    blogHeading: "সাম্প্রতিক ব্লগ পোস্টসমূহ",
-    blogSub: "তেলিচাড়ায় আমাদের মানবিক কার্যক্রম, সফল উদ্যোগ ও স্বচ্ছতামূলক নিয়মিত ব্লগ পোস্ট।",
-    allBlogPosts: "সকল ব্লগ পোস্ট", readFull: "পূর্ণরূপ পড়ুন", shareBlog: "ব্লগ শেয়ার",
-    footerDesc: "একটি অরাজনৈতিক, অলাভজনক ও সম্পূর্ণ স্বেচ্ছাসেবী সামাজিক উন্নয়ন সংস্থা। শিক্ষা, স্বাস্থ্য, দারিদ্র্য বিমোচন ও মানবিক সহায়তার মাধ্যমে একটি আলোকিত সমাজ গড়তে প্রতিশ্রুতিবদ্ধ।",
-    footerReg: "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার সমাজসেবা অধিদপ্তর নিবন্ধন নং: ঢ-০৯৪৮২",
-    footerTerm: "কার্যনির্বাহী কমিটির মেয়াদ: ২০২৬-২০২৯ · তেলিচাড়া, বাংলাদেশ",
-    footerPages: "সকল পাতা (PAGES)", footerBank: "অফিসিয়াল ব্যাংক ও যোগাযোগ",
-    footerBankNote: "ব্যাংক অ্যাকাউন্ট খোলার সাথে সাথে আপডেট করা হবে",
-    newsletterHeading: "মাসিক কার্যক্রম ও হিসাব আপডেট",
-    newsletterText: "প্রতি মাসের ত্রাণ ও শিক্ষা কার্যক্রমের ছবিসহ আর্থিক প্রতিবেদন ইমেইলে পেতে সাবস্ক্রাইব করুন।",
-    newsletterPlaceholder: "আপনার ইমেইল ঠিকানা",
-    newsletterButton: "আপডেট পেতে যুক্ত হোন",
-    newsletterSuccess: "ধন্যবাদ! আপনি সফলভাবে যুক্ত হয়েছেন।",
-    newsletterError: "সঠিক ইমেইল ঠিকানা দিন।",
-    copyrightLine: "© {year} তেলিচাড়া মানব কল্যাণ ফাউন্ডেশন। সর্বস্বত্ব সংরক্ষিত।",
-    projectCategories: { education_relief: "শিক্ষা ও ত্রাণ", health_care: "চিকিৎসা ও স্বাস্থ্যসেবা", food_housing: "খাদ্য ও আবাসন", self_reliance: "স্বাবলম্বীকরণ" } as Record<string, string>,
-    categories: { food: "খাদ্য সহায়তা", winter: "শীতবস্ত্র", education: "শিক্ষা", health: "চিকিৎসা", tree: "বৃক্ষরোপণ", volunteer: "স্বেচ্ছাসেবক", other: "অন্যান্য", education_relief: "শিক্ষা ও ত্রাণ", health_care: "চিকিৎসা ও স্বাস্থ্যসেবা", food_housing: "খাদ্য ও আবাসন", self_reliance: "স্বাবলম্বীকরণ" } as Record<string, string>,
-    blogCategories: { general: "সাধারণ", announcement: "ঘোষণা", story: "আমাদের গল্প", report: "প্রতিবেদন", education: "শিক্ষা ও বৃত্তি", health: "চিকিৎসা ও স্বাস্থ্যসেবা", self_reliance: "স্বাবলম্বীকরণ ও প্রশিক্ষণ" } as Record<string, string>,
-  },
-  en: {
-    orgName: "Telichara Manab Kalyan Foundation",
-    slogan: "For Human Welfare, Beside Humanity",
-    home: "Home", about: "About Us", activities: "Activities",
-    gallery: "Gallery", blog: "Blog", donate: "Donate", contact: "Contact",
-    donateNow: "Donate Now", volunteer: "Become a Volunteer",
-    heroTitle: "For Human Welfare,", heroTitleAccent: "Beside Humanity",
-    heroSub: "Standing beside the helpless people of Telichara is our promise. Your support is our strength in food, winter clothing, education, healthcare and tree plantation.",
-    seeActivities: "See Our Activities",
-    statFamilies: "Families Helped", statBlankets: "Blankets Distributed",
-    statTrees: "Trees Planted", statVolunteers: "Volunteers",
-    ourActivities: "Our Activities", latestActivities: "Latest Activities",
-    latestBlog: "Latest from the Blog", galleryPreview: "Photo Gallery",
-    viewAll: "View All", readMore: "Read More",
-    searchPlaceholder: "Search…", search: "Search", all: "All",
-    donateBannerTitle: "Your Small Donation, Someone's Big Hope",
-    donateBannerSub: "Send your donation via bKash or contact us on WhatsApp.",
-    bkash: "bKash (Donation)", whatsapp: "Contact & WhatsApp",
-    quickMenu: "Quick Menu", contactUs: "Contact Us", rights: "All rights reserved",
-    name: "Your Name", phone: "Mobile Number", email: "Email (optional)",
-    amount: "Donation Amount (BDT)", method: "Method", trxId: "Transaction ID (optional)",
-    note: "Note (optional)", submit: "Submit", message: "Your Message",
-    subject: "Subject", area: "Area", interest: "Area of Interest",
-    successDonation: "Thank you! Your donation info has been recorded. We will verify and confirm.",
-    successVolunteer: "Thank you! Your volunteer application has been submitted. We will contact you.",
-    successMessage: "Thank you! Your message has been received. We will reply soon.",
-    noResults: "No results found.",
-    noticeBoard: "Notice Board", noticeBoardSub: "Latest announcements and notices from the foundation",
-    pinned: "Important",
-    fundTitle: "Fund Transparency", fundSub: "Our fund and project-wise spending, shared for transparency",
-    totalFund: "Total Fund", totalSpent: "Total Spent", remainingFund: "Remaining Fund",
-    project: "Project", allocated: "Allocated", spent: "Spent",
-    fundKicker: "Financial Transparency & Accounts",
-    fundHeading: "Total Income & Expenditure",
-    downloadCsv: "Download Accounts (CSV)",
-    totalIncome: "Total Income",
-    incomeNote: "General donations, Zakat & expatriate fund",
-    totalExpense: "Total Expense",
-    expenseNote: "spent on direct humanitarian projects",
-    ongoingCollected: "Collected for {n} Ongoing Projects",
-    targetLabel: "Target",
-    expenseBreakdown: "Expense Breakdown by Category",
-    percentAmount: "Percentage & Amount",
-    noticeKicker: "Foundation Announcements & Updates",
-    noticeHeading: "Notice Board",
-    totalNotices: "{n} Notices in Total",
-    collapse: "Collapse", expand: "View Details",
-    navHome: "Home", navAbout: "About Us", navProjects: "Projects",
-    navGallery: "Media & Gallery", navBlog: "Blog", navTransparency: "Transparency & Contact",
-    tickerLabel: "Update News:",
-    heroCtaDonate: "Stand Beside Us (Donate)", heroNote: "Instant donations are available via bKash and Nagad",
-    statsHeading: "Lives Changed Through Our Collective Effort",
-    projectsHeading: "Project Management",
-    projectsSub: "Fund progress, unit budgets and proof of impact of our ongoing projects in education, healthcare, food security and self-reliance in Telichara.",
-    allProjects: "All Projects",
-    projectCatLabel: "Selected Project Category",
-    beneficiariesLabel: "Beneficiaries",
-    ongoingLabel: "Ongoing", viewProject: "View Project Details",
-    blogKicker: "Foundation Blog & Field Reports",
-    blogHeading: "Recent Blog Posts",
-    blogSub: "Regular blog posts on our humanitarian work, successful initiatives and transparency in Telichara.",
-    allBlogPosts: "All Blog Posts", readFull: "Read in Full", shareBlog: "Share Blog",
-    footerDesc: "A non-political, non-profit and fully voluntary social development organisation, committed to building an enlightened society through education, health, poverty alleviation and humanitarian support.",
-    footerReg: "Registered with the Department of Social Services, Government of Bangladesh, Reg. No: Dha-09482",
-    footerTerm: "Executive Committee Term: 2026-2029 · Telichara, Bangladesh",
-    footerPages: "All Pages (PAGES)", footerBank: "Official Bank & Contact",
-    footerBankNote: "Bank account details will be updated as soon as the account is opened",
-    newsletterHeading: "Monthly Activity & Accounts Update",
-    newsletterText: "Subscribe to receive each month's work and accounts information directly in your email.",
-    newsletterPlaceholder: "Your email address",
-    newsletterButton: "Join to Get Updates",
-    newsletterSuccess: "Thank you! You have subscribed successfully.",
-    newsletterError: "Please enter a valid email address.",
-    copyrightLine: "© {year} Telichara Manab Kalyan Foundation. All rights reserved.",
-    projectCategories: { education_relief: "Education & Relief", health_care: "Medical & Healthcare", food_housing: "Food & Housing", self_reliance: "Self-Reliance" } as Record<string, string>,
-    categories: { food: "Food Assistance", winter: "Winter Clothing", education: "Education", health: "Healthcare", tree: "Tree Plantation", volunteer: "Volunteers", other: "Other", education_relief: "Education & Relief", health_care: "Medical & Healthcare", food_housing: "Food & Housing", self_reliance: "Self-Reliance" } as Record<string, string>,
-    blogCategories: { general: "General", announcement: "Announcement", story: "Our Story", report: "Report", education: "Education & Scholarship", health: "Medical & Healthcare", self_reliance: "Self-Reliance & Training" } as Record<string, string>,
-  },
-} as const;
+export const dict = { bn: DEFAULT_TEXTS } as const;
 
-export type Dict = (typeof dict)["bn"];
-export function t(lang: Lang): Dict {
-  return dict[lang] as Dict;
+export function t(): Dict {
+  return DEFAULT_TEXTS;
 }
-export function pick(lang: Lang, bn: string, en: string): string {
-  return lang === "en" && en ? en : bn;
+
+// Bengali value always wins; the English argument is kept only so existing
+// call sites with DB *Bn/*En field pairs keep compiling.
+export function pick(_lang: Lang, bn: string, _en?: string): string {
+  return bn;
 }
-export function fmtDate(lang: Lang, d: Date): string {
-  return new Intl.DateTimeFormat(lang === "bn" ? "bn-BD" : "en-GB", {
-    day: "numeric", month: "long", year: "numeric",
+
+export function fmtDate(_lang: Lang, d: Date): string {
+  return new Intl.DateTimeFormat("bn-BD", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
   }).format(d);
 }
-export function fmtNum(lang: Lang, n: number | string): string {
-  return Number(n).toLocaleString(lang === "bn" ? "bn-BD" : "en-US");
+
+export function fmtNum(_lang: Lang, n: number | string): string {
+  return Number(n).toLocaleString("bn-BD");
 }

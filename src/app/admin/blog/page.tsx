@@ -3,10 +3,11 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { deletePost } from "@/lib/admin-actions";
 import { AdminHeader, DeleteButton, Thumb, tableCls, thCls, tdCls } from "@/components/AdminTables";
-import { dict } from "@/lib/i18n";
+import { getTexts } from "@/lib/get-texts";
 
 
 export default async function AdminBlog() {
+  const d = await getTexts();
   await requireUser();
   const items = await prisma.post.findMany({ orderBy: { createdAt: "desc" } });
   return (
@@ -24,7 +25,7 @@ export default async function AdminBlog() {
               <tr key={p.id} className="border-b last:border-0 hover:bg-paper/60">
                 <td className={tdCls}><Thumb src={p.image} alt={p.titleBn} /></td>
                 <td className={`${tdCls} font-bold text-deep`}>{p.titleBn}</td>
-                <td className={tdCls}>{dict.bn.blogCategories[p.category] ?? p.category}</td>
+                <td className={tdCls}>{d.blogCategories[p.category] ?? p.category}</td>
                 <td className={tdCls}>{p.createdAt.toLocaleDateString("bn-BD")}</td>
                 <td className={tdCls}>{p.published ? "✅ প্রকাশিত" : "খসড়া"}</td>
                 <td className={tdCls}>

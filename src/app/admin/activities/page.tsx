@@ -3,10 +3,11 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { deleteActivity } from "@/lib/admin-actions";
 import { AdminHeader, DeleteButton, Thumb, tableCls, thCls, tdCls } from "@/components/AdminTables";
-import { dict } from "@/lib/i18n";
+import { getTexts } from "@/lib/get-texts";
 
 
 export default async function AdminActivities() {
+  const d = await getTexts();
   await requireUser();
   const items = await prisma.activity.findMany({ orderBy: [{ sortOrder: "asc" }, { date: "desc" }] });
   return (
@@ -24,7 +25,7 @@ export default async function AdminActivities() {
               <tr key={a.id} className="border-b last:border-0 hover:bg-paper/60">
                 <td className={tdCls}><Thumb src={a.image} alt={a.titleBn} /></td>
                 <td className={`${tdCls} font-bold text-deep`}>{a.titleBn}</td>
-                <td className={tdCls}>{dict.bn.categories[a.category] ?? a.category}</td>
+                <td className={tdCls}>{d.categories[a.category] ?? a.category}</td>
                 <td className={tdCls}>{a.date.toLocaleDateString("bn-BD")}</td>
                 <td className={tdCls}>{a.published ? "✅ প্রকাশিত" : "খসড়া"}</td>
                 <td className={tdCls}>

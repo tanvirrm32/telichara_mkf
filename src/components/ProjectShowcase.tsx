@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Dict, Lang } from "@/lib/i18n-client";
+import type { Dict } from "@/lib/i18n-client";
 
 export type ProjectItem = {
   id: number;
@@ -19,17 +19,16 @@ export type ProjectItem = {
 
 const CATEGORY_KEYS = ["education_relief", "health_care", "food_housing", "self_reliance"] as const;
 
-function fmt(lang: Lang, n: number) {
-  return n.toLocaleString(lang === "bn" ? "bn-BD" : "en-US");
+function fmt(n: number) {
+  return n.toLocaleString("bn-BD");
 }
 
 export default function ProjectShowcase({
   projects,
-  lang,
   d,
 }: {
   projects: ProjectItem[];
-  lang: Lang;
+  lang?: string;
   d: Dict;
 }) {
   const [tab, setTab] = useState<string>("all");
@@ -77,7 +76,7 @@ export default function ProjectShowcase({
                 : "bg-white text-deep/70 ring-1 ring-deep/15 hover:text-deep"
             }`}
           >
-            {tb.label} ({fmt(lang, counts[tb.key] ?? 0)})
+            {tb.label} ({fmt(counts[tb.key] ?? 0)})
           </button>
         ))}
       </div>
@@ -131,18 +130,18 @@ export default function ProjectShowcase({
               </Link>
               <div className="flex items-center gap-2">
                 <span className="mr-1 text-sm font-bold text-deep/50">
-                  {fmt(lang, Math.min(index, filtered.length - 1) + 1)} / {fmt(lang, filtered.length)}
+                  {fmt(Math.min(index, filtered.length - 1) + 1)} / {fmt(filtered.length)}
                 </span>
                 <button
                   onClick={() => step(-1)}
-                  aria-label="Previous project"
+                  aria-label={d.prevProject}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-deep/20 text-deep transition hover:bg-deep hover:text-white"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
                 </button>
                 <button
                   onClick={() => step(1)}
-                  aria-label="Next project"
+                  aria-label={d.nextProject}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-deep/20 text-deep transition hover:bg-deep hover:text-white"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg>

@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { randomBytes } from "crypto";
 import { writeFileSync, existsSync } from "fs";
 import path from "path";
+import { TEXT_FIELDS, settingKeyOf } from "../src/lib/texts";
 
 const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL ?? "file:./dev.db" });
 const prisma = new PrismaClient({ adapter });
@@ -301,7 +302,18 @@ async function main() {
     stat4_sub_bn: "পরিবেশ রক্ষার্থে আমাদের ক্ষুদ্র প্রচেষ্টা", stat4_sub_en: "Our small effort to protect the environment",
   };
   for (const [key, value] of Object.entries(designSettings)) {
-    await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
+    await prisma.setting.upsert({ where: { key }, update: {}, create: { key, value } });
+  }
+
+  // ---- Website texts registry defaults (Admin > ওয়েবসাইটের লেখা) ----
+  // Create-only: admin edits are never overwritten by a redeploy.
+  for (const field of TEXT_FIELDS) {
+    const key = settingKeyOf(field);
+    await prisma.setting.upsert({
+      where: { key },
+      update: {},
+      create: { key, value: field.default },
+    });
   }
 
   // ---- Projects (design): recategorise existing activities + add new ----

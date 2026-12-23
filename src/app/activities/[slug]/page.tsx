@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { getLang, t, pick, fmtDate } from "@/lib/i18n";
+import { fmtDate } from "@/lib/i18n";
+import { getTexts } from "@/lib/get-texts";
 import { ActivityCard } from "@/components/Cards";
 
 
@@ -16,13 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = await prisma.activity.findUnique({ where: { slug } });
   if (!a) return {};
-  return { title: `${a.titleBn} | ${a.titleEn}`, description: a.excerptBn, openGraph: { images: [a.image] } };
+  return { title: a.titleBn, description: a.excerptBn, openGraph: { images: [a.image] } };
 }
 
 export default async function ActivityDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const lang = await getLang();
-  const d = t(lang);
+  const lang = "bn" as const;
+  const d = await getTexts();
   const a = await prisma.activity.findUnique({ where: { slug } });
   if (!a || !a.published) notFound();
   const related = await prisma.activity.findMany({
@@ -31,18 +32,18 @@ export default async function ActivityDetail({ params }: { params: Promise<{ slu
   });
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <Link href="/activities" className="font-bold text-leaf hover:underline">← {d.activities}</Link>
+      <Link href="/activities" className="font-bold text-leaf hover:underline">← {d.pageActivities}</Link>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="rounded-full bg-lime px-4 py-1.5 font-bold text-deep-2">{d.categories[a.category] ?? a.category}</span>
         <span className="font-semibold text-leaf">{fmtDate(lang, a.date)}</span>
-        {pick(lang, a.locationBn, a.locationEn) && <span className="text-slate-500">📍 {pick(lang, a.locationBn, a.locationEn)}</span>}
+        {a.locationBn && <span className="text-slate-500">📍 {a.locationBn}</span>}
       </div>
-      <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold leading-tight text-deep">{pick(lang, a.titleBn, a.titleEn)}</h1>
+      <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold leading-tight text-deep">{a.titleBn}</h1>
       <div className="relative mt-8 h-72 sm:h-[28rem] overflow-hidden rounded-[2rem] shadow-xl">
-        <Image src={a.image} alt={pick(lang, a.titleBn, a.titleEn)} fill priority className="object-cover" sizes="(max-width:896px) 100vw, 896px" />
+        <Image src={a.image} alt={a.titleBn} fill priority className="object-cover" sizes="(max-width:896px) 100vw, 896px" />
       </div>
       <div className="mt-10 space-y-5 text-lg leading-relaxed text-slate-700">
-        {pick(lang, a.bodyBn, a.bodyEn).split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
+        {a.bodyBn.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
       </div>
       <div className="mt-12 rounded-[2rem] bg-deep px-6 py-10 text-center">
         <h3 className="text-2xl font-extrabold text-cream">{d.donateBannerTitle}</h3>

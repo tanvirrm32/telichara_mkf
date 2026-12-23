@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function ShareButton({ title, label }: { title: string; label: string }) {
+export default function ShareButton({ title, label, copiedLabel }: { title: string; label: string; copiedLabel: string }) {
   const [copied, setCopied] = useState(false);
   const share = async () => {
     const url = window.location.href;
@@ -24,7 +24,7 @@ export default function ShareButton({ title, label }: { title: string; label: st
   };
   return (
     <button onClick={share} className="font-bold text-deep/60 transition hover:text-leaf" type="button">
-      {copied ? "✓" : label}
+      {copied ? copiedLabel : label}
     </button>
   );
 }
