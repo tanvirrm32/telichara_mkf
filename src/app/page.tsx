@@ -79,16 +79,53 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-paper">
-        {/* Faint background photo */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <Image
-            src="/photos/team.jpg"
-            alt=""
-            fill
-            className="object-cover opacity-[0.12]"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-paper/50 via-transparent to-paper" />
+        {/* Graphical background: eight-point star lattice + leaf motif in site colours */}
+        <div aria-hidden="true" className="hero-graphical-bg pointer-events-none absolute inset-0 overflow-hidden">
+          {/* soft colour glows */}
+          <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-deep/10 blur-3xl" />
+          <div className="absolute -right-32 top-10 h-[28rem] w-[28rem] rounded-full bg-gold/15 blur-3xl" />
+          <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
+          {/* geometric lattice */}
+          <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="hero-star-lattice" width="112" height="112" patternUnits="userSpaceOnUse">
+                <g fill="none" stroke="#06351f" strokeOpacity="0.09" strokeWidth="1.2">
+                  <path d="M56 14 L66 46 L98 56 L66 66 L56 98 L46 66 L14 56 L46 46 Z" />
+                  <circle cx="56" cy="56" r="10" />
+                  <path d="M0 0 L18 18 M112 0 L94 18 M0 112 L18 94 M112 112 L94 94" />
+                </g>
+                <g fill="none" stroke="#f5a800" strokeOpacity="0.14" strokeWidth="1">
+                  <path d="M56 34 L63 49 L78 56 L63 63 L56 78 L49 63 L34 56 L49 49 Z" />
+                  <circle cx="0" cy="0" r="7" />
+                  <circle cx="112" cy="0" r="7" />
+                  <circle cx="0" cy="112" r="7" />
+                  <circle cx="112" cy="112" r="7" />
+                </g>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hero-star-lattice)" />
+          </svg>
+          {/* large faint leaf motif (foundation nature theme), right side */}
+          <svg
+            className="absolute -right-24 top-1/2 hidden h-[36rem] w-[36rem] -translate-y-1/2 rotate-12 text-deep/[0.07] md:block"
+            viewBox="0 0 200 200"
+            fill="currentColor"
+          >
+            <path d="M170 20C90 25 35 75 28 160c-1 12 2 20 2 20s8 3 20 2c85-7 135-62 140-142 1-12-2-20-2-20s-8-3-18 0Z" opacity="0.55" />
+            <path
+              d="M38 162C70 110 115 68 168 34"
+              fill="none"
+              stroke="#faf7f0"
+              strokeOpacity="0.5"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+          </svg>
+          {/* thin gold ring accents */}
+          <div className="absolute -left-20 bottom-10 h-56 w-56 rounded-full border-2 border-gold/20" />
+          <div className="absolute -left-8 bottom-22 h-32 w-32 rounded-full border border-deep/10" />
+          {/* fade into page background */}
+          <div className="absolute inset-0 bg-gradient-to-b from-paper/40 via-transparent to-paper" />
         </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:py-20">
           <div>
