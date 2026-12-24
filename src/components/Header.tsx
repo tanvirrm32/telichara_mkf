@@ -64,7 +64,7 @@ export default function Header({
 
           <div className="flex shrink-0 items-center gap-2">
             <Link
-              href="/donate"
+              href={d.donateUrl}
               className="hidden rounded-full bg-gold px-6 py-2.5 font-extrabold text-deep-2 shadow-md shadow-gold/30 transition hover:bg-gold-2 md:inline-block"
             >
               {d.donateNow}
@@ -97,7 +97,7 @@ export default function Header({
               </Link>
             ))}
             <Link
-              href="/donate"
+              href={d.donateUrl}
               onClick={() => setOpen(false)}
               className="mt-2 block rounded-full bg-gold px-4 py-3 text-center font-extrabold text-deep-2"
             >

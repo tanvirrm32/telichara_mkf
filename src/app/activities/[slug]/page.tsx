@@ -47,7 +47,7 @@ export default async function ActivityDetail({ params }: { params: Promise<{ slu
       </div>
       <div className="mt-12 rounded-[2rem] bg-deep px-6 py-10 text-center">
         <h3 className="text-2xl font-extrabold text-cream">{d.donateBannerTitle}</h3>
-        <Link href="/donate" className="mt-5 inline-block rounded-full bg-gold px-9 py-3.5 font-extrabold text-deep-2 hover:brightness-110 transition">{d.donateNow}</Link>
+        <Link href={d.donateUrl} className="mt-5 inline-block rounded-full bg-gold px-9 py-3.5 font-extrabold text-deep-2 hover:brightness-110 transition">{d.donateNow}</Link>
       </div>
       {related.length > 0 && (
         <>

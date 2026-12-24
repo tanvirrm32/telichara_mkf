@@ -200,6 +200,7 @@ export const TEXT_GROUPS: TextGroup[] = [
       f("donateCopyLabel", "নম্বর কপি বাটন", "নম্বর কপি করুন"),
       f("donateCopiedLabel", "কপি হলে যা দেখাবে", "কপি হয়েছে ✓"),
       f("donateChatLabel", "WhatsApp চ্যাট বাটন", "মেসেজ করুন"),
+      f("donateUrl", "অনুদান বাটনের লিঙ্ক (ক্লিক করলে এই ঠিকানায় যাবে)", "https://telichara-manob-kollan-fuondetion.netlify.app/"),
     ],
   },
   {

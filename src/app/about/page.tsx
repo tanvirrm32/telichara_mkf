@@ -51,7 +51,7 @@ export default async function AboutPage() {
         <div className="mt-9 rounded-[2rem] bg-deep px-6 py-8 text-center">
           <h3 className="text-2xl sm:text-3xl font-extrabold text-cream">{d.donateBannerTitle}</h3>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <Link href="/donate" className="rounded-full bg-gold px-8 py-3.5 font-extrabold text-deep-2 hover:brightness-110 transition">{d.donateNow}</Link>
+            <Link href={d.donateUrl} className="rounded-full bg-gold px-8 py-3.5 font-extrabold text-deep-2 hover:brightness-110 transition">{d.donateNow}</Link>
             <Link href="/volunteer" className="rounded-full border-2 border-lime px-8 py-3.5 font-bold text-lime hover:bg-lime hover:text-deep-2 transition">{d.pageVolunteer}</Link>
           </div>
         </div>

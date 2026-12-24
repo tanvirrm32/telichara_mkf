@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     prisma.activity.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
     prisma.post.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
   ]);
-  const staticPages = ["", "/about", "/activities", "/gallery", "/blog", "/donate", "/volunteer", "/contact"];
+  const staticPages = ["", "/about", "/activities", "/gallery", "/blog", "/volunteer", "/contact"];
   return [
     ...staticPages.map((p) => ({ url: `${base}${p}`, lastModified: new Date() })),
     ...activities.map((a) => ({ url: `${base}/activities/${a.slug}`, lastModified: a.updatedAt })),

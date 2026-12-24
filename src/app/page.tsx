@@ -136,7 +136,7 @@ export default async function HomePage() {
             </p>
             <div className="fade-up fade-up-2 mt-9 flex flex-wrap items-center gap-4">
               <Link
-                href="/donate"
+                href={d.donateUrl}
                 className="rounded-full bg-gold px-8 py-4 text-lg font-extrabold text-deep-2 shadow-lg shadow-gold/30 transition hover:bg-gold-2"
               >
                 {d.heroCtaDonate} →
@@ -359,6 +359,7 @@ export default async function HomePage() {
             copiedLabel={d.donateCopiedLabel}
             chatLabel={d.donateChatLabel}
             amountLabel={d.donateAmountLabel}
+            donateUrl={d.donateUrl}
           />
         </div>
       </section>

@@ -15,6 +15,7 @@ type Props = {
   copiedLabel: string;
   chatLabel: string;
   amountLabel: string;
+  donateUrl: string;
 };
 
 const AMOUNTS = [100, 500, 1000, 5000];
@@ -180,7 +181,7 @@ export default function DonationCta(p: Props) {
             {AMOUNTS.map((a) => (
               <Link
                 key={a}
-                href={`/donate?amount=${a}`}
+                href={p.donateUrl}
                 className="rounded-full bg-white/[0.07] px-6 py-2.5 text-lg font-extrabold text-cream ring-1 ring-white/25 backdrop-blur transition hover:-translate-y-0.5 hover:bg-gold hover:text-deep-2 hover:ring-gold"
               >
                 ৳{bnNum(a)}
@@ -242,7 +243,7 @@ export default function DonationCta(p: Props) {
         {/* main donate button */}
         <div {...reveal(480)} className={`${reveal(480).className} mt-9`}>
           <Link
-            href="/donate"
+            href={p.donateUrl}
             className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-b from-gold-2 to-gold px-14 py-[1.05rem] text-xl font-extrabold text-deep-2 shadow-xl shadow-gold/40 ring-1 ring-gold-2/60 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gold/50"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="transition group-hover:scale-110">
