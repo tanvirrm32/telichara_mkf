@@ -196,6 +196,10 @@ export const TEXT_GROUPS: TextGroup[] = [
       f("donateBannerSub", "প্যানেলের বর্ণনা", "বিকাশে অনুদান পাঠান অথবা WhatsApp-এ যোগাযোগ করুন।"),
       f("bkashLabel", "বিকাশ লেবেল", "বিকাশ (অনুদান)"),
       f("whatsappLabel", "WhatsApp লেবেল", "যোগাযোগ ও WhatsApp"),
+      f("donateAmountLabel", "পরিমাণ বেছে নেওয়ার লেবেল", "অনুদানের পরিমাণ বেছে নিন"),
+      f("donateCopyLabel", "নম্বর কপি বাটন", "নম্বর কপি করুন"),
+      f("donateCopiedLabel", "কপি হলে যা দেখাবে", "কপি হয়েছে ✓"),
+      f("donateChatLabel", "WhatsApp চ্যাট বাটন", "মেসেজ করুন"),
     ],
   },
   {

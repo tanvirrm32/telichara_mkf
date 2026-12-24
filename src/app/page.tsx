@@ -7,6 +7,7 @@ import CountUp from "@/components/CountUp";
 import ProjectShowcase, { type ProjectItem } from "@/components/ProjectShowcase";
 import HeroCarousel from "@/components/HeroCarousel";
 import ShareButton from "@/components/ShareButton";
+import DonationCta from "@/components/DonationCta";
 
 export default async function HomePage() {
   const lang = "bn" as const;
@@ -32,8 +33,6 @@ export default async function HomePage() {
   const ongoingProjects = Number(settings.fund_ongoing_projects ?? 10);
   const expensePct = totalIncome > 0 ? Math.round((totalExpense / totalIncome) * 100) : 0;
   const money = (n: number) => `৳ ${fmtNum(lang, n)}`;
-  const bkash = d.bkashNumber;
-  const whatsapp = d.whatsappNumber;
 
   const heroTitle = d.heroHeading;
   const heroSub = d.heroDescription;
@@ -346,31 +345,21 @@ export default async function HomePage() {
       </section>
 
       {/* Donation CTA */}
-      <section className="bg-paper pb-16 sm:pb-24">
+      <section className="bg-paper pb-14 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="rounded-[2rem] bg-deep px-6 py-9 text-center shadow-xl shadow-deep/25 sm:px-12 sm:py-10">
-            <h2 className="serif-bn text-3xl text-white sm:text-[2.6rem] sm:leading-snug">{d.donateBannerTitle}</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">{d.donateBannerSub}</p>
-            <div className="mt-9 flex flex-wrap justify-center gap-4">
-              <span className="rounded-2xl border border-white/25 bg-white/10 px-6 py-4 font-semibold text-white">
-                {d.bkashLabel}: <strong className="text-xl font-extrabold text-gold-2">{bkash}</strong>
-              </span>
-              <a
-                href={`https://wa.me/88${whatsapp.replace(/[^0-9]/g, "")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-2xl border border-white/25 bg-white/10 px-6 py-4 font-semibold text-white transition hover:bg-white/15"
-              >
-                {d.whatsappLabel}: <strong className="text-xl font-extrabold text-lime">{whatsapp}</strong>
-              </a>
-            </div>
-            <Link
-              href="/donate"
-              className="mt-9 inline-block rounded-full bg-gold px-12 py-4 text-lg font-extrabold text-deep-2 shadow-lg shadow-gold/30 transition hover:bg-gold-2"
-            >
-              {d.donateNow}
-            </Link>
-          </div>
+          <DonationCta
+            title={d.donateBannerTitle}
+            sub={d.donateBannerSub}
+            bkashLabel={d.bkashLabel}
+            bkashNumber={d.bkashNumber}
+            whatsappLabel={d.whatsappLabel}
+            whatsappNumber={d.whatsappNumber}
+            donateNow={d.donateNow}
+            copyLabel={d.donateCopyLabel}
+            copiedLabel={d.donateCopiedLabel}
+            chatLabel={d.donateChatLabel}
+            amountLabel={d.donateAmountLabel}
+          />
         </div>
       </section>
     </>

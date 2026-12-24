@@ -5,7 +5,7 @@ import type { FormState } from "@/lib/actions";
 
 type Field = {
   name: string; label: string; type?: string; required?: boolean;
-  textarea?: boolean; options?: string[]; placeholder?: string;
+  textarea?: boolean; options?: string[]; placeholder?: string; defaultValue?: string;
 };
 
 export default function PublicForm({
@@ -38,7 +38,7 @@ export default function PublicForm({
               {f.options.map((o) => <option key={o} value={o}>{o}</option>)}
             </select>
           ) : (
-            <input name={f.name} type={f.type ?? "text"} required={f.required} placeholder={f.placeholder} className={inputCls} />
+            <input name={f.name} type={f.type ?? "text"} required={f.required} placeholder={f.placeholder} defaultValue={f.defaultValue} className={inputCls} />
           )}
         </div>
       ))}

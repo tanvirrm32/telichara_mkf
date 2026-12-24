@@ -9,8 +9,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: d.pageDonate };
 }
 
-export default async function DonatePage() {
+export default async function DonatePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ amount?: string }>;
+}) {
   const d = await getTexts();
+  const { amount } = await searchParams;
+  const presetAmount =
+    amount && /^\d{1,9}$/.test(amount) && Number(amount) > 0 ? amount : undefined;
   return (
     <>
       <PageHero title={d.pageDonate} sub={d.donateBannerTitle} />
@@ -47,7 +54,7 @@ export default async function DonatePage() {
             fields={[
               { name: "name", label: d.formName, required: true },
               { name: "phone", label: d.formPhone, type: "tel", required: true },
-              { name: "amount", label: d.formAmount, type: "number", required: true },
+              { name: "amount", label: d.formAmount, type: "number", required: true, defaultValue: presetAmount },
               { name: "method", label: d.formMethod, options: [d.methodBkash, d.methodNagad, d.methodRocket, d.methodBank, d.methodCash] },
               { name: "trxId", label: d.formTrxId },
               { name: "note", label: d.formNote, textarea: true },
