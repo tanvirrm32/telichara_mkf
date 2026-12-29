@@ -2,11 +2,13 @@
 
 import { useActionState } from "react";
 import type { AdminFormState } from "@/lib/admin-actions";
+import ImageField from "./ImageField";
 
 export type AdminField = {
   name: string; label: string; type?: string; required?: boolean;
   textarea?: boolean; rows?: number; options?: Array<[string, string]>;
   defaultValue?: string; checkbox?: boolean; checked?: boolean;
+  image?: boolean; imageKeepPng?: boolean;
 };
 
 export default function AdminForm({
@@ -24,7 +26,9 @@ export default function AdminForm({
         <input key={k} type="hidden" name={k} value={v} />
       ))}
       {fields.map((f) =>
-        f.checkbox ? (
+        f.image ? (
+          <ImageField key={f.name} name={f.name} label={f.label} defaultValue={f.defaultValue} required={f.required} keepPng={f.imageKeepPng} />
+        ) : f.checkbox ? (
           <label key={f.name} className="flex items-center gap-3 font-bold text-deep">
             <input type="checkbox" name={f.name} defaultChecked={f.checked} className="h-5 w-5 accent-[#00a86b]" />
             {f.label}

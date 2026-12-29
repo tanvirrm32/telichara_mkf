@@ -12,6 +12,8 @@ export type TextField = {
   settingKey?: string;
   multiline?: boolean;
   allowEmpty?: boolean;
+  image?: boolean;
+  imageKeepPng?: boolean;
 };
 
 export type TextGroup = { id: string; title: string; fields: TextField[] };
@@ -29,6 +31,7 @@ export const TEXT_GROUPS: TextGroup[] = [
     title: "হেডার ও মেনু",
     fields: [
       f("orgName", "প্রতিষ্ঠানের নাম", "তেলিচাড়া মানব কল্যাণ ফাউন্ডেশন"),
+      f("logoImage", "লোগো ছবি", "/logo.png", { settingKey: "logo_image", image: true, imageKeepPng: true }),
       f("slogan", "স্লোগান", "মানুষের কল্যাণে, মানবতার পাশে"),
       f("navHome", "মেনু — মূলপাতা", "মূলপাতা"),
       f("navAbout", "মেনু — আমাদের সম্পর্কে", "আমাদের সম্পর্কে"),
@@ -74,14 +77,19 @@ export const TEXT_GROUPS: TextGroup[] = [
       f("seeActivities", "হিরো কার্যক্রম বাটন", "আমাদের কার্যক্রম দেখুন"),
       f("heroNote", "বাটনের নিচের ছোট লেখা", "বিকাশ ও নগদে তাৎক্ষণিক অনুদান দেওয়ার ব্যবস্থা রয়েছে"),
       f("slidePrefix", "স্লাইড ক্যাপশনের শুরু (নম্বরের আগে)", "মাঠপর্যায়ের চিত্র"),
+      f("slide1Image", "স্লাইড ১ — ছবি", "/photos/blanket_gather.jpg", { settingKey: "hero_image", image: true }),
       f("slide1Caption", "স্লাইড ১ — ক্যাপশন", "শীতবস্ত্র বিতরণ কর্মসূচি - ২০২৬"),
       f("slide1Quote", "স্লাইড ১ — উক্তি", "শীতার্ত অসহায় মানুষের হাতে উষ্ণ কম্বল ও শীতবস্ত্র পৌঁছে দিয়ে আমরা তাদের পাশে দাঁড়াচ্ছি", { multiline: true }),
+      f("slide2Image", "স্লাইড ২ — ছবি", "/photos/blanket_elder.jpg", { image: true }),
       f("slide2Caption", "স্লাইড ২ — ক্যাপশন", "প্রবীণদের পাশে আমরা"),
       f("slide2Quote", "স্লাইড ২ — উক্তি", "বয়স্ক ও অসহায় প্রবীণদের মুখে হাসি ফোটানোই আমাদের সবচেয়ে বড় প্রাপ্তি", { multiline: true }),
+      f("slide3Image", "স্লাইড ৩ — ছবি", "/photos/food.jpg", { image: true }),
       f("slide3Caption", "স্লাইড ৩ — ক্যাপশন", "খাদ্য সহায়তা কার্যক্রম"),
       f("slide3Quote", "স্লাইড ৩ — উক্তি", "দুর্গত ও অসহায় পরিবারের দোরগোড়ায় খাদ্যসামগ্রী পৌঁছে দেওয়া হচ্ছে", { multiline: true }),
+      f("slide4Image", "স্লাইড ৪ — ছবি", "/photos/tree_group.jpg", { image: true }),
       f("slide4Caption", "স্লাইড ৪ — ক্যাপশন", "বৃক্ষরোপণ কর্মসূচি"),
       f("slide4Quote", "স্লাইড ৪ — উক্তি", "সবুজ তেলিচাড়া গড়তে আমরা রোপণ করছি হাজারো গাছ, আগামী প্রজন্মের জন্য", { multiline: true }),
+      f("slide5Image", "স্লাইড ৫ — ছবি", "/photos/group.jpg", { image: true }),
       f("slide5Caption", "স্লাইড ৫ — ক্যাপশন", "আমাদের স্বেচ্ছাসেবী দল"),
       f("slide5Quote", "স্লাইড ৫ — উক্তি", "তরুণ স্বেচ্ছাসেবীদের অক্লান্ত পরিশ্রমেই এগিয়ে চলেছে মানবতার এই যাত্রা", { multiline: true }),
     ],

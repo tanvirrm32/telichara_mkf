@@ -16,12 +16,12 @@ export default async function AdminGallery() {
       <AdminHeader title="গ্যালারি" />
       <div className="mt-6 rounded-3xl bg-white p-6 shadow-md shadow-deep/5 sm:p-8">
         <h2 className="mb-4 text-xl font-extrabold text-deep">নতুন ছবি যোগ করুন</h2>
-        <p className="mb-4 text-slate-500">ছবি public/photos ফোল্ডারে রেখে পথ লিখুন, যেমন /photos/food.jpg</p>
+        <p className="mb-4 text-slate-500">মোবাইল/কম্পিউটার থেকে সরাসরি ছবি আপলোড করুন।</p>
         <AdminForm
           action={savePhoto}
           submitLabel="ছবি যোগ করুন"
           fields={[
-            { name: "src", label: "ছবির পথ", required: true },
+            { name: "src", label: "গ্যালারির ছবি", image: true, required: true },
             { name: "category", label: "ক্যাটাগরি", options: Object.entries(d.categories), defaultValue: "other" },
             { name: "captionBn", label: "ক্যাপশন" },
           ]}
@@ -31,7 +31,7 @@ export default async function AdminGallery() {
         {photos.map((p) => (
           <div key={p.id} className="overflow-hidden rounded-3xl bg-white shadow-md shadow-deep/5">
             <div className="relative h-44">
-              <Image src={p.src} alt={p.captionBn} fill className="object-cover" sizes="(max-width:1024px) 50vw, 33vw" />
+              <Image src={p.src} alt={p.captionBn} fill unoptimized={p.src.startsWith("data:")} className="object-cover" sizes="(max-width:1024px) 50vw, 33vw" />
             </div>
             <div className="flex items-center justify-between gap-2 p-4">
               <div className="min-w-0">

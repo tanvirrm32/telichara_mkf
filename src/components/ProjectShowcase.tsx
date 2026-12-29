@@ -88,6 +88,7 @@ export default function ProjectShowcase({
             <Image
               key={current.id}
               src={current.image}
+              unoptimized={current.image.startsWith("data:")}
               alt={current.title}
               fill
               className="object-cover"

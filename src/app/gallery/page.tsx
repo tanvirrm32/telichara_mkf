@@ -37,7 +37,7 @@ export default async function GalleryPage({
           <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {photos.map((p) => (
               <figure key={p.id} className="group relative h-52 sm:h-72 overflow-hidden rounded-3xl shadow-md">
-                <Image src={p.src} alt={p.captionBn} fill className="object-cover transition duration-500 group-hover:scale-110" sizes="(max-width:1024px) 50vw, 33vw" />
+                <Image src={p.src} alt={p.captionBn} fill unoptimized={p.src.startsWith("data:")} className="object-cover transition duration-500 group-hover:scale-110" sizes="(max-width:1024px) 50vw, 33vw" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep-2/90 to-transparent px-5 pb-4 pt-12 font-bold text-cream">
                   {p.captionBn}
                   <span className="block text-sm font-semibold text-lime">{d.categories[p.category] ?? p.category}</span>

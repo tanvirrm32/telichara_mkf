@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = await prisma.post.findUnique({ where: { slug } });
   if (!p) return {};
-  return { title: p.titleBn, description: p.excerptBn, openGraph: { images: p.image ? [p.image] : [] } };
+  return { title: p.titleBn, description: p.excerptBn, openGraph: { images: p.image && !p.image.startsWith("data:") ? [p.image] : [] } };
 }
 
 export default async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -40,7 +40,7 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
       <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold leading-tight text-deep">{p.titleBn}</h1>
       {p.image && (
         <div className="relative mt-8 h-72 sm:h-[28rem] overflow-hidden rounded-[2rem] shadow-xl">
-          <Image src={p.image} alt={p.titleBn} fill priority className="object-cover" sizes="(max-width:896px) 100vw, 896px" />
+          <Image src={p.image} alt={p.titleBn} fill priority unoptimized={p.image.startsWith("data:")} className="object-cover" sizes="(max-width:896px) 100vw, 896px" />
         </div>
       )}
       <div className="mt-7 space-y-5 text-lg leading-relaxed text-slate-700">

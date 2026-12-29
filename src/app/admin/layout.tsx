@@ -27,7 +27,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     ...(user.role === "ADMIN"
       ? [
           { href: "/admin/texts", label: "ওয়েবসাইটের লেখা" },
-          { href: "/admin/texts", label: "ওয়েবসাইটের লেখা" },
           { href: "/admin/users", label: "ব্যবহারকারী" },
           { href: "/admin/settings", label: "সেটিংস" },
         ]

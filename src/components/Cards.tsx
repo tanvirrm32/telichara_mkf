@@ -17,7 +17,7 @@ export function ActivityCard({ a, d }: { a: ActivityItem; lang?: string; d: Dict
   return (
     <Link href={`/activities/${a.slug}`} className="card-hover group block overflow-hidden rounded-3xl bg-white shadow-md shadow-deep/5">
       <div className="relative h-52 overflow-hidden">
-        <Image src={a.image} alt={a.titleBn} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width:768px) 100vw, 33vw" />
+        <Image src={a.image} alt={a.titleBn} fill unoptimized={a.image.startsWith("data:")} className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width:768px) 100vw, 33vw" />
         <span className="absolute left-4 top-4 rounded-full bg-lime px-3 py-1 text-sm font-bold text-deep-2">
           {d.categories[a.category] ?? a.category}
         </span>
@@ -37,7 +37,7 @@ export function PostCard({ p, d }: { p: PostItem; lang?: string; d: Dict }) {
     <Link href={`/blog/${p.slug}`} className="card-hover group block overflow-hidden rounded-3xl bg-white shadow-md shadow-deep/5">
       {p.image && (
         <div className="relative h-52 overflow-hidden">
-          <Image src={p.image} alt={p.titleBn} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width:768px) 100vw, 33vw" />
+          <Image src={p.image} alt={p.titleBn} fill unoptimized={p.image.startsWith("data:")} className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width:768px) 100vw, 33vw" />
           <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-sm font-bold text-deep-2">
             {d.blogCategories[p.category] ?? p.category}
           </span>

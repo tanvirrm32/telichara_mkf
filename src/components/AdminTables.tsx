@@ -29,7 +29,7 @@ export function Thumb({ src, alt }: { src: string; alt: string }) {
   if (!src) return <span className="text-slate-400">—</span>;
   return (
     <span className="relative block h-14 w-20 overflow-hidden rounded-xl">
-      <Image src={src} alt={alt} fill className="object-cover" sizes="80px" />
+      <Image src={src} alt={alt} fill unoptimized={src.startsWith("data:")} className="object-cover" sizes="80px" />
     </span>
   );
 }

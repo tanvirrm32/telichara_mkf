@@ -21,7 +21,7 @@ export default async function ActivityForm({ a }: { a: A }) {
     { name: "beneficiariesBn", label: "উপকারভোগী", defaultValue: a?.beneficiariesBn },
     { name: "sortOrder", label: "ক্রম / Sort order (ছোট = আগে)", type: "number", defaultValue: a ? String(a.sortOrder) : "0" },
     { name: "date", label: "তারিখ", type: "date", defaultValue: a ? a.date.toISOString().slice(0, 10) : undefined },
-    { name: "image", label: "ছবির পথ / Image path (যেমন /photos/food.jpg)", defaultValue: a?.image },
+    { name: "image", label: "প্রকল্পের ছবি", image: true, defaultValue: a?.image },
     { name: "locationBn", label: "স্থান", defaultValue: a?.locationBn },
     { name: "excerptBn", label: "সংক্ষেপ", textarea: true, rows: 2, defaultValue: a?.excerptBn },
     { name: "bodyBn", label: "বিস্তারিত", textarea: true, rows: 7, defaultValue: a?.bodyBn },

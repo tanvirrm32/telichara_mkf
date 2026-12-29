@@ -14,15 +14,15 @@ export default async function AdminSettings() {
       <div>
         <AdminHeader title="সেটিংস" />
         <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">
-          ওয়েবসাইটের সব লেখা, নম্বর ও ঠিকানা এখন{" "}
-          <strong>ওয়েবসাইটের লেখা</strong> পাতা থেকে বদলানো যাবে।
+          ওয়েবসাইটের সব লেখা, নম্বর, ঠিকানা ও হিরোর ছবি এখন{" "}
+          <strong>ওয়েবসাইটের লেখা</strong> পাতা থেকে বদলানো যাবে। এখানে লোগো বদলাতে পারবেন।
         </p>
         <div className="mt-6 rounded-3xl bg-white p-6 shadow-md shadow-deep/5 sm:p-8">
           <AdminForm
             action={saveSettings}
             submitLabel="সংরক্ষণ করুন"
             fields={[
-              { name: "hero_image", label: "হিরো প্রথম ছবির পথ (যেমন /photos/blanket_gather.jpg)", defaultValue: s.hero_image },
+              { name: "logo_image", label: "লোগো ছবি", image: true, imageKeepPng: true, defaultValue: s.logo_image || "/logo.png" },
             ]}
           />
         </div>

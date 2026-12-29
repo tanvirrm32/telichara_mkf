@@ -38,7 +38,7 @@ export default function Header({
       <div className="bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex min-w-0 items-center gap-3">
-            <Image src="/logo.png" alt={d.orgName} width={54} height={54} className="shrink-0 rounded-full" />
+            <Image src={d.logoImage || "/logo.png"} alt={d.orgName} width={54} height={54} unoptimized={(d.logoImage || "").startsWith("data:")} className="shrink-0 rounded-full" />
             <span className="leading-tight">
               <span className="block text-[15px] font-extrabold text-deep sm:text-lg">{d.orgName}</span>
               <span className="block text-xs font-semibold text-leaf sm:text-sm">{d.slogan}</span>

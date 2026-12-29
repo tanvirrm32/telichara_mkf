@@ -13,7 +13,7 @@ export default async function PostForm({ p }: { p: P }) {
   const fields: AdminField[] = [
     { name: "titleBn", label: "শিরোনাম", required: true, defaultValue: p?.titleBn },
     { name: "category", label: "ক্যাটাগরি", options: Object.entries(d.blogCategories), defaultValue: p?.category ?? "general" },
-    { name: "image", label: "ছবির পথ / Image path (যেমন /photos/food.jpg)", defaultValue: p?.image },
+    { name: "image", label: "ব্লগের ছবি", image: true, defaultValue: p?.image },
     { name: "authorBn", label: "লেখক", defaultValue: p?.authorBn },
     { name: "excerptBn", label: "সংক্ষেপ", textarea: true, rows: 2, defaultValue: p?.excerptBn },
     { name: "bodyBn", label: "বিস্তারিত", textarea: true, rows: 8, defaultValue: p?.bodyBn },

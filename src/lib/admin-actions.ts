@@ -102,7 +102,7 @@ export async function deletePost(form: FormData) {
 export async function savePhoto(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireUser();
   const src = req(form, "src");
-  if (!src) return { ok: false, error: "ছবির পথ আবশ্যক" };
+  if (!src) return { ok: false, error: "ছবি আপলোড করুন" };
   await prisma.photo.create({
     data: {
       src, category: req(form, "category") || "other",
@@ -155,7 +155,7 @@ export async function confirmDonation(form: FormData) {
 export async function saveSettings(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const keys = [
-    "hero_image",
+    "hero_image", "logo_image",
     "bkash", "whatsapp", "email", "address_bn",
     "ticker_bn", "hero_title_bn", "hero_sub_bn",
     ...[1, 2, 3, 4].flatMap((i) => [

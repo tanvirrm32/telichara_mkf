@@ -36,17 +36,17 @@ export default async function HomePage() {
 
   const heroTitle = d.heroHeading;
   const heroSub = d.heroDescription;
-  const heroImage = settings.hero_image || "/photos/blanket_gather.jpg";
+  const heroImage = d.slide1Image || settings.hero_image || "/photos/blanket_gather.jpg";
   const heroSlideTexts = [1, 2, 3, 4, 5].map((i) => ({
     caption: d[`slide${i}Caption`],
     quote: d[`slide${i}Quote`],
   }));
   const heroSlideImages = [
     heroImage,
-    "/photos/blanket_elder.jpg",
-    "/photos/food.jpg",
-    "/photos/tree_group.jpg",
-    "/photos/group.jpg",
+    d.slide2Image,
+    d.slide3Image,
+    d.slide4Image,
+    d.slide5Image,
   ];
   const padNum = (n: number) =>
     String(n).padStart(2, "0").replace(/\d/g, (c) => "০১২৩৪৫৬৭৮৯"[Number(c)]);
@@ -307,6 +307,7 @@ export default async function HomePage() {
                       {p.image && (
                         <Image
                           src={p.image}
+                          unoptimized={p.image.startsWith("data:")}
                           alt={title}
                           fill
                           className={`object-cover transition duration-500 hover:scale-105 ${i === 0 ? "grayscale" : ""}`}

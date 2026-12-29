@@ -83,8 +83,9 @@ export default function HeroCarousel({
     >
       {slides.map((slide, i) => (
         <Image
-          key={slide.src}
+          key={i}
           src={slide.src}
+          unoptimized={slide.src.startsWith("data:")}
           alt={i === index ? alt : ""}
           aria-hidden={i !== index}
           fill
