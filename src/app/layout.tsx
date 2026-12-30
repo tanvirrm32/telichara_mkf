@@ -6,6 +6,11 @@ import Footer from "@/components/Footer";
 import { getSettings } from "@/lib/db";
 import { getTexts } from "@/lib/get-texts";
 
+// Content lives in Postgres (Neon) and is edited from the admin panel:
+// render per-request so admin edits show immediately and `next build`
+// never needs a reachable database to prerender pages.
+export const dynamic = "force-dynamic";
+
 const notoSansBengali = Noto_Sans_Bengali({
   variable: "--font-noto-sans-bengali",
   subsets: ["bengali", "latin"],

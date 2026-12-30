@@ -2,9 +2,12 @@
 
 Professional bilingual (বাংলা / English) dynamic website for Telichara Manab
 Kalyan Foundation. Next.js (App Router) + React + Tailwind CSS + Prisma +
-SQLite.
+Postgres (Neon in production).
 
 ## Run locally
+
+Set `DATABASE_URL` in `.env` to a Postgres connection string
+(e.g. a Neon dev branch), then:
 
 ```bash
 npm install
@@ -13,6 +16,16 @@ npx prisma db push
 npm run db:seed
 npm run dev
 ```
+
+## Production database (Vercel + Neon)
+
+Create a Neon database from the Vercel dashboard (project → Storage →
+Create Database → Neon) and connect it to this project. The integration
+injects `DATABASE_URL` (pooled, used by the app) and
+`DATABASE_URL_UNPOOLED` (direct, used by `prisma db push` / seed at build
+time in `scripts/prepare-build.mjs`). Also set `ADMIN_PASSWORD` in Vercel
+env vars before the first deploy — the seed creates the admin user from
+it. The seed is create-only, so redeploys never overwrite admin edits.
 
 Open http://localhost:3000
 

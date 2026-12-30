@@ -1,15 +1,36 @@
 import { PrismaClient } from "../src/generated/prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcryptjs";
 import { randomBytes } from "crypto";
 import { writeFileSync, existsSync } from "fs";
 import path from "path";
 import { TEXT_FIELDS, settingKeyOf } from "../src/lib/texts";
 
-const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL ?? "file:./dev.db" });
-const prisma = new PrismaClient({ adapter });
+// Seed runs at build time on Vercel (scripts/prepare-build.mjs) against
+// Neon Postgres, and locally against whatever DATABASE_URL points to.
+// Prefer the direct (unpooled) URL for seeding when available.
+// IMPORTANT: every write below is create-only (upsert update: {}), so
+// re-running the seed on every deploy NEVER overwrites admin edits.
+const seedUrl =
+  process.env.DATABASE_URL_UNPOOLED ??
+  process.env.POSTGRES_URL_NON_POOLING ??
+  process.env.DATABASE_URL;
+if (!seedUrl || !(seedUrl.startsWith("postgres://") || seedUrl.startsWith("postgresql://"))) {
+  throw new Error("Seed requires a Postgres DATABASE_URL (postgres://…).");
+}
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: seedUrl }),
+});
 
 async function main() {
+  // One-time legacy design migration (placeholder cleanup + project
+  // recategorisation below) must run only on the FIRST seed of a fresh
+  // database. Once this marker exists, seed is purely create-only and
+  // can never delete or overwrite admin-edited content on redeploy.
+  const legacyDone = await prisma.setting.findUnique({
+    where: { key: "seed_legacy_design_v1" },
+  });
+
   // ---- Admin user ----
   const existing = await prisma.user.findUnique({ where: { email: "admin@telichara.org" } });
   if (!existing) {
@@ -32,7 +53,16 @@ async function main() {
         { mode: 0o600 }
       );
     }
-    console.log("Admin user created. Credentials written to ADMIN-CREDENTIALS.txt");
+    if (process.env.ADMIN_PASSWORD) {
+      console.log("Admin user created from ADMIN_PASSWORD env var.");
+    } else {
+      console.warn(
+        "WARNING: ADMIN_PASSWORD env var not set — a random admin password was generated" +
+          (process.env.VERCEL
+            ? " and written to ADMIN-CREDENTIALS.txt on an ephemeral filesystem; it will be LOST. Set ADMIN_PASSWORD in Vercel and delete the admin user row, then redeploy."
+            : "; see ADMIN-CREDENTIALS.txt.")
+      );
+    }
   }
 
   // ---- Settings / stats ----
@@ -43,9 +73,9 @@ async function main() {
     stat_volunteers: "60",
     bkash: "01734-950655",
     whatsapp: "01734-302351",
-    email: "info@telichara.org",
-    address_bn: "তেলিচাড়া, বাংলাদেশ",
-    address_en: "Telichara, Bangladesh",
+    email: "info@telicharamkf.org",
+    address_bn: "তেলিচাড়া, বোয়ালিয়া, কটিয়াদী, কিশোরগঞ্জ",
+    address_en: "Telichara, Boalia, Katiadi, Kishoreganj",
     total_fund: "1950000",
     fund_total_income: "1950000",
     fund_total_expense: "1852500",
@@ -193,8 +223,13 @@ async function main() {
       createdAt: new Date("2026-12-15"),
     },
   ];
-  for (const p of posts) {
-    await prisma.post.upsert({ where: { slug: p.slug }, update: {}, create: p });
+  // Legacy placeholder posts: only seeded on a fresh database, then
+  // replaced by the design posts below. Guarded so they never resurrect
+  // on redeploy after the one-time legacy cleanup has run.
+  if (!legacyDone) {
+    for (const p of posts) {
+      await prisma.post.upsert({ where: { slug: p.slug }, update: {}, create: p });
+    }
   }
 
   // ---- Gallery photos ----
@@ -216,9 +251,11 @@ async function main() {
 
   // ---- Notices (from user's reference design — editable from Admin > নোটিশ) ----
   // Remove the old placeholder sample notices from earlier seeds.
-  await prisma.notice.deleteMany({
-    where: { slug: { in: ["winter-clothing-2026", "volunteer-call", "website-launch"] } },
-  });
+  if (!legacyDone) {
+    await prisma.notice.deleteMany({
+      where: { slug: { in: ["winter-clothing-2026", "volunteer-call", "website-launch"] } },
+    });
+  }
   const notices = [
     {
       slug: "winter-blanket-registration-2026",
@@ -258,21 +295,23 @@ async function main() {
     },
   ];
   for (const n of notices) {
-    await prisma.notice.upsert({ where: { slug: n.slug }, update: n, create: n });
+    await prisma.notice.upsert({ where: { slug: n.slug }, update: {}, create: n });
   }
 
   // ---- Expense categories (figures from user's reference design — editable from Admin > তহবিল) ----
   // Remove the old placeholder fund projects from earlier seeds.
-  await prisma.fundProject.deleteMany({
-    where: { slug: { in: ["winter", "food", "education", "health", "tree"] } },
-  });
+  if (!legacyDone) {
+    await prisma.fundProject.deleteMany({
+      where: { slug: { in: ["winter", "food", "education", "health", "tree"] } },
+    });
+  }
   const fundProjects = [
     { slug: "direct-humanitarian", nameBn: "প্রজেক্ট - ০১ (সমাজের আলো)", nameEn: "Project - 01 (Light of Society)", allocated: 0, spent: 1638000, sortOrder: 1 },
     { slug: "emergency-medical-reserve", nameBn: "প্রজেক্ট - ০২ (আশার আলো)", nameEn: "Project - 02 (Light of Hope)", allocated: 0, spent: 214500, sortOrder: 2 },
     { slug: "logistics-audit", nameBn: "প্রজেক্ট - ০৩ (আলোকিত সমাজ)", nameEn: "Project - 03 (Enlightened Society)", allocated: 0, spent: 97500, sortOrder: 3 },
   ];
   for (const fp of fundProjects) {
-    await prisma.fundProject.upsert({ where: { slug: fp.slug }, update: fp, create: fp });
+    await prisma.fundProject.upsert({ where: { slug: fp.slug }, update: {}, create: fp });
   }
 
 
@@ -325,9 +364,11 @@ async function main() {
     { slug: "community-meeting-and-planning", category: "self_reliance", subtitleBn: "এলাকার মানুষের সঙ্গে ভবিষ্যৎ পরিকল্পনা", subtitleEn: "Future planning with local people", budget: 60000, progress: 100, beneficiariesBn: "৯টি ওয়ার্ড", beneficiariesEn: "9 wards", sortOrder: 9 },
     { slug: "volunteer-team-gathering", category: "self_reliance", subtitleBn: "সক্রিয় স্বেচ্ছাসেবী ও প্রবাসী সদস্যদের দল", subtitleEn: "Team of active volunteers and expatriate members", budget: 80000, progress: 95, beneficiariesBn: "১৪৫+ সদস্য", beneficiariesEn: "145+ members", sortOrder: 10 },
   ];
-  for (const u of projectUpdates) {
-    const { slug, ...data } = u;
-    await prisma.activity.updateMany({ where: { slug }, data: data as never });
+  if (!legacyDone) {
+    for (const u of projectUpdates) {
+      const { slug, ...data } = u;
+      await prisma.activity.updateMany({ where: { slug }, data: data as never });
+    }
   }
   const newProjects = [
     {
@@ -408,13 +449,15 @@ async function main() {
     },
   ];
   for (const p of newProjects) {
-    await prisma.activity.upsert({ where: { slug: p.slug }, update: p, create: p });
+    await prisma.activity.upsert({ where: { slug: p.slug }, update: {}, create: p });
   }
 
   // ---- Blog posts (design): replace earlier seed posts ----
-  await prisma.post.deleteMany({
-    where: { slug: { in: ["our-journey-begins", "small-donation-big-hope", "future-plans-2027"] } },
-  });
+  if (!legacyDone) {
+    await prisma.post.deleteMany({
+      where: { slug: { in: ["our-journey-begins", "small-donation-big-hope", "future-plans-2027"] } },
+    });
+  }
   const designPosts = [
     {
       slug: "education-materials-scholarship-420-students",
@@ -460,9 +503,15 @@ async function main() {
     },
   ];
   for (const p of designPosts) {
-    await prisma.post.upsert({ where: { slug: p.slug }, update: p, create: p });
+    await prisma.post.upsert({ where: { slug: p.slug }, update: {}, create: p });
   }
 
+
+  await prisma.setting.upsert({
+    where: { key: "seed_legacy_design_v1" },
+    update: {},
+    create: { key: "seed_legacy_design_v1", value: "done" },
+  });
 
   console.log("Seed complete:", {
     activities: await prisma.activity.count(),

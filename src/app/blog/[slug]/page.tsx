@@ -9,8 +9,14 @@ import { PostCard } from "@/components/Cards";
 
 
 export async function generateStaticParams() {
-  const rows = await prisma.post.findMany({ where: { published: true }, select: { slug: true } });
-  return rows.map((r) => ({ slug: r.slug }));
+  // Build must not fail if the database is unreachable at build time;
+  // pages are force-dynamic (root layout) and render per-request anyway.
+  try {
+    const rows = await prisma.post.findMany({ where: { published: true }, select: { slug: true } });
+    return rows.map((r) => ({ slug: r.slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

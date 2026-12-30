@@ -1,27 +1,23 @@
 import { PrismaClient } from "@/generated/prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import fs from "fs";
-import path from "path";
+import { PrismaPg } from "@prisma/adapter-pg";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
-function databaseUrl(): string {
-  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
-  // On serverless (Vercel preview), the project FS is read-only: copy the
-  // bundled seeded SQLite DB to /tmp once and use it there.
-  if (process.env.VERCEL) {
-    const tmpDb = "/tmp/dev.db";
-    if (!fs.existsSync(tmpDb)) {
-      const bundled = path.join(process.cwd(), "dev.db");
-      if (fs.existsSync(bundled)) fs.copyFileSync(bundled, tmpDb);
-    }
-    return `file:${tmpDb}`;
-  }
-  return "file:./dev.db";
-}
-
 function createClient() {
-  const adapter = new PrismaBetterSqlite3({ url: databaseUrl() });
+  // Postgres only (Neon in production via the Vercel integration, which
+  // injects the pooled DATABASE_URL). Content persists across redeploys
+  // and admin edits are permanent. For local development, put a Postgres
+  // URL (e.g. a Neon dev branch) in .env as DATABASE_URL.
+  // The old SQLite fallback was removed: a Prisma client generated for
+  // the "postgresql" provider rejects the SQLite driver adapter.
+  const url = process.env.DATABASE_URL;
+  if (!url || !(url.startsWith("postgres://") || url.startsWith("postgresql://"))) {
+    throw new Error(
+      "DATABASE_URL must be a Postgres connection string (postgres://…). " +
+        "On Vercel it is injected by the Neon integration; locally set it in .env."
+    );
+  }
+  const adapter = new PrismaPg({ connectionString: url });
   return new PrismaClient({ adapter });
 }
 
