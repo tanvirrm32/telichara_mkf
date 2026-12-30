@@ -9,23 +9,28 @@
   --color-gold-2: #ffc21a;
   --color-cream: #fdf6e3;
   --color-paper: #faf7f0;
-  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", var(--font-noto-sans-bengali), "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", var(--font-hind-siliguri), "Hind Siliguri", system-ui, sans-serif;
 }
 
-/* Font combination A: Noto Serif Bengali headings + Noto Sans Bengali body */
-h1, h2, h3 {
-  font-family: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
+/* Font combination G: Noto Sans Bengali ExtraBold headings + Hind Siliguri body */
+h1, h2 {
+  font-family: var(--font-noto-sans-bengali), "Noto Sans Bengali", var(--font-hind-siliguri), "Hind Siliguri", sans-serif;
+  font-weight: 800;
+}
+
+h3 {
+  font-family: var(--font-noto-sans-bengali), "Noto Sans Bengali", var(--font-hind-siliguri), "Hind Siliguri", sans-serif;
   font-weight: 700;
 }
 
 .hero-title {
-  font-family: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
-  font-weight: 700;
+  font-family: var(--font-noto-sans-bengali), "Noto Sans Bengali", var(--font-hind-siliguri), "Hind Siliguri", sans-serif;
+  font-weight: 800;
 }
 
+/* Legacy class name kept for existing markup; now maps to the heading font */
 .serif-bn {
-  font-family: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
-  font-weight: 700;
+  font-family: var(--font-noto-sans-bengali), "Noto Sans Bengali", var(--font-hind-siliguri), "Hind Siliguri", sans-serif;
 }
 
 html { scroll-behavior: smooth; }

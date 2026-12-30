@@ -128,7 +128,7 @@ export default async function HomePage() {
         </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-2 lg:gap-10 lg:py-12">
           <div>
-            <h1 className="hero-title fade-up text-[2.1rem] leading-[1.35] text-deep sm:text-[3rem] lg:text-[3.4rem]">
+            <h1 className="hero-title fade-up text-[2rem] leading-[1.3] text-deep sm:text-[2.85rem] lg:text-[3.2rem]">
               {heroTitle}
             </h1>
             <p className="fade-up fade-up-1 mt-6 max-w-xl text-lg leading-relaxed text-deep/75">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Bengali, Noto_Serif_Bengali, Plus_Jakarta_Sans } from "next/font/google";
+import { Hind_Siliguri, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -14,13 +14,13 @@ export const dynamic = "force-dynamic";
 const notoSansBengali = Noto_Sans_Bengali({
   variable: "--font-noto-sans-bengali",
   subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["700", "800"],
 });
 
-const notoSerifBengali = Noto_Serif_Bengali({
-  variable: "--font-noto-serif-bengali",
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
   subsets: ["bengali", "latin"],
-  weight: ["600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const d = await getTexts();
   const settings = await getSettings();
   return (
-    <html lang="bn" className={`${notoSansBengali.variable} ${notoSerifBengali.variable} ${plusJakarta.variable} h-full antialiased`}>
+    <html lang="bn" className={`${notoSansBengali.variable} ${hindSiliguri.variable} ${plusJakarta.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <Header d={d} settings={settings} />
         <main className="flex-1">{children}</main>
