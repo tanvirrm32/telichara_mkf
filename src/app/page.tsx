@@ -194,21 +194,21 @@ export default async function HomePage() {
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" /></svg>
               {d.downloadCsv}
             </a>
-            <div className="mt-7 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-deep p-5">
+            <div className="mt-6 grid gap-2.5 sm:grid-cols-3">
+              <div className="rounded-2xl bg-deep p-4">
                 <p className="text-sm font-bold leading-snug text-cream/85">{d.totalIncome}</p>
-                <p className="mt-2 text-[1.65rem] font-extrabold leading-tight text-gold-2">{money(totalIncome)}</p>
-                <p className="mt-1.5 text-sm font-semibold leading-snug text-cream/70">{d.incomeNote}</p>
+                <p className="mt-1.5 flex items-baseline gap-1 whitespace-nowrap text-[1.3rem] font-extrabold leading-tight text-gold-2"><span>৳</span><span>{fmtNum(lang, totalIncome)}</span></p>
+                <p className="mt-1 text-sm font-semibold leading-snug text-cream/70">{d.incomeNote}</p>
               </div>
-              <div className="rounded-2xl border border-deep/10 bg-[#fdfaf2] p-5">
+              <div className="rounded-2xl border border-deep/10 bg-[#fdfaf2] p-4">
                 <p className="text-sm font-bold leading-snug text-deep/60">{d.totalExpense}</p>
-                <p className="mt-2 text-[1.65rem] font-extrabold leading-tight text-deep">{money(totalExpense)}</p>
-                <p className="mt-1.5 text-sm font-bold leading-snug text-leaf">{fmtNum(lang, expensePct)}% {d.expenseNote}</p>
+                <p className="mt-1.5 flex items-baseline gap-1 whitespace-nowrap text-[1.3rem] font-extrabold leading-tight text-deep"><span>৳</span><span>{fmtNum(lang, totalExpense)}</span></p>
+                <p className="mt-1 text-sm font-bold leading-snug text-leaf">{fmtNum(lang, expensePct)}% {d.expenseNote}</p>
               </div>
-              <div className="rounded-2xl border border-deep/10 bg-[#fdfaf2] p-5">
+              <div className="rounded-2xl border border-deep/10 bg-[#fdfaf2] p-4">
                 <p className="text-sm font-bold leading-snug text-deep/60">{d.ongoingCollected.replace("{n}", fmtNum(lang, ongoingProjects))}</p>
-                <p className="mt-2 text-[1.65rem] font-extrabold leading-tight text-deep">{money(ongoingCollected)}</p>
-                <p className="mt-1.5 text-sm font-semibold leading-snug text-deep/60">{d.targetLabel}: {money(fundTarget)}</p>
+                <p className="mt-1.5 flex items-baseline gap-1 whitespace-nowrap text-[1.3rem] font-extrabold leading-tight text-deep"><span>৳</span><span>{fmtNum(lang, ongoingCollected)}</span></p>
+                <p className="mt-1 whitespace-nowrap text-sm font-semibold leading-snug text-deep/60">{d.targetLabel}: {money(fundTarget)}</p>
               </div>
             </div>
             <div className="mt-8 flex items-baseline justify-between gap-3">
